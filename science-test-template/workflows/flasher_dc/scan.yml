@@ -4,7 +4,7 @@ applications:
   configuration:
     run_mode: dc
     flasher_dc_pixel_rate: 0 GHz
-    telescopes: MSTS-04
+    telescopes: MSTS-01
     model_version: __SCIENCE_MODEL_VERSION__
     site: South
     run_number: 10
@@ -19,7 +19,7 @@ applications:
   configuration:
     run_mode: dc
     flasher_dc_pixel_rate: 1.5 GHz
-    telescopes: MSTS-04
+    telescopes: MSTS-01
     model_version: __SCIENCE_MODEL_VERSION__
     site: South
     run_number: 10
@@ -34,7 +34,7 @@ applications:
   configuration:
     run_mode: dc
     flasher_dc_pixel_rate: 3 GHz
-    telescopes: MSTS-04
+    telescopes: MSTS-01
     model_version: __SCIENCE_MODEL_VERSION__
     site: South
     run_number: 10
@@ -60,7 +60,7 @@ applications:
     - __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/1p5/sim_telarray/run000010/flasher_dc_run000010_za20deg_azm000deg_South___SCIENCE_MODEL_VERSION___dc-1p5.simtel.zst
     - __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/3/sim_telarray/run000010/flasher_dc_run000010_za20deg_azm000deg_South___SCIENCE_MODEL_VERSION___dc-3.simtel.zst
     rates: [0, 1.5, 3]
-    telescope: MSTS-04
+    telescope: MSTS-01
     photon_map: __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/map/photon_map.json
     output_path: __SCIENCE_REPORT_PATH__
 schema_name: application_workflow.metaschema

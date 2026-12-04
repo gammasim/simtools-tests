@@ -6,7 +6,7 @@
     "south"
   ],
   "dry_run": false,
-  "campaign_sha256": "f2f5820c2723e438bad506b354d56499c4b236ce8b5ed1e9192a0bf4e09c855e",
+  "campaign_sha256": "6506091083a6f6f82d718820dc808c571a8e762e415d68fd0cd8a6bdd479b290",
   "qualified": false,
   "results": [
     {
@@ -90,7 +90,7 @@
       "candidate": "v0.40.0",
       "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/flasher_dc.scan",
       "report": "reports/south/flasher_dc.scan",
-      "run_id": "01a24099-c869-75b6-ac46-15b675183a64",
+      "run_id": "01a240c7-184e-716a-98b1-6431f0a72792",
       "runtime": "host (no container)",
       "software": {
         "simtools": "0.39.1.dev337+gd1ea2c9a8.d20261202",
@@ -108,7 +108,7 @@
       "execution_log": "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/flasher_dc.scan/execution.log",
       "publication": {
         "file_count": 3,
-        "byte_count": 971850
+        "byte_count": 971849
       }
     },
     {
