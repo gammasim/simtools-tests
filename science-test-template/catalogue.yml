@@ -122,3 +122,10 @@ tests:
     tier: release-light
     runtime_role: camera
     depends_on: []
+  flasher_dc.scan:
+    acceptance_rule: flasher-dc
+    workflow: workflows/flasher_dc/scan.yml
+    sites: [south]
+    tier: release-light
+    runtime_role: camera
+    depends_on: []

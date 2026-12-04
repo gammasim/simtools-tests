@@ -112,3 +112,27 @@ rules:
     - file: __SCIENCE_REPORT_PATH__/resource_requirements.json
       key: diagnostic_count
       maximum: 0
+  flasher-dc:
+    mode: thresholds
+    metrics:
+    - file: __SCIENCE_REPORT_PATH__/flasher_dc_summary.json
+      key: levels.1.max_abs_rate_residual_ghz
+      maximum: 0.00001
+    - file: __SCIENCE_REPORT_PATH__/flasher_dc_summary.json
+      key: levels.2.max_abs_rate_residual_ghz
+      maximum: 0.00001
+    - file: __SCIENCE_REPORT_PATH__/flasher_dc_summary.json
+      key: levels.1.mean_baseline_shift_adc
+      minimum: 1
+    - file: __SCIENCE_REPORT_PATH__/flasher_dc_summary.json
+      key: levels.2.mean_baseline_shift_adc
+      minimum: 1
+    - file: __SCIENCE_REPORT_PATH__/flasher_dc_summary.json
+      key: levels.1.mean_variance_increase_adc2
+      minimum: 1
+    - file: __SCIENCE_REPORT_PATH__/flasher_dc_summary.json
+      key: levels.2.mean_variance_increase_adc2
+      minimum: 1
+    - file: __SCIENCE_REPORT_PATH__/flasher_dc_summary.json
+      key: levels.0.events
+      minimum: 100
