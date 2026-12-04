@@ -18,22 +18,92 @@
 # - {name: corsika_le_interaction, datatype: string}
 # - {name: corsika_he_interaction, datatype: string}
 # meta: !!omap
-# - {site: North}
-# - {simulation_software: corsika_sim_telarray}
-# - {coordinate_system: null}
-# - {direction_grid_density: null}
-# - {direction_grid_density_unit: null}
-# - {corsika_limits: null}
-# - cta:
+# - ctao:
+#     activity:
+#       end: '2026-12-04T10:02:04+00:00'
+#       id: 01a24080-e9e0-7688-bf1d-74679557f59d
+#       name: simtools-generate-bias-curve-submissions
+#       software: {name: simtools, version: 0.39.1.dev264+gc51f95e57}
+#       start: '2026-12-04T10:02:04+00:00'
+#       type: software
+#     contact: {name: G.Maier, orcid: 0000-0001-9868-4700, organization: CTAO}
+#     context:
+#       application_configuration:
+#         application: generate_bias_curve_submissions
+#         arguments:
+#           activity_id: 01a24080-e9e0-7688-bf1d-74679557f59d
+#           application_label: generate_bias_curve_submissions
+#           array_layout_name: [LSTN-01]
+#           azimuth_angle: {unit: deg, value: 180.0}
+#           core_scatter:
+#           - 10
+#           - {unit: m, value: 1900.0}
+#           corsika_he_interaction: epos
+#           corsika_le_interaction: urqmd
+#           disable_log_file: true
+#           figure_dpi: 300
+#           figure_format: [png]
+#           figure_png_palette: false
+#           ignore_runtime_environment: false
+#           label: simtools-generate-bias-curve-submissions
+#           log_level: info
+#           model_version: 7.0.0
+#           nsb_energy_range:
+#           - {unit: GeV, value: 20.0}
+#           - {unit: GeV, value: 30.0}
+#           nsb_scaling_factor: 2.0
+#           number_of_runs: 2
+#           overwrite_collection_files: false
+#           proton_energy_range:
+#           - {unit: GeV, value: 2.0}
+#           - {unit: GeV, value: 2000.0}
+#           showers_per_run: 5
+#           simulation_models_git_revision: v0.19.0
+#           simulation_software: [corsika, sim_telarray]
+#           site: North
+#           test: false
+#           threshold_parameter: asum_threshold
+#           trigger_thresholds: [220.0, 1.0, 10.0]
+#           user_name: G.Maier
+#           user_orcid: 0000-0001-9868-4700
+#           user_organization: DESY
+#           view_cone:
+#           - {unit: deg, value: 0.0}
+#           - {unit: deg, value: 10.0}
+#           zenith_angle: {unit: deg, value: 30.0}
+#         schema_version: 2.0.0
+#         sources: {activity_id: cli, apptainer_image: default, array_layout_name: cli, azimuth_angle: cli, build_info: default, config: default,
+#           core_scatter: cli, corsika_hadronic_transition_energy: default, corsika_he_interaction: cli, corsika_le_interaction: cli,
+#           disable_log_file: cli, env_file: default, export_build_info: default, figure_dpi: default, figure_format: default, figure_png_palette: default,
+#           ignore_runtime_environment: default, label: cli, log_file: default, log_file_path: default, log_level: default, model_version: cli,
+#           nsb_energy_range: cli, nsb_number_of_runs: default, nsb_scaling_factor: cli, nsb_showers_per_run: default, number_of_runs: cli,
+#           output_path: cli, overwrite_collection_files: default, proton_energy_range: cli, proton_number_of_runs: default, proton_showers_per_run: default,
+#           runtime_environment_file: default, show_options: default, showers_per_run: cli, simulation_models_git_path: cli, simulation_models_git_revision: cli,
+#           simulation_models_path: default, simulation_software: cli, site: cli, test: default, trigger_thresholds: cli, user_email: default,
+#           user_name: environment, user_orcid: environment, user_organization: environment, version: default, view_cone: cli, zenith_angle: cli}
+#     instrument: {class: site, id: OBS-North, site: North, type: North}
+#     process: {type: simulation}
 #     product:
+#       creation_time: '2026-12-04T10:02:04+00:00'
 #       data:
-#         model: {url: 'https://raw.githubusercontent.com/gammasim/simtools/main/src/simtools/schemas/job_grid_density.schema.yml'}
+#         category: SIM
+#         division: Service
+#         level: null
+#         model: {name: production_generate_grid_density, url: 'https://raw.githubusercontent.com/gammasim/simtools/v0.39.0/src/simtools/schemas/job_grid_density.schema.yml',
+#           version: 0.4.0}
+#       description: Generate scan grids for NSB and proton telescope trigger bias curves.
+#       format: null
+#       id: 01a24080-fb82-7378-87e2-f56508b09257
+#       sha256: '78bed0bde5f9e9c30f2a4e6316ade414173dbf845022af34f45a6afe48753d59'
+#     reference: {version: 3.0.0}
+# - {site: North}
+# - simulation_software: [corsika, sim_telarray]
 # - {job_grid_format_version: 0.4.0}
-# - job_grid_summary: {core_scatter_max_configured: 1900 m, core_scatter_max_lookup_limit: not available, core_scatter_max_used: 1900
-#       m, energy_max_configured: 30 GeV, energy_max_used: 30 GeV, energy_min_configured: 20 GeV, energy_min_lookup_limit: not available,
-#     energy_min_used: 20 GeV, showers_per_run_configured: '5', showers_per_run_configured_max: 5, showers_per_run_max: 5, showers_per_run_min: 5,
-#     showers_per_run_used: '5', simulation_rows: 2, total_showers: 10, view_cone_max_configured: 10 deg, view_cone_max_lookup_limit: not
-#       available, view_cone_max_used: 10 deg, view_cone_min_configured: 0 deg, view_cone_min_used: 0 deg}
+# - job_grid_summary: {core_scatter_max_configured: 1900 m, core_scatter_max_lookup_limit: null, core_scatter_max_used: 1900 m, energy_max_configured: 30
+#       GeV, energy_max_used: 30 GeV, energy_min_configured: 20 GeV, energy_min_lookup_limit: null, energy_min_used: 20 GeV, showers_per_run_configured: '5',
+#     showers_per_run_configured_max: 5, showers_per_run_max: 5, showers_per_run_min: 5, showers_per_run_used: '5', simulation_rows: 2,
+#     total_showers: 10, view_cone_max_configured: 10 deg, view_cone_max_lookup_limit: null, view_cone_max_used: 10 deg, view_cone_min_configured: 0
+#       deg, view_cone_min_used: 0 deg}
 # schema: astropy-2.0
 run_number primary azimuth_angle zenith_angle energy_min energy_max cores_per_shower core_scatter_max view_cone_min view_cone_max showers_per_run nsb_rate model_version array_layout_name corsika_le_interaction corsika_he_interaction
 1 gamma 180.0 30.0 20.0 30.0 10 1900.0 0.0 10.0 5 0.24053832149999996 7.0.0 LSTN-01 urqmd epos

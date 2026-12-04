@@ -18,20 +18,20 @@
 # - {name: corsika_le_interaction, datatype: string}
 # - {name: corsika_he_interaction, datatype: string}
 # meta: !!omap
-# - cta:
+# - ctao:
 #     activity:
-#       end: '2026-11-06T11:05:10+00:00'
-#       id: 01a1b088-aa22-7538-a0cc-325688475510
+#       end: '2026-12-04T09:59:32+00:00'
+#       id: 01a2407e-9cdc-7273-8df7-3d7ae8f5f93c
 #       name: simtools-production-generate-grid
-#       software: {name: simtools, version: 0.39.1.dev2+g1224d6745}
-#       start: '2026-11-06T11:05:10+00:00'
+#       software: {name: simtools, version: 0.39.1.dev264+gc51f95e57}
+#       start: '2026-12-04T09:59:31+00:00'
 #       type: software
 #     contact: {name: G.Maier, orcid: 0000-0001-9868-4700, organization: CTAO}
 #     context:
 #       application_configuration:
 #         application: production_generate_grid
 #         arguments:
-#           activity_id: 01a1b088-aa22-7538-a0cc-325688475510
+#           activity_id: 01a2407e-9cdc-7273-8df7-3d7ae8f5f93c
 #           application_label: production_generate_grid
 #           array_layout_name: [LSTN-01]
 #           axis:
@@ -49,7 +49,6 @@
 #           energy_range:
 #           - {unit: GeV, value: 30.0}
 #           - {unit: GeV, value: 300.0}
-#           env_file: .env
 #           eslope: -2.0
 #           event_number_first_shower: 1
 #           figure_dpi: 300
@@ -62,7 +61,6 @@
 #           model_version: 7.0.0
 #           number_of_runs: 2
 #           output_file: production_grid_points_horizontal.ecsv
-#           output_path: simtools-tests/v0.40.0/integration_tests/tmp_application_output
 #           overwrite_collection_files: false
 #           primary: gamma
 #           primary_id_type: common_name
@@ -70,9 +68,8 @@
 #           run_number_offset: 0
 #           showers_per_run: 5
 #           showers_per_run_scaling: fixed
-#           simulation_models_git_path: /workdir/external/simulation-models.git
 #           simulation_models_git_revision: v0.19.0
-#           simulation_software: corsika_sim_telarray
+#           simulation_software: [corsika, sim_telarray]
 #           site: North
 #           test: false
 #           total_showers_scaling: fixed
@@ -98,25 +95,25 @@
 #           simulation_models_path: default, simulation_software: cli, site: cli, test: default, total_showers: default, total_showers_scaling: default,
 #           user_email: default, user_name: environment, user_orcid: environment, user_organization: environment, version: default, view_cone: cli,
 #           zenith_angle: default, zenith_angle_scaling_factor: default}
-#     instrument: {site: North}
+#     instrument: {class: site, id: OBS-North, site: North, type: North}
 #     process: {type: simulation}
 #     product:
-#       creation_time: '2026-11-06T11:05:10+00:00'
+#       creation_time: '2026-12-04T09:59:31+00:00'
 #       data:
 #         category: SIM
-#         level: R1
-#         model: {name: undefined_model_name, url: 'https://raw.githubusercontent.com/gammasim/simtools/main/src/simtools/schemas/job_grid_density.schema.yml',
-#           version: 0.0.0}
-#         type: Service
+#         division: Service
+#         level: null
+#         model: {name: production_generate_grid_density, url: 'https://raw.githubusercontent.com/gammasim/simtools/v0.39.0/src/simtools/schemas/job_grid_density.schema.yml',
+#           version: 0.4.0}
+#       description: Generate a simulation production grid for a wide range of simulation parameters.
 #       filename: production_grid_points_horizontal.ecsv
 #       format: ecsv
-#       id: 01a1b088-af40-72e2-abb6-33f78060a435
-#     reference: {version: 2.1.0}
+#       id: 01a2407e-a79f-718d-9dc5-8c9010ae031f
+#       sha256: 'eb99e38eade112a9ff353f0d419b2a0bb6bddf3202684734d4d3c89bf115fb23'
+#     reference: {version: 3.0.0}
 # - {site: North}
-# - {simulation_software: corsika_sim_telarray}
+# - simulation_software: [corsika, sim_telarray]
 # - {coordinate_system: horizontal}
-# - {direction_grid_density: null}
-# - {direction_grid_density_unit: null}
 # - {corsika_limits: simtools-tests/v0.40.0/integration_tests/downloaded/corsika_limits.ecsv}
 # - {job_grid_format_version: 0.4.0}
 # - job_grid_summary: {core_scatter_max_configured: 500 m, core_scatter_max_lookup_limit: '[1466.6, 1743.73] m', core_scatter_max_used: 500

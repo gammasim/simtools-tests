@@ -7,6 +7,7 @@ applications:
     model_version: 7.0.0
     output_path: __INTEGRATION_TESTS_DIRECTORY__/tmp_application_output
     site: South
+    zenith_angle: 40 deg
     label: test
 collection:
   output_path: __INTEGRATION_TESTS_DIRECTORY__/generated/sim_telarray_configurations/7.0.0

@@ -8,7 +8,11 @@ parameter_scan:
     - 7.0.0
     description: Tune for proton telescope trigger scan
     changes:
-      LSTN-01: {}
+      LSTN-01:
+        min_photons:
+          value: 50
+        min_photoelectrons:
+          value: 10
       OBS-North:
         nsb_scaling_factor:
           value: 2.0

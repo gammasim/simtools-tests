@@ -18,7 +18,7 @@ applications:
     primary: gamma
     run_number: 7
     sim_telarray_seed: [1745, 290]
-    simulation_software: corsika
+    simulation_software: [corsika]
     site: South
     zenith_angle: 40
 - application: simtools-simulate-prod
@@ -36,7 +36,7 @@ applications:
     primary: gamma
     sim_telarray_instrument_seed: 1745
     sim_telarray_seed: [290]
-    simulation_software: sim_telarray
+    simulation_software: [sim_telarray]
     site: South
 collection:
 - output_path: __INTEGRATION_TESTS_DIRECTORY__/generated
