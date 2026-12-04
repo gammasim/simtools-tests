@@ -1,0 +1,67 @@
+---
+applications:
+- application: simtools-simulate-flasher
+  configuration:
+    run_mode: dc
+    flasher_dc_pixel_rate: 0 GHz
+    telescopes: MSTS-04
+    model_version: __SCIENCE_MODEL_VERSION__
+    site: South
+    run_number: 10
+    number_of_events: 100
+    instrument_seed: 12345
+    simulation_seed: 12345
+    zenith_angle: 20
+    azimuth_angle: 0
+    label: dc-off
+    output_path: __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/off
+- application: simtools-simulate-flasher
+  configuration:
+    run_mode: dc
+    flasher_dc_pixel_rate: 1.5 GHz
+    telescopes: MSTS-04
+    model_version: __SCIENCE_MODEL_VERSION__
+    site: South
+    run_number: 10
+    number_of_events: 100
+    instrument_seed: 12345
+    simulation_seed: 12345
+    zenith_angle: 20
+    azimuth_angle: 0
+    label: dc-1p5
+    output_path: __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/1p5
+- application: simtools-simulate-flasher
+  configuration:
+    run_mode: dc
+    flasher_dc_pixel_rate: 3 GHz
+    telescopes: MSTS-04
+    model_version: __SCIENCE_MODEL_VERSION__
+    site: South
+    run_number: 10
+    number_of_events: 100
+    instrument_seed: 12345
+    simulation_seed: 12345
+    zenith_angle: 20
+    azimuth_angle: 0
+    label: dc-3
+    output_path: __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/3
+- application: simtools-get-model-parameter
+  configuration:
+    parameter: flasher_dc_relative_photons_at_pixel
+    telescope: MSFx-FlashCam-DC
+    model_version: __SCIENCE_MODEL_VERSION__
+    site: South
+    output_file: photon_map.json
+    output_path: __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/map
+- application: simtools-analyze-flasher-dc
+  configuration:
+    simtel_files:
+    - __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/off/sim_telarray/run000010/flasher_dc_run000010_za20deg_azm000deg_South___SCIENCE_MODEL_VERSION___dc-off.simtel.zst
+    - __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/1p5/sim_telarray/run000010/flasher_dc_run000010_za20deg_azm000deg_South___SCIENCE_MODEL_VERSION___dc-1p5.simtel.zst
+    - __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/3/sim_telarray/run000010/flasher_dc_run000010_za20deg_azm000deg_South___SCIENCE_MODEL_VERSION___dc-3.simtel.zst
+    rates: [0, 1.5, 3]
+    telescope: MSTS-04
+    photon_map: __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/map/photon_map.json
+    output_path: __SCIENCE_REPORT_PATH__
+schema_name: application_workflow.metaschema
+schema_version: 0.7.0

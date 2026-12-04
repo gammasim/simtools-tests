@@ -6,7 +6,7 @@
     "south"
   ],
   "dry_run": false,
-  "campaign_sha256": "a6cb30df65a16db1d25974349f3b0eda43ed095d50a145bc1955aeb87f5fb35c",
+  "campaign_sha256": "f2f5820c2723e438bad506b354d56499c4b236ce8b5ed1e9192a0bf4e09c855e",
   "qualified": false,
   "results": [
     {
@@ -58,48 +58,10 @@
       "id": "saturation.scan.north",
       "test": "saturation.scan",
       "site": "north",
-      "workflow": "workflows/saturation/scan.yml",
-      "baseline": "v0.39.0",
-      "candidate": "v0.40.0",
-      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan",
-      "report": "reports/north/saturation.scan",
-      "run_id": "01a211cc-4934-73fd-b40d-ed46c0a598f3",
-      "runtime": "apptainer (image: /lustre/fs24/group/cta/science_tests/v0.40.0/simtools-prod_20261124-v78050-v2025-11-30-rc-avx2.sif)",
-      "software": {
-        "simtools": "0.39.1.dev282+g6854cbc8b",
-        "simulation_models": null
-      },
-      "output_paths": [
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/north/saturation/LSTN-01/scan/simulation",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/north/saturation/LSTN-02/scan/simulation",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/north/saturation/MSTN-01/scan/simulation",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/LSTN-01",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/LSTN-02",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/MSTN-01",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/LSTN-01/events/30000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/LSTN-01/events/100000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/LSTN-01/events/300000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/LSTN-01/events/1000000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/LSTN-01/events/3000000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/LSTN-02/events/30000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/LSTN-02/events/100000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/LSTN-02/events/300000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/LSTN-02/events/1000000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/LSTN-02/events/3000000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/MSTN-01/events/30000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/MSTN-01/events/100000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/MSTN-01/events/300000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/MSTN-01/events/1000000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/MSTN-01/events/3000000/high"
-      ],
-      "execution": "completed",
-      "status": "pass",
-      "execution_log": "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/north/saturation.scan/execution.log",
-      "publication": {
-        "file_count": 35,
-        "byte_count": 3099960,
-        "warning": "Publication is larger than the compact-report guidance."
-      }
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
     },
     {
       "id": "compare.bias_curves.south",
@@ -118,6 +80,36 @@
       "status": "not_run",
       "execution": "not_run",
       "reason": "Not selected or not executed."
+    },
+    {
+      "id": "flasher_dc.scan.south",
+      "test": "flasher_dc.scan",
+      "site": "south",
+      "workflow": "workflows/flasher_dc/scan.yml",
+      "baseline": "v0.39.0",
+      "candidate": "v0.40.0",
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/flasher_dc.scan",
+      "report": "reports/south/flasher_dc.scan",
+      "run_id": "01a24099-c869-75b6-ac46-15b675183a64",
+      "runtime": "host (no container)",
+      "software": {
+        "simtools": "0.39.1.dev337+gd1ea2c9a8.d20261202",
+        "simulation_models": "202611-flashcam-flasher"
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.40.0/south/flasher_dc/off",
+        "/lustre/fs24/group/cta/science_tests/v0.40.0/south/flasher_dc/1p5",
+        "/lustre/fs24/group/cta/science_tests/v0.40.0/south/flasher_dc/3",
+        "/lustre/fs24/group/cta/science_tests/v0.40.0/south/flasher_dc/map",
+        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/flasher_dc.scan"
+      ],
+      "execution": "completed",
+      "status": "pass",
+      "execution_log": "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/flasher_dc.scan/execution.log",
+      "publication": {
+        "file_count": 3,
+        "byte_count": 971850
+      }
     },
     {
       "id": "production.bias_curves.collect.south",
@@ -150,48 +142,10 @@
       "id": "saturation.scan.south",
       "test": "saturation.scan",
       "site": "south",
-      "workflow": "workflows/saturation/scan.yml",
-      "baseline": "v0.39.0",
-      "candidate": "v0.40.0",
-      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan",
-      "report": "reports/south/saturation.scan",
-      "run_id": "01a211cc-4934-73fd-b40d-ed46c0a598f3",
-      "runtime": "apptainer (image: /lustre/fs24/group/cta/science_tests/v0.40.0/simtools-prod_20261124-v78050-v2025-11-30-rc-avx2.sif)",
-      "software": {
-        "simtools": "0.39.1.dev282+g6854cbc8b",
-        "simulation_models": null
-      },
-      "output_paths": [
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/south/saturation/LSTS-01/scan/simulation",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/south/saturation/MSTS-01/scan/simulation",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/south/saturation/SSTS-01/scan/simulation",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/LSTS-01",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/MSTS-01",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/SSTS-01",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/LSTS-01/events/30000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/LSTS-01/events/100000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/LSTS-01/events/300000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/LSTS-01/events/1000000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/LSTS-01/events/3000000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/MSTS-01/events/30000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/MSTS-01/events/100000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/MSTS-01/events/300000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/MSTS-01/events/1000000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/MSTS-01/events/3000000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/SSTS-01/events/30000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/SSTS-01/events/100000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/SSTS-01/events/300000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/SSTS-01/events/1000000/high",
-        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/SSTS-01/events/3000000/high"
-      ],
-      "execution": "completed",
-      "status": "pass",
-      "execution_log": "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/saturation.scan/execution.log",
-      "publication": {
-        "file_count": 37,
-        "byte_count": 3269076,
-        "warning": "Publication is larger than the compact-report guidance."
-      }
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
     }
   ],
   "production_history": [
