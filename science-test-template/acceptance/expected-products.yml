@@ -44,3 +44,10 @@ tests:
   - __SCIENCE_REPORT_PATH__/*/flasher_response.ecsv
   - __SCIENCE_REPORT_PATH__/*/flasher_response_summary.ecsv
   - __SCIENCE_REPORT_PATH__/*/flasher_response.pdf
+  flasher_dc.scan:
+  - __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/off/sim_telarray/run000010/*.simtel.zst
+  - __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/1p5/sim_telarray/run000010/*.simtel.zst
+  - __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/3/sim_telarray/run000010/*.simtel.zst
+  - __SCIENCE_REPORT_PATH__/flasher_dc_pixels.ecsv
+  - __SCIENCE_REPORT_PATH__/flasher_dc_summary.json
+  - __SCIENCE_REPORT_PATH__/flasher_dc.pdf
