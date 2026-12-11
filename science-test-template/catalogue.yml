@@ -48,6 +48,42 @@ tests:
     - __SCIENCE_CANDIDATE_SITE_PATH__/derived/bias_curves/*/bias_curve.ecsv
     - __SCIENCE_BASELINE_SITE_PATH__/derived/bias_curves/*/bias_curve.ecsv
     result_status_file: __SCIENCE_REPORT_PATH__/science-comparison.json
+  compare.obdeect.trigger_histograms:
+    workflow: workflows/comparison/trigger_histograms.yml
+    sites: [north, south]
+    tier: release-light
+    depends_on: [derive.trigger_histograms]
+    requires:
+    - __SCIENCE_CANDIDATE_SITE_PATH__/derived/trigger_histograms/**/*.hdf5
+    - __SCIENCE_BASELINE_SITE_PATH__/derived/trigger_histograms/**/*.hdf5
+    acceptance_rule: obdeect-gamma-events
+    reviewed_grid: __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
+  compare.obdeect.bias_curves:
+    acceptance_rule: obdeect-bias-curves
+    workflow: workflows/comparison/bias_curves.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: analysis
+    depends_on: [derive.bias_curves]
+    requires:
+    - __SCIENCE_CANDIDATE_SITE_PATH__/derived/bias_curves/*/bias_curve.ecsv
+    - __SCIENCE_BASELINE_SITE_PATH__/derived/bias_curves/*/bias_curve.ecsv
+    result_status_file: __SCIENCE_REPORT_PATH__/science-comparison.json
+  # PROVISIONAL. No simtools application runs the parity gates: the workflow has no steps, and the
+  # gate is the obdeect-parity acceptance rule on the parity.json written by the obdeect-validation
+  # post-step (scripts/science_parity.py) into the candidate release directory before this test.
+  compare.obdeect.parity:
+    acceptance_rule: obdeect-parity
+    workflow: workflows/comparison/parity.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: analysis
+    depends_on: [derive.trigger_histograms, derive.bias_curves]
+    requires:
+    - __SCIENCE_CANDIDATE_SITE_PATH__/derived/trigger_histograms/**/*.hdf5
+    - __SCIENCE_BASELINE_SITE_PATH__/derived/trigger_histograms/**/*.hdf5
+    - __SCIENCE_CANDIDATE_SITE_PATH__/derived/bias_curves/*/bias_curve.ecsv
+    - __SCIENCE_BASELINE_SITE_PATH__/derived/bias_curves/*/bias_curve.ecsv
   production.gamma:
     workflow: workflows/production/gamma_submit.yml
     sites: [north, south]

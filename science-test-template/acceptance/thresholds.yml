@@ -91,6 +91,131 @@ rules:
       minimum_entries: 100
       warning_maximum: 0.03
       maximum: 0.05
+  # obdeect parity rules (variant obdeect, see ../README.md). Margins from the obdeect
+  # validation plan (validation-plan/README.md section 2, agreed 2026-12-06).
+  # PROVISIONAL: the G-EQ equivalence test (90 % CI inside +-delta, SE <= delta/4) is not
+  # expressible here; these are one-sided limits on the release-to-release metrics.
+  # Not yet implemented here: paired trigger-probability difference per bin (+-0.02),
+  # triggered-count ratio (+-2 %). They need metric keys the comparison does not write.
+  obdeect-gamma-events:
+    mode: thresholds
+    metrics:
+    # PROVISIONAL: every simulated event must be paired (plan: matched pairs = simulated events).
+    - file: __SCIENCE_REPORT_PATH__/comparison_inventory.json
+      key: matched_pair_count
+      minimum: 1
+    - file: __SCIENCE_REPORT_PATH__/comparison_inventory.json
+      key: pairing_error_count
+      maximum: 0
+    - file: __SCIENCE_REPORT_PATH__/comparison_statistics.json
+      key: baseline.simulated_event_count
+      minimum: 1
+    - file: __SCIENCE_REPORT_PATH__/comparison_statistics.json
+      key: comparison_sets.0.simulated_event_count
+      minimum: 1
+    # PROVISIONAL: KS on core distance of triggered events, sample size >= 1e4 (plan), limit 0.01.
+    - file: __SCIENCE_REPORT_PATH__/comparison_metrics.csv
+      key: value
+      format: csv
+      select:
+        plot: distribution_core_distance
+        scope: whole_array
+        population: triggered
+        metric: ks
+      minimum_entries: 10000
+      maximum: 0.01
+    - file: __SCIENCE_REPORT_PATH__/comparison_metrics.csv
+      key: value
+      format: csv
+      select:
+        plot:
+        - distribution_core_distance_LST?
+        - distribution_core_distance_MST?
+        - distribution_core_distance_SST?
+        scope: telescope_type
+        population: triggered
+        metric: ks
+      minimum_entries: 10000
+      maximum: 0.01
+    # PROVISIONAL: Wasserstein on trigger multiplicity, limit 0.01 (plan).
+    - file: __SCIENCE_REPORT_PATH__/comparison_metrics.csv
+      key: normalized_value
+      format: csv
+      select:
+        plot: trigger_multiplicity
+        scope: whole_array
+        population: triggered
+        metric: wasserstein
+      minimum_entries: 1000
+      maximum: 0.01
+    - file: __SCIENCE_REPORT_PATH__/comparison_metrics.csv
+      key: normalized_value
+      format: csv
+      select:
+        plot:
+        - trigger_multiplicity_LST?
+        - trigger_multiplicity_MST?
+        - trigger_multiplicity_SST?
+        scope: telescope_type
+        population: triggered
+        metric: wasserstein
+      minimum_entries: 1000
+      maximum: 0.01
+    # PROVISIONAL: Jensen-Shannon on telescope participation fraction, limit 0.01 (plan).
+    - file: __SCIENCE_REPORT_PATH__/comparison_metrics.csv
+      key: value
+      format: csv
+      select:
+        plot: telescope_participation_fraction
+        scope: whole_array
+        population: triggered
+        metric: jensen_shannon
+      minimum_entries: 1000
+      maximum: 0.01
+    - file: __SCIENCE_REPORT_PATH__/comparison_metrics.csv
+      key: value
+      format: csv
+      select:
+        plot:
+        - telescope_participation_fraction_LST?
+        - telescope_participation_fraction_MST?
+        - telescope_participation_fraction_SST?
+        scope: telescope_type
+        population: triggered
+        metric: jensen_shannon
+      minimum_entries: 1000
+      maximum: 0.01
+  # PROVISIONAL, advisory only. Plan limits: proton and NSB rate ratio within +-10 % for
+  # rates >= 100 Hz; safe threshold within +-1 %. Enforced only once a tolerance is passed to
+  # the bias-curve comparison (compare_results); the key layout of science-comparison.json
+  # is not checked here.
+  obdeect-bias-curves:
+    mode: advisory
+    metrics: []
+  # PROVISIONAL, not referenced by any catalogue entry (the flasher scan has no baseline
+  # comparison step yet). Plan limits: mean charge +-1 %, charge RMS +-3 %, saturation onset
+  # +-3 %, per telescope.
+  obdeect-flasher-response:
+    mode: advisory
+    metrics: []
+  # PROVISIONAL. Gates the obdeect parity post-step (obdeect-validation/scripts/science_parity.py,
+  # run outside simtools; it writes <candidate release>/obdeect-parity/parity.json). The file holds
+  # the TOST verdicts (PASS, FAIL, UNDERPOWERED, MISSING) per site and test; non_pass_count counts
+  # the tests that are not PASS. A missing file or key is an error; a count above 0 is a warning.
+  # Plan limits: triggered-count ratio +-2 %, trigger probability per bin +-0.02, bias rate
+  # ratio +-10 % (rates >= 100 Hz).
+  obdeect-parity:
+    mode: thresholds
+    metrics:
+    - file: __SCIENCE_CANDIDATE_PATH__/obdeect-parity/parity.json
+      key: sites.north.non_pass_count
+      maximum: 0
+    - file: __SCIENCE_CANDIDATE_PATH__/obdeect-parity/parity.json
+      key: sites.south.non_pass_count
+      maximum: 0
+    - file: __SCIENCE_CANDIDATE_PATH__/obdeect-parity/parity.json
+      key: non_pass_count
+      maximum: 0
   atmosphere-common-wavelengths:
     mode: thresholds
     metrics:
