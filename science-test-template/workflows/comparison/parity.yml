@@ -1,6 +1,0 @@
----
-# No simtools application: the parity gates run in obdeect-validation (scripts/science_parity.py)
-# and are checked by the obdeect-parity acceptance rule. PROVISIONAL.
-applications: []
-schema_name: application_workflow.metaschema
-schema_version: 0.7.0

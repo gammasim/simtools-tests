@@ -1,0 +1,18 @@
+---
+# PROVISIONAL. Statistical equivalence of the candidate with the baseline: each test is
+# equivalent when the 90 % interval of the relative difference lies inside its margin.
+# The sample files (per test: one value per run or shower cluster) are written by the
+# extraction step of the obdeect release before this test.
+applications:
+- application: simtools-compare-science-results
+  configuration:
+    comparison_type: equivalence
+    baseline_path: __SCIENCE_BASELINE_SITE_PATH__/equivalence/samples.yml
+    candidate_path: __SCIENCE_CANDIDATE_SITE_PATH__/equivalence/samples.yml
+    tolerance:
+    - triggered_count_ratio=0.02
+    - trigger_probability=0.02
+    - nsb_bias_rate=0.10
+    output_path: __SCIENCE_REPORT_PATH__
+schema_name: application_workflow.metaschema
+schema_version: 0.7.0

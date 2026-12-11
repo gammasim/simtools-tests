@@ -7,7 +7,7 @@ applications:
     angular_distance_bin_width: 0.5 deg
     core_distance_bin_width: 20 m
     minimum_triggered_telescopes: 2
-    production_path: __SCIENCE_CANDIDATE_SITE_PATH__
+    production_path: __SCIENCE_CANDIDATE_SITE_PATH__/gamma
     select:
     - configuration.primary=gamma
     site: __SCIENCE_SITE__

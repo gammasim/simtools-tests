@@ -1,0 +1,15 @@
+---
+files:
+- file_name: science_tests/flasher_response/baseline/LSTN-01/flasher_response_summary.ecsv
+  sha256: f9b52a1009e259a1c8d936e78c079321598247e11d3b5b28325e81827e9d3614
+  description: Baseline flasher response summary for LSTN-01.
+- file_name: science_tests/flasher_response/candidate/LSTN-01/flasher_response_summary.ecsv
+  sha256: 57a3670952f19c75a6c913e8abd677105e7c4b359a31f4574dcd32134087b39a
+  description: Candidate flasher response summary for LSTN-01.
+- file_name: science_tests/science_equivalence_baseline.yml
+  sha256: 1c6bdd102cc4a0d21ddd185d0b515bef15e5bf496b9a0ee4922e9ee6fb785f50
+  description: Reference samples for equivalence tests (North and South).
+- file_name: science_tests/science_equivalence_candidate.yml
+  sha256: 5727d4d071414b2b397c3474b288662291b30362f66bb65626a35cf5d3da150a
+  description: Candidate samples for equivalence tests (North and South; one empty
+    test).

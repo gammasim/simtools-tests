@@ -5,6 +5,12 @@ catalogue: ../../../science-test-template/catalogue.yml
 required_sites: [north, south]
 baseline: v0.40.0
 release_label: v0.41.0
+simtools_version: 0.41.0
+# CORSIKA high-energy/low-energy interaction models (science-test-template gamma_job_grid.yml).
+interaction_model: qgs3/urqmd
+# The release swaps the simulation chain (obdeect), is a new simtools release, and uses
+# released models v0.19.0 where v0.40.0 used `main`.
+declared_axis: [simtools, simulation_software, models_revision]
 simulation_models_git_revision: v0.19.0
 model_version: 8.0.0
 expected_changes: []

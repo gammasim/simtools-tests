@@ -38,9 +38,9 @@ tests:
   compare.obdeect.bias_curves:
   - __SCIENCE_REPORT_PATH__/science-comparison.json
   - __SCIENCE_REPORT_PATH__/report.pdf
-  compare.obdeect.parity:
-  - __SCIENCE_CANDIDATE_PATH__/obdeect-parity/parity.json
-  - __SCIENCE_CANDIDATE_PATH__/obdeect-parity/parity.md
+  compare.obdeect.equivalence:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
   compare.atmospheres:
   - __SCIENCE_REPORT_PATH__/atmosphere_profiles.pdf
   - __SCIENCE_REPORT_PATH__/atmosphere_transmission.pdf
@@ -54,6 +54,9 @@ tests:
   - __SCIENCE_REPORT_PATH__/*/flasher_response.ecsv
   - __SCIENCE_REPORT_PATH__/*/flasher_response_summary.ecsv
   - __SCIENCE_REPORT_PATH__/*/flasher_response.pdf
+  compare.flasher_response:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
   flasher_dc.scan:
   - __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/off/sim_telarray/run000010/*.simtel.zst
   - __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/1p5/sim_telarray/run000010/*.simtel.zst

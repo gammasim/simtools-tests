@@ -18,7 +18,7 @@ simulation models). The chain is set in its `release.yml` under `configuration_o
 Tests: `production.gamma.*`, `derive.trigger_histograms`, `compare.obdeect.trigger_histograms`,
 `production.bias_curves.*`, `derive.bias_curves`, `compare.obdeect.bias_curves`,
 `flasher_response.scan`. Acceptance limits for the obdeect rules are provisional; the equivalence
-gates are evaluated by an obdeect-validation post-step.
+gates are evaluated by `simtools-compare-science-results --comparison_type equivalence`.
 
 Dry run (set `SIMTOOLS_SCIENCE_TESTS_ROOT`; production is submitted only after grid review):
 

@@ -4,8 +4,8 @@ __SCIENCE_CANDIDATE_PATH__: ${SIMTOOLS_SCIENCE_TESTS_ROOT}/v0.41.0
 __SCIENCE_BASELINE_PATH__: ${SIMTOOLS_SCIENCE_TESTS_ROOT}/v0.40.0
 __SCIENCE_BASELINE_IMAGE_PATH__: ${SIMTOOLS_SCIENCE_TESTS_ROOT}/v0.40.0/simtools-prod_20261124-v78050-v2025-11-30-rc-avx2.sif
 __PRODUCTION_CONFIGURATION_PATH__: ${SIMTOOLS_SCIENCE_TESTS_ROOT}/production-configuration/data
-# Candidate image: simtools + obdeect + reference sim_telarray (obdeect-validation containers/apptainer/build-image.sh).
-__SCIENCE_CONTAINER_IMAGE_PATH__: ${SIMTOOLS_SCIENCE_TESTS_ROOT}/v0.41.0/obdeect-validation-mode3.sif
+# Candidate image: simtools-dev base (CORSIKA, sim_telarray, obdeect) plus the simtools working copy; build with images/build.sh in the workspace.
+__SCIENCE_CONTAINER_IMAGE_PATH__: ${SIMTOOLS_SCIENCE_TESTS_ROOT}/v0.41.0/simtools-science-dev.sif
 __CORSIKA_INTERACTION_TABLE_PATH__: ${SIMTOOLS_SCIENCE_TESTS_ROOT}/corsika7-interaction-tables/interaction-tables
 # Released simulation models (model version 8.0.0).
 simulation_models_git_path: ${SIMTOOLS_SCIENCE_TESTS_ROOT}/simulation-models

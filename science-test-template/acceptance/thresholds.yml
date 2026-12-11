@@ -91,7 +91,7 @@ rules:
       minimum_entries: 100
       warning_maximum: 0.03
       maximum: 0.05
-  # obdeect parity rules (variant obdeect, see ../README.md). Margins from the obdeect
+  # obdeect equivalence rules (variant obdeect, see ../README.md). Margins from the obdeect
   # validation plan (validation-plan/README.md section 2, agreed 2026-12-06).
   # PROVISIONAL: the G-EQ equivalence test (90 % CI inside +-delta, SE <= delta/4) is not
   # expressible here; these are one-sided limits on the release-to-release metrics.
@@ -192,29 +192,30 @@ rules:
   obdeect-bias-curves:
     mode: advisory
     metrics: []
-  # PROVISIONAL, not referenced by any catalogue entry (the flasher scan has no baseline
-  # comparison step yet). Plan limits: mean charge +-1 %, charge RMS +-3 %, saturation onset
-  # +-3 %, per telescope.
+  # PROVISIONAL. Gates compare.flasher_response (simtools-compare-science-results, comparison_type flasher_response) on the maxima
+  # over telescopes and gain channels: mean charge +-1 %, charge RMS +-3 %. Saturation onset
+  # (plan limit +-3 %) is reported in the same file but not gated: the key is omitted when no
+  # telescope has an onset on both sides, and acceptance has no optional metrics yet.
   obdeect-flasher-response:
-    mode: advisory
-    metrics: []
-  # PROVISIONAL. Gates the obdeect parity post-step (obdeect-validation/scripts/science_parity.py,
-  # run outside simtools; it writes <candidate release>/obdeect-parity/parity.json). The file holds
-  # the TOST verdicts (PASS, FAIL, UNDERPOWERED, MISSING) per site and test; non_pass_count counts
-  # the tests that are not PASS. A missing file or key is an error; a count above 0 is a warning.
-  # Plan limits: triggered-count ratio +-2 %, trigger probability per bin +-0.02, bias rate
-  # ratio +-10 % (rates >= 100 Hz).
-  obdeect-parity:
     mode: thresholds
     metrics:
-    - file: __SCIENCE_CANDIDATE_PATH__/obdeect-parity/parity.json
-      key: sites.north.non_pass_count
-      maximum: 0
-    - file: __SCIENCE_CANDIDATE_PATH__/obdeect-parity/parity.json
-      key: sites.south.non_pass_count
-      maximum: 0
-    - file: __SCIENCE_CANDIDATE_PATH__/obdeect-parity/parity.json
-      key: non_pass_count
+    - file: __SCIENCE_REPORT_PATH__/science-comparison.json
+      key: summary.max_mean_charge_relative_difference
+      maximum: 0.01
+    - file: __SCIENCE_REPORT_PATH__/science-comparison.json
+      key: summary.max_charge_rms_relative_difference
+      maximum: 0.03
+  # PROVISIONAL. Gates compare.obdeect.equivalence (simtools-compare-science-results). The
+  # comparison lists a verdict per test (PASS, FAIL, UNDERPOWERED, MISSING); summary.non_pass_count
+  # counts the tests that are not PASS. A missing file or key is an error; a count above 0 is
+  # a failure. Margins (workflow equivalence.yml): triggered-count ratio +-2 %, trigger
+  # probability per bin +-0.02, NSB bias rate ratio +-10 % (rates >= 100 Hz). The proton bias
+  # rate is not gated: it would need about 3600 runs per side.
+  obdeect-equivalence:
+    mode: thresholds
+    metrics:
+    - file: __SCIENCE_REPORT_PATH__/science-comparison.json
+      key: summary.non_pass_count
       maximum: 0
   atmosphere-common-wavelengths:
     mode: thresholds
