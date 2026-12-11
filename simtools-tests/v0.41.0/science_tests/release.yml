@@ -1,0 +1,19 @@
+---
+# v0.41.0: the candidate is the obdeect chain (all components including the native camera model),
+# compared with the sim_telarray products of v0.40.0 (model 8.0.0).
+catalogue: ../../../science-test-template/catalogue.yml
+required_sites: [north, south]
+baseline: v0.40.0
+release_label: v0.41.0
+simulation_models_git_revision: v0.19.0
+model_version: 8.0.0
+expected_changes: []
+configuration_overrides:
+  production.gamma.grid:
+    simulation_software: [corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera]
+  production.bias_curves.grid:
+    simulation_software: [corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera]
+  flasher_response.scan:
+    simulation_software: [obdeect_flasher, obdeect_camera]
+  compare.obdeect.trigger_histograms:
+    compare_by: []
