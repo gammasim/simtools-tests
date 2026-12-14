@@ -3,8 +3,8 @@ applications:
 - application: simtools-compare-productions
   configuration:
     comparison_level: computing
-    baseline_path: __SCIENCE_BASELINE_SITE_PATH__
-    candidate_path: __SCIENCE_CANDIDATE_SITE_PATH__
+    baseline_path: __SCIENCE_BASELINE_SITE_PATH__/gamma
+    candidate_path: __SCIENCE_CANDIDATE_SITE_PATH__/gamma
     baseline_label: __SCIENCE_BASELINE_LABEL__
     candidate_label: __SCIENCE_RELEASE_LABEL__
     report_mode: compact

@@ -50,6 +50,7 @@ tests:
     - __SCIENCE_BASELINE_SITE_PATH__/derived/bias_curves/*/bias_curve.ecsv
     result_status_file: __SCIENCE_REPORT_PATH__/science-comparison.json
   compare.obdeect.trigger_histograms:
+    production_path: __SCIENCE_CANDIDATE_SITE_PATH__/gamma
     workflow: workflows/comparison/trigger_histograms.yml
     sites: [north, south]
     tier: release-light
@@ -81,10 +82,8 @@ tests:
     runtime_role: analysis
     depends_on: [derive.trigger_histograms, derive.bias_curves]
     requires:
-    - __SCIENCE_CANDIDATE_SITE_PATH__/derived/trigger_histograms/**/*.hdf5
-    - __SCIENCE_BASELINE_SITE_PATH__/derived/trigger_histograms/**/*.hdf5
-    - __SCIENCE_CANDIDATE_SITE_PATH__/derived/bias_curves/*/bias_curve.ecsv
-    - __SCIENCE_BASELINE_SITE_PATH__/derived/bias_curves/*/bias_curve.ecsv
+    - __SCIENCE_CANDIDATE_SITE_PATH__/equivalence/samples.yml
+    - __SCIENCE_BASELINE_SITE_PATH__/equivalence/samples.yml
   production.gamma:
     workflow: workflows/production/gamma_submit.yml
     sites: [north, south]
@@ -115,6 +114,7 @@ tests:
     reviewed_grid: __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
     derived_output: __SCIENCE_CANDIDATE_SITE_PATH__/derived/trigger_histograms
   compare.trigger_histograms:
+    production_path: __SCIENCE_CANDIDATE_SITE_PATH__/gamma
     workflow: workflows/comparison/trigger_histograms.yml
     sites: [north, south]
     tier: release-light

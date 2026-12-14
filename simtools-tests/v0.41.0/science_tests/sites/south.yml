@@ -6,11 +6,22 @@ required_tests:
 - production.bias_curves.submit
 - production.bias_curves.collect
 - derive.bias_curves
-- compare.bias_curves
+- compare.obdeect.bias_curves
+- production.gamma.collect
+- derive.trigger_histograms
+- compare.obdeect.trigger_histograms
+- compare.obdeect.equivalence
 - flasher_response.scan
 array_layout_name: CTAO-South-Beta
 camera_telescopes: [LSTS-01, MSTS-01, SSTS-01]
 telescope_configuration_overrides:
+  flasher_response.scan:
+    LSTS-01:
+      simulation_software: [obdeect_flasher, obdeect_camera]
+    MSTS-01:
+      simulation_software: [obdeect_flasher, obdeect_camera]
+    SSTS-01:
+      simulation_software: [obdeect_flasher, obdeect_camera]
   production.bias_curves.grid:
     LSTS-01:
       proton_showers_per_run: 10000

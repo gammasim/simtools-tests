@@ -19,7 +19,5 @@ configuration_overrides:
     simulation_software: [corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera]
   production.bias_curves.grid:
     simulation_software: [corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera]
-  flasher_response.scan:
-    simulation_software: [obdeect_flasher, obdeect_camera]
   compare.obdeect.trigger_histograms:
     compare_by: []
