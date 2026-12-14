@@ -1,0 +1,6 @@
+---
+# Model-parameter overrides for the LSTN-02 camera-efficiency test.
+# Entries are {element: {model parameter path: value}}.
+LSTN-design:
+  telescope.camera.entrance.transmission:
+    value: 0.1
