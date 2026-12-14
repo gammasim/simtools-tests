@@ -50,6 +50,10 @@ jobs:
           for version_directory in "${version_directories[@]}"; do
             version="${version_directory#simtools-tests/}"
             version="${version%/}"
+            if [[ ! -d "${version_directory}integration_tests" ]]; then
+              echo "No integration tests for ${version}; skipping."
+              continue
+            fi
             echo "Validating test resources for ${version}"
             simtools-generate-test-resources \
               --test_directory . \

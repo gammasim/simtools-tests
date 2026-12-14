@@ -7,7 +7,7 @@ tests:
   - __SCIENCE_CANDIDATE_SITE_PATH__/bias_curves/*/scan_grids/nsb/scan_grid.ecsv
   - __SCIENCE_CANDIDATE_SITE_PATH__/bias_curves/*/scan_grids/proton/scan_grid.ecsv
   production.gamma:
-  - __SCIENCE_CANDIDATE_SITE_PATH__/**/submission.json
+  - __SCIENCE_CANDIDATE_SITE_PATH__/gamma/**/submission.json
   production.bias_curves.submit:
   - __SCIENCE_CANDIDATE_SITE_PATH__/bias_curves/*/jobs/nsb/*/submission.json
   - __SCIENCE_CANDIDATE_SITE_PATH__/bias_curves/*/jobs/proton/*/submission.json
@@ -21,7 +21,7 @@ tests:
   - __SCIENCE_REPORT_PATH__/science-comparison.json
   - __SCIENCE_REPORT_PATH__/report.pdf
   production.gamma.collect:
-  - __SCIENCE_CANDIDATE_SITE_PATH__/**/simulate_prod_job_metadata.yml
+  - __SCIENCE_CANDIDATE_SITE_PATH__/gamma/**/simulate_prod_job_metadata.yml
   derive.trigger_histograms:
   - __SCIENCE_CANDIDATE_SITE_PATH__/derived/trigger_histograms/**/*.hdf5
   compare.trigger_histograms:
@@ -31,6 +31,16 @@ tests:
   compare.compute_resources:
   - __SCIENCE_REPORT_PATH__/resource_requirements.md
   - __SCIENCE_REPORT_PATH__/resource_requirements.json
+  compare.obdeect.trigger_histograms:
+  - __SCIENCE_REPORT_PATH__/comparison_inventory.json
+  - __SCIENCE_REPORT_PATH__/comparison_statistics.json
+  - __SCIENCE_REPORT_PATH__/comparison_metrics.csv
+  compare.obdeect.bias_curves:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
+  compare.obdeect.equivalence:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
   compare.atmospheres:
   - __SCIENCE_REPORT_PATH__/atmosphere_profiles.pdf
   - __SCIENCE_REPORT_PATH__/atmosphere_transmission.pdf
@@ -44,6 +54,9 @@ tests:
   - __SCIENCE_REPORT_PATH__/*/flasher_response.ecsv
   - __SCIENCE_REPORT_PATH__/*/flasher_response_summary.ecsv
   - __SCIENCE_REPORT_PATH__/*/flasher_response.pdf
+  compare.flasher_response:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
   flasher_dc.scan:
   - __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/off/sim_telarray/run000010/*.simtel.zst
   - __SCIENCE_CANDIDATE_SITE_PATH__/flasher_dc/1p5/sim_telarray/run000010/*.simtel.zst

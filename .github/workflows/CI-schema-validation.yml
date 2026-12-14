@@ -35,9 +35,9 @@ jobs:
 
       - name: Installation
         run: |
-          # Use the matching simtools branch until its schema changes reach main.
+          # Use the production_path schema from gammasim/simtools#2874 until it reaches main.
           python -m pip install \
-            "git+https://github.com/gammasim/simtools.git@main"
+            "git+https://github.com/gammasim/simtools.git@e16e3896b6875d7bdc580da2de0f6caac99ebe01"
 
       - name: Workflow and science-test config validation
         env:
