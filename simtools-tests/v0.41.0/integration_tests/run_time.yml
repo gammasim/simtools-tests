@@ -1,0 +1,12 @@
+---
+runtime_environment:
+  container_engine: apptainer
+  image: /lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261214-v78050-v2025-11-30-rc-avx2.sif
+  options:
+    - --cleanenv
+    - --bind /cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools-tests
+    - --bind /cephfs/users/maierg/CTA/simpipe/202612/science-tests/simulation-models:/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simulation-models:ro
+    - --bind /lustre/fs24/group/cta/science_tests/corsika7-interaction-tables/interaction-tables:/lustre/fs24/group/cta/science_tests/corsika7-interaction-tables/interaction-tables:ro
+    - --env SIMTOOLS_TESTS_PATH=/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools-tests
+    - --env SIMTOOLS_SIMULATION_MODELS_PATH=/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simulation-models
+    - --env SIMTOOLS_CORSIKA_INTERACTION_TABLE_PATH=/lustre/fs24/group/cta/science_tests/corsika7-interaction-tables/interaction-tables

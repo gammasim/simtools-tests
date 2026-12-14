@@ -7,3 +7,6 @@ simtools.code-workspace
 
 # Local environment variables and secrets
 .env
+
+# temp generate files
+tmp*
