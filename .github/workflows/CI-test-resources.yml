@@ -18,6 +18,12 @@ jobs:
     permissions:
       contents: read
 
+    env:
+      # TEMPORARY (simulation-models-refactoring): revert to main/release before merge
+      SIMTOOLS_REF: simulation-models-refactoring
+      # TEMPORARY (simulation-models-refactoring): revert to main/release before merge
+      OBDEECT_REF: 202612-simulation-models-refactoring
+
     steps:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6
@@ -27,10 +33,22 @@ jobs:
         with:
           python-version: "3.14"
 
+      - name: Install obdeect
+        run: |
+          # Root meta-package plus components, all from the same branch commit.
+          python -m pip install \
+            "git+https://github.com/gammasim/obdeect.git@${OBDEECT_REF}" \
+            "git+https://github.com/gammasim/obdeect.git@${OBDEECT_REF}#subdirectory=src/camera" \
+            "git+https://github.com/gammasim/obdeect.git@${OBDEECT_REF}#subdirectory=src/propagation" \
+            "git+https://github.com/gammasim/obdeect.git@${OBDEECT_REF}#subdirectory=src/ray_tracing" \
+            "git+https://github.com/gammasim/obdeect.git@${OBDEECT_REF}#subdirectory=src/shower" \
+            "git+https://github.com/gammasim/obdeect.git@${OBDEECT_REF}#subdirectory=src/sources" \
+            "git+https://github.com/gammasim/obdeect.git@${OBDEECT_REF}#subdirectory=src/stream"
+
       - name: Install simtools
         run: |
           python -m pip install \
-            "git+https://github.com/gammasim/simtools.git@main"
+            "git+https://github.com/gammasim/simtools.git@${SIMTOOLS_REF}"
 
       - name: Validate test resources for all versions
         run: |
