@@ -1,0 +1,14 @@
+---
+# PROVISIONAL. Compares the per-telescope flasher-response summaries of the candidate with those of
+# the baseline release. Both are published release reports (reports/<site>/flasher_response.scan).
+applications:
+- application: simtools-compare-science-results
+  configuration:
+    comparison_type: flasher_response
+    candidate_path: __SCIENCE_CANDIDATE_REPORTS_PATH__/flasher_response.scan
+    baseline_path: __SCIENCE_BASELINE_REPORTS_PATH__/flasher_response.scan
+    baseline_label: __SCIENCE_BASELINE_LABEL__
+    candidate_label: __SCIENCE_RELEASE_LABEL__
+    output_path: __SCIENCE_REPORT_PATH__
+schema_name: application_workflow.metaschema
+schema_version: 0.7.0

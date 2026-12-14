@@ -15,17 +15,17 @@ tel_eff:
   value: 0.24103969376976273
   description: Telescope total efficiency with gaps (was A-PERF-2020)
 tot_sens:
-  value: 0.47930069565090605
+  value: 0.47960100879582823
   description: Telescope total Cherenkov light efficiency / sqrt(total NSB efficiency)
     (A-PERF-2025/B-TEL-0090)
 nsb_rate:
   value:
-    value: 0.27521391784335947
+    value: 0.27486936276956914
     unit: GHz
   description: Expected NSB pixel rate for the provided NSB spectrum
 nsb_ref:
   value:
-    value: 0.24782388042792278
+    value: 0.2483283300908183
     unit: GHz
   description: Expected NSB pixel rate for the reference NSB
 muon_frac:

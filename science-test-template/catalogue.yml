@@ -36,6 +36,7 @@ tests:
     runtime_role: camera
     depends_on: [production.bias_curves.collect]
     requires_completed_production: true
+    production_path: __SCIENCE_CANDIDATE_SITE_PATH__/bias_curves
     derived_output: __SCIENCE_CANDIDATE_SITE_PATH__/derived/bias_curves
   compare.bias_curves:
     acceptance_rule: bias-curves-provisional
@@ -48,6 +49,41 @@ tests:
     - __SCIENCE_CANDIDATE_SITE_PATH__/derived/bias_curves/*/bias_curve.ecsv
     - __SCIENCE_BASELINE_SITE_PATH__/derived/bias_curves/*/bias_curve.ecsv
     result_status_file: __SCIENCE_REPORT_PATH__/science-comparison.json
+  compare.obdeect.trigger_histograms:
+    production_path: __SCIENCE_CANDIDATE_SITE_PATH__/gamma
+    workflow: workflows/comparison/trigger_histograms.yml
+    sites: [north, south]
+    tier: release-light
+    depends_on: [derive.trigger_histograms]
+    requires:
+    - __SCIENCE_CANDIDATE_SITE_PATH__/derived/trigger_histograms/**/*.hdf5
+    - __SCIENCE_BASELINE_SITE_PATH__/derived/trigger_histograms/**/*.hdf5
+    acceptance_rule: obdeect-gamma-events
+    reviewed_grid: __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
+  compare.obdeect.bias_curves:
+    acceptance_rule: obdeect-bias-curves
+    workflow: workflows/comparison/bias_curves.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: analysis
+    depends_on: [derive.bias_curves]
+    requires:
+    - __SCIENCE_CANDIDATE_SITE_PATH__/derived/bias_curves/*/bias_curve.ecsv
+    - __SCIENCE_BASELINE_SITE_PATH__/derived/bias_curves/*/bias_curve.ecsv
+    result_status_file: __SCIENCE_REPORT_PATH__/science-comparison.json
+  # PROVISIONAL. Statistical equivalence of the obdeect chain with the baseline chain
+  # (simtools-compare-science-results, comparison_type equivalence); the obdeect-equivalence
+  # acceptance rule checks the number of tests that are not equivalent.
+  compare.obdeect.equivalence:
+    acceptance_rule: obdeect-equivalence
+    workflow: workflows/comparison/equivalence.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: analysis
+    depends_on: [derive.trigger_histograms, derive.bias_curves]
+    requires:
+    - __SCIENCE_CANDIDATE_SITE_PATH__/equivalence/samples.yml
+    - __SCIENCE_BASELINE_SITE_PATH__/equivalence/samples.yml
   production.gamma:
     workflow: workflows/production/gamma_submit.yml
     sites: [north, south]
@@ -57,6 +93,7 @@ tests:
     requires:
     - __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
     produces_production: true
+    production_path: __SCIENCE_CANDIDATE_SITE_PATH__/gamma
   production.gamma.collect:
     workflow: workflows/production/gamma_collect.yml
     sites: [north, south]
@@ -65,16 +102,19 @@ tests:
     collect_production: true
     reviewed_grid: __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
     requires:
-    - __SCIENCE_CANDIDATE_SITE_PATH__/**/submission.json
+    - __SCIENCE_CANDIDATE_SITE_PATH__/gamma/**/submission.json
+    production_path: __SCIENCE_CANDIDATE_SITE_PATH__/gamma
   derive.trigger_histograms:
     workflow: workflows/derivation/trigger_histograms.yml
     sites: [north, south]
     tier: release-light
     depends_on: [production.gamma.collect]
     requires_completed_production: true
+    production_path: __SCIENCE_CANDIDATE_SITE_PATH__/gamma
     reviewed_grid: __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
     derived_output: __SCIENCE_CANDIDATE_SITE_PATH__/derived/trigger_histograms
   compare.trigger_histograms:
+    production_path: __SCIENCE_CANDIDATE_SITE_PATH__/gamma
     workflow: workflows/comparison/trigger_histograms.yml
     sites: [north, south]
     tier: release-light
@@ -90,6 +130,7 @@ tests:
     tier: release-light
     depends_on: [production.gamma.collect]
     requires_completed_production: true
+    production_path: __SCIENCE_CANDIDATE_SITE_PATH__/gamma
     reviewed_grid: __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
     acceptance_rule: computing
 
@@ -119,6 +160,21 @@ tests:
     # Full-simulation intensity scan of every telescope in the site's camera_telescopes.
     workflow: workflows/flasher_response/scan.yml
     sites: [north, south]
+    tier: release-light
+    runtime_role: camera
+    depends_on: []
+  compare.flasher_response:
+    # PROVISIONAL. Candidate vs baseline per-telescope flasher-response summaries.
+    acceptance_rule: obdeect-flasher-response
+    workflow: workflows/comparison/flasher_response.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: analysis
+    depends_on: [flasher_response.scan]
+  flasher_dc.scan:
+    acceptance_rule: flasher-dc
+    workflow: workflows/flasher_dc/scan.yml
+    sites: [south]
     tier: release-light
     runtime_role: camera
     depends_on: []

@@ -12,6 +12,7 @@ Qualified: False
 | north | flasher_response.scan | completed | pass | - | [report](north/flasher_response.scan) |
 | south | compare.bias_curves | not_run | not_run | Not selected or not executed. | - |
 | south | derive.bias_curves | not_run | not_run | Not selected or not executed. | - |
+| south | flasher_dc.scan | completed | pass | - | [report](south/flasher_dc.scan) |
 | south | production.bias_curves.collect | not_run | not_run | Not selected or not executed. | - |
 | south | production.bias_curves.grid | not_run | not_run | Not selected or not executed. | - |
 | south | production.bias_curves.submit | not_run | not_run | Not selected or not executed. | - |

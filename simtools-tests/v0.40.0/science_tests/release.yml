@@ -3,6 +3,9 @@ catalogue: ../../../science-test-template/catalogue.yml
 required_sites: [north, south]
 baseline: v0.39.0
 release_label: v0.40.0
+simtools_version: 0.40.0
+# CORSIKA high-energy/low-energy interaction models (science-test-template gamma_job_grid.yml).
+interaction_model: qgs3/urqmd
 simulation_models_git_revision: main
 model_version: 8.0.0
 expected_changes: []

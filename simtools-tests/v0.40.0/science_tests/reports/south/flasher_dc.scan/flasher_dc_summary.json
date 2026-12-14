@@ -1,0 +1,48 @@
+{
+  "photon_map": {
+    "pixels": 1758,
+    "mean": 1.0,
+    "median": 1.0003863185666613
+  },
+  "levels": [
+    {
+      "nominal_rate_ghz": 0.0,
+      "events": 100,
+      "max_abs_rate_residual_ghz": 0.0,
+      "mean_baseline_shift_adc": 0.0,
+      "mean_waveform_variance_adc2": 216.5586719737549,
+      "mean_variance_increase_adc2": 0.0,
+      "disabled_pixels": 6,
+      "disabled_illuminated_fraction": 0.0,
+      "relative_response_rms": null,
+      "response_model_rms": null,
+      "response_model_rms_without_gain": null
+    },
+    {
+      "nominal_rate_ghz": 1.5,
+      "events": 100,
+      "max_abs_rate_residual_ghz": 1.4427008143691467e-07,
+      "mean_baseline_shift_adc": 304.14387822335993,
+      "mean_waveform_variance_adc2": 1713.268547196941,
+      "mean_variance_increase_adc2": 1496.7098752231861,
+      "disabled_pixels": 6,
+      "disabled_illuminated_fraction": 0.0,
+      "relative_response_rms": 0.022558706309205603,
+      "response_model_rms": 0.009926245571127534,
+      "response_model_rms_without_gain": 0.040914768312384955
+    },
+    {
+      "nominal_rate_ghz": 3.0,
+      "events": 100,
+      "max_abs_rate_residual_ghz": 3.0154568309015417e-07,
+      "mean_baseline_shift_adc": 608.2485945202883,
+      "mean_waveform_variance_adc2": 3209.5418663786977,
+      "mean_variance_increase_adc2": 2992.983194404943,
+      "disabled_pixels": 1474,
+      "disabled_illuminated_fraction": 0.8350398179749715,
+      "relative_response_rms": 0.02126261163024206,
+      "response_model_rms": 0.0065877833813985,
+      "response_model_rms_without_gain": 0.039857064913812516
+    }
+  ]
+}

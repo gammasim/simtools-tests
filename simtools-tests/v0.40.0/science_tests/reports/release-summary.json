@@ -6,7 +6,7 @@
     "south"
   ],
   "dry_run": false,
-  "campaign_sha256": "a6cb30df65a16db1d25974349f3b0eda43ed095d50a145bc1955aeb87f5fb35c",
+  "campaign_sha256": "6506091083a6f6f82d718820dc808c571a8e762e415d68fd0cd8a6bdd479b290",
   "qualified": false,
   "results": [
     {
@@ -118,6 +118,36 @@
       "status": "not_run",
       "execution": "not_run",
       "reason": "Not selected or not executed."
+    },
+    {
+      "id": "flasher_dc.scan.south",
+      "test": "flasher_dc.scan",
+      "site": "south",
+      "workflow": "workflows/flasher_dc/scan.yml",
+      "baseline": "v0.39.0",
+      "candidate": "v0.40.0",
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/flasher_dc.scan",
+      "report": "reports/south/flasher_dc.scan",
+      "run_id": "01a240c7-184e-716a-98b1-6431f0a72792",
+      "runtime": "host (no container)",
+      "software": {
+        "simtools": "0.39.1.dev337+gd1ea2c9a8.d20261202",
+        "simulation_models": "202611-flashcam-flasher"
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.40.0/south/flasher_dc/off",
+        "/lustre/fs24/group/cta/science_tests/v0.40.0/south/flasher_dc/1p5",
+        "/lustre/fs24/group/cta/science_tests/v0.40.0/south/flasher_dc/3",
+        "/lustre/fs24/group/cta/science_tests/v0.40.0/south/flasher_dc/map",
+        "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/flasher_dc.scan"
+      ],
+      "execution": "completed",
+      "status": "pass",
+      "execution_log": "/lustre/fs24/group/cta/science_tests/v0.40.0/work/science-tests/south/flasher_dc.scan/execution.log",
+      "publication": {
+        "file_count": 3,
+        "byte_count": 971849
+      }
     },
     {
       "id": "production.bias_curves.collect.south",

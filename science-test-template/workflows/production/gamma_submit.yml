@@ -5,7 +5,7 @@ applications:
     job_grid_file: __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
     label: __SCIENCE_RELEASE_LABEL__
     log_level: DEBUG
-    output_path: __SCIENCE_CANDIDATE_SITE_PATH__
+    output_path: __SCIENCE_CANDIDATE_SITE_PATH__/gamma
     corsika_interaction_table_path: __CORSIKA_INTERACTION_TABLE_PATH__
     backend: htcondor
     wait: false

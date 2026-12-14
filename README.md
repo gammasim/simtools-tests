@@ -17,55 +17,131 @@ Directory for integration tests is `simtools-tests/<resource-version>/integratio
 | `downloaded/` | Inputs fetched from `config_files/download_files.yml`; regenerated from external GitLab URLs. |
 | `generated/` | Workflow outputs collected as reference products. |
 | `run_time.yml` | Container/runtime image, mounts, network, and environment-file configuration. |
+| `log_files/` | Workflow logs, collected simulation logs and local scheduler records. |
 
-### Generation requirements
+### Prepare a resource version
 
-Run generation from this repository root with the already configured `simtools` environment. The
-runtime in `run_time.yml` requires Podman or Docker and access to the configured image registry.
-Generation also needs network access to the GitLab URLs in `download_files.yml`. Simulation models
-are read from a filesystem repository or a local Git repository. Copy `../simtools/.env_template`
-to `.env` and set the container paths `SIMTOOLS_SIM_TELARRAY_PATH`, `SIMTOOLS_CORSIKA_PATH`, and
-`SIMTOOLS_CORSIKA_INTERACTION_TABLE_PATH`, plus one of:
-
-- `SIMTOOLS_SIMULATION_MODELS_PATH` for a checked-out simulation-model repository; or
-- `SIMTOOLS_SIMULATION_MODELS_GIT_PATH` and `SIMTOOLS_SIMULATION_MODELS_GIT_REVISION` for a local
-  Git repository.
-
-Set `SIMTOOLS_TESTS_PATH` when the container needs to resolve versioned resources from this
-checkout. Keep `.env` out of commits.
-
-### Generate or regenerate
-
-For a new resource set, replace the version values below. The target must not already exist; the template
-copies `config_files/`, `static/`, and `run_time.yml`, then generation creates `downloaded/`,
-`generated/`, and `log_files/`.
+Run the following commands from the root of this repository with the `simtools` environment
+activated. Replace the example versions with the target release and its template.
 
 ```bash
 resource_version="vX.Y.Z"
 template_version="vA.B.C"
-runtime_file="simtools-tests/${template_version}/integration_tests/run_time.yml"
-simtools-generate-test-resources \
-    --simtools_version "${resource_version}" \
-    --template_version "${template_version}" \
-    --test_directory . \
-    --runtime_environment_file "${runtime_file}" \
-    --overwrite_collection_files
+test_dir="simtools-tests/$resource_version/integration_tests"
 ```
 
-For an existing resource set, review its `run_time.yml` first and rerun with:
+**New directory.** If `$test_dir` does not exist, initialize it and validate the static inputs
+before submitting jobs. This copies `config_files/`, `static/` and the template's `run_time.yml`
+if present. It leaves downloads and simulations for the generation step.
 
 ```bash
-resource_version="vX.Y.Z"
-simtools-generate-test-resources \
-    --simtools_version "${resource_version}" \
-    --test_directory . \
-    --runtime_environment_file "simtools-tests/${resource_version}/integration_tests/run_time.yml" \
-    --overwrite_collection_files
+simtools-generate-test-resources --test_directory . \
+    --simtools_version "$resource_version" \
+    --template_version "$template_version" --test_static_files
 ```
 
-A successful run exits 0, writes one log per workflow, and updates the collected outputs. Use
-`--config_file path/to/workflow.config.yml` to run one workflow or `--download_only` to fetch only
-external inputs.
+**Existing directory.** The generator skips template initialization whenever `$test_dir` exists,
+even if it contains only science-test inputs. Compare it with the template and copy missing
+workflow files, static inputs and runtime settings. Preserve release-specific files. Merge
+`static/static_manifest.yml` entries from both directories, keeping one entry per static file
+with its relative path, description and SHA-256 checksum. After any changes, validate again.
+
+```bash
+simtools-generate-test-resources --test_directory . \
+    --simtools_version "$resource_version" --test_static_files
+```
+
+### Configure the runtime
+
+Review `$test_dir/run_time.yml` for the target release. The submit host needs access to the
+GitLab URLs in `config_files/download_files.yml`. For HTCondor, install the `htcondor` extra
+in the submitting Python environment. Workers need the same checkout, Python environment,
+image and data at the same absolute paths on shared storage. See the
+[execution backend guide](https://github.com/gammasim/simtools/blob/main/docs/source/user-guide/execution_backends.md)
+for permissions and scheduler settings.
+
+For Apptainer, replace the example paths below with absolute paths visible to the workers.
+Bind this checkout read-write and the simulation models and interaction tables read-only.
+Leave `container_image` unset in the HTCondor backend configuration because the workflow
+launches each application in the specified image.
+
+```yaml
+---
+runtime_environment:
+  container_engine: apptainer
+  image: /shared/images/simtools-prod.sif
+  options:
+    - --cleanenv
+    - --bind /shared/simtools-tests
+    - --bind /shared/simulation-models:/shared/simulation-models:ro
+    - --bind /shared/interaction-tables:/shared/interaction-tables:ro
+    - --env SIMTOOLS_TESTS_PATH=/shared/simtools-tests
+    - --env SIMTOOLS_SIMULATION_MODELS_PATH=/shared/simulation-models
+    - --env SIMTOOLS_CORSIKA_INTERACTION_TABLE_PATH=/shared/interaction-tables
+```
+
+For Podman or Docker, configure the corresponding engine, image, mounts and environment file.
+Use `../simtools/.env_template` as a starting point for a local `.env`. Check the container
+paths for `SIMTOOLS_SIM_TELARRAY_PATH` and `SIMTOOLS_CORSIKA_PATH`. For a local Git model source,
+use `SIMTOOLS_SIMULATION_MODELS_GIT_PATH` and `SIMTOOLS_SIMULATION_MODELS_GIT_REVISION` in
+place of `SIMTOOLS_SIMULATION_MODELS_PATH`. Keep credentials and local environment files out of Git.
+
+### Generate resources with HTCondor
+
+```bash
+simtools-generate-test-resources --test_directory . \
+    --simtools_version "$resource_version" \
+    --runtime_environment_file "$test_dir/run_time.yml" \
+    --backend htcondor --overwrite_collection_files
+```
+
+The submit host downloads inputs once, submits one job per `*.config.yml` workflow and waits
+for completion. Steps within a workflow run in order. Separate independent simulations into
+distinct workflows to run them concurrently, for example one per bias-curve sample and
+threshold. Use `__INTEGRATION_TESTS_DIRECTORY__/tmp/` for intermediate files and distinct
+filenames for collected outputs. The overwrite option replaces matching files and leaves
+obsolete products in place.
+
+Pass `--backend_config /path/to/htcondor.yml` for resource requests. For local generation,
+replace `--backend htcondor` with `--n_workers 4`. See the
+[generator guide](https://github.com/gammasim/simtools/blob/main/docs/source/user-guide/applications/simtools-generate-test-resources.md)
+for command options.
+
+### Monitor and retry
+
+Use `condor_q` in another terminal. Check the generator's exit status, workflow logs in
+`$test_dir/log_files/` and scheduler records under `$test_dir/log_files/jobs/`. An empty
+queue alone does not confirm success.
+
+To retry one workflow, set `workflow` to its filename relative to `config_files/`. This skips
+downloads. If inputs are missing, run the full generation command with `--download_only` first.
+
+```bash
+workflow="generate_bias_curves_input_mstn-01_nsb_24.config.yml"
+simtools-generate-test-resources --test_directory . \
+    --simtools_version "$resource_version" \
+    --runtime_environment_file "$test_dir/run_time.yml" \
+    --backend htcondor --config_file "$workflow" --overwrite_collection_files
+```
+
+### Verify the resource set
+
+1. Check every download target and workflow collection against its configured destination.
+   Check for stale outputs when changing scan thresholds or removing workflows. Static
+   validation covers only the files under `static/`.
+2. Review `git status --short -- "$test_dir"`. Include the workflow inputs, static files and
+   manifest, downloaded and generated resources, and required logs. Review runtime settings
+   for site-specific paths. Exclude scratch directories such as `tmp/` and
+   `tmp_application_output/`, scheduler records in `log_files/jobs/` and local environment files.
+3. In the `simtools` checkout, set `simtools-tests.resource-version` in `dependency_versions.yml`
+   to the target version. The Git ref selects the checkout independently. In the
+   [integration-test environment](https://github.com/gammasim/simtools/blob/main/docs/source/developer-guide/testing_integration.md),
+   point `SIMTOOLS_TESTS_PATH` at the `simtools-tests` checkout and run the suite from the `simtools` root.
+
+```bash
+export SIMTOOLS_TESTS_PATH=/shared/simtools-tests
+pytest --no-cov tests/integration_tests/
+```
 
 ## Science tests
 
