@@ -3,6 +3,15 @@ name: CI-schema-validation
 
 on:
   workflow_dispatch:
+    inputs:
+      simtools_ref:
+        description: "simtools ref override (branch, tag or SHA); empty for the default"
+        type: string
+        default: ""
+      obdeect_ref:
+        description: "obdeect ref override (branch, tag or SHA); empty for the default"
+        type: string
+        default: ""
   pull_request:
 
 permissions: {}
@@ -14,6 +23,11 @@ jobs:
     defaults:
       run:
         shell: bash -leo pipefail {0}
+    env:
+      # Use the production_path schema from gammasim/simtools#2874 until it reaches main.
+      SIMTOOLS_DEFAULT_REF: e16e3896b6875d7bdc580da2de0f6caac99ebe01
+      COMPANION_SIMTOOLS_REF: ${{ inputs.simtools_ref }}
+      COMPANION_OBDEECT_REF: ${{ inputs.obdeect_ref }}
 
     permissions:
       contents: read
@@ -35,9 +49,7 @@ jobs:
 
       - name: Installation
         run: |
-          # Use the production_path schema from gammasim/simtools#2874 until it reaches main.
-          python -m pip install \
-            "git+https://github.com/gammasim/simtools.git@e16e3896b6875d7bdc580da2de0f6caac99ebe01"
+          sh .github/scripts/companion_refs.sh install --simtools-default "$SIMTOOLS_DEFAULT_REF"
 
       - name: Workflow and science-test config validation
         env:
