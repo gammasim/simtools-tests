@@ -7,10 +7,10 @@ files:
     sha256: b363cbbb821a91454b67a738600ed770e94d447ac269a73b067d25c110f7b00b
     description: Preproduction MST data metadata.
   - file_name: info_test_camera_efficiency_change_LSTN-02.yml
-    sha256: eb80de4aa0adc09c28e9f380439b4d115e4c8df4eb42c80bcc0cddbd699d457a
+    sha256: afacb111e2070d5c6bb83e3acb26390c7cb03dd09788258085b7ac5737b1b64a
     description: Configuration for testing camera-efficiency changes.
   - file_name: info_test_model_parameter_changes.yml
-    sha256: 7d23281609ade0a22d0104384ed72a4d456fb10953f3ee17b6c923541ed57738
+    sha256: 36037bae4f83b895dc8481a0984a6aea5d5bf99cb115c96f376d2eee4aa5a168
     description: Configuration for testing model-parameter changes.
   - file_name: model_parameters/telescope.camera.signal_chain.gain_channels-1.0.0.json
     sha256: 42852bbd2cf9c5486244cac4f24526e2fac7a46a6b12725b1822d5e00fe3a831

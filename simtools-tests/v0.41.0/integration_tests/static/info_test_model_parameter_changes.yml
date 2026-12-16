@@ -3,7 +3,7 @@
 # Entries are {element: {model parameter path: value}}; focal lengths in cm, as sim_telarray
 # order: mean, x_z_plane, y_z_plane, x_offset, y_offset.
 LSTS-01:
-  telescope.optics.effective_focal_length:
+  telescope.derived.effective_focal_length:
     mean:
       value: 2923.7
       unit: cm
@@ -19,10 +19,10 @@ LSTS-01:
     y_offset:
       value: 0.0
       unit: cm
-  software.sim_telarray.minimum_photoelectrons:
+  software.telescope_simulation.photoelectron_threshold:
     value: 20
 LSTS-design:
-  telescope.optics.effective_focal_length:
+  telescope.derived.effective_focal_length:
     mean:
       value: 2923.7
       unit: cm
@@ -39,7 +39,7 @@ LSTS-design:
       value: 0.0
       unit: cm
 MSTS-05:
-  telescope.optics.effective_focal_length:
+  telescope.derived.effective_focal_length:
     mean:
       value: 1644.51
       unit: cm
@@ -56,7 +56,7 @@ MSTS-05:
       value: 0.0
       unit: cm
 SSTS-design:
-  telescope.optics.effective_focal_length:
+  telescope.derived.effective_focal_length:
     mean:
       value: 315.191
       unit: cm
@@ -73,7 +73,7 @@ SSTS-design:
       value: 0.0
       unit: cm
 SSTS-22:
-  telescope.optics.effective_focal_length:
+  telescope.derived.effective_focal_length:
     mean:
       value: 215.191
       unit: cm
