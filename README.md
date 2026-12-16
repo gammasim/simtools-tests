@@ -7,8 +7,8 @@ Versioned test resources and generated artifacts for
 
 ## Integration tests
 
-Directory for integration tests is `simtools-tests/<resource-version>/integration_tests/`. Files below
-`simtools-tests/legacy/` are not maintained by current CI.
+Directory for integration tests is `simtools-tests/<resource-version>/integration_tests/`.
+Used by [simtools CI-integration workflows](https://github.com/gammasim/simtools/blob/main/.github/workflows/CI-integrationtests.yml).
 
 | Path | Lifecycle |
 | --- | --- |
@@ -17,7 +17,9 @@ Directory for integration tests is `simtools-tests/<resource-version>/integratio
 | `downloaded/` | Inputs fetched from `config_files/download_files.yml`; regenerated from external GitLab URLs. |
 | `generated/` | Workflow outputs collected as reference products. |
 | `run_time.yml` | Container/runtime image, mounts, network, and environment-file configuration. |
-| `log_files/` | Workflow logs, collected simulation logs and local scheduler records. |
+| `log_files/` | Workflow logs, collected simulation logs and local scheduler records (not kept for every version). |
+
+Legacy integration tests files are kept in `simtools-tests/legacy/`.
 
 ### Prepare a resource version
 
@@ -165,8 +167,8 @@ in the working directory, or in a file selected with `--env_file`. Context paths
 `${SIMTOOLS_SCIENCE_TESTS_ROOT}`, for example:
 
 ```yaml
-__SCIENCE_CANDIDATE_PATH__: ${SIMTOOLS_SCIENCE_TESTS_ROOT}/v0.39.0
-__SCIENCE_BASELINE_PATH__: ${SIMTOOLS_SCIENCE_TESTS_ROOT}/v0.37.0
+__SCIENCE_CANDIDATE_PATH__: ${SIMTOOLS_SCIENCE_TESTS_ROOT}/v0.41.0
+__SCIENCE_BASELINE_PATH__: ${SIMTOOLS_SCIENCE_TESTS_ROOT}/v0.40.0
 ```
 
 The runner resolves the root before validating paths and preparing workflows, and rejects an
@@ -199,7 +201,7 @@ paths required by your environment:
 ```bash
 release_dir="simtools-tests/vX.Y.Z/science_tests"
 simtools-run-science-tests --release_dir "${release_dir}" --setup \
-    --baseline_version vA.B.C --simulation_models_git_revision v0.18.0
+    --baseline_version vA.B.C --simulation_models_git_revision v0.19.0
 ```
 
 The optional version arguments set the baseline and model Git ref in `release.yml`, and the
