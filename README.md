@@ -19,7 +19,7 @@ Used by [simtools CI-integration workflows](https://github.com/gammasim/simtools
 | `run_time.yml` | Container/runtime image, mounts, network, and environment-file configuration. |
 | `log_files/` | Workflow logs, collected simulation logs and local scheduler records (not kept for every version). |
 
-Legacy integration tests files are kept in `simtools-tests/legacy/`.
+Legacy integration-test files are kept in `simtools-tests/legacy/` and are not maintained by current CI.
 
 ### Prepare a resource version
 
