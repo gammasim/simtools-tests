@@ -1,0 +1,23 @@
+---
+# sim_telarray reference for the obdeect chain of v0.41.0: same simtools, simulation models,
+# interaction models, grids and base seed; only the simulation chain differs.
+catalogue: ../../../science-test-template/catalogue.yml
+required_sites: [north, south]
+baseline: v0.40.0
+release_label: v0.41.0-simtel
+simtools_version: 0.41.0
+interaction_model: epos/urqmd
+declared_axis: [simtools, models_revision, interaction_model]
+simulation_models_git_revision: v0.19.0
+model_version: 8.0.0
+comparisons:
+  flasher_response.scan: {mode: reference_only, acceptance: required}
+expected_changes: []
+configuration_overrides:
+  production.gamma:
+    base_seed: 41
+  production.bias_curves.submit:
+    base_seed: 41
+  production.gamma.grid:
+    corsika_he_interaction: [epos]
+    corsika_le_interaction: urqmd
