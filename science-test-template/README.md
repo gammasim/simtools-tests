@@ -8,20 +8,33 @@ Shared definitions for `simtools-run-science-tests` (guide:
 ## obdeect chain (v0.41.0)
 
 `simtools-tests/v0.41.0/science_tests/` runs the obdeect chain, including the native camera model,
-as the candidate and compares it with the sim_telarray products of v0.40.0 (model 8.0.0, released
-simulation models). The release sets the air-shower chain in `release.yml`. Each site sets the
+as the candidate (model 8.0.0, released simulation models). `release.yml` declares the comparison
+mode, reference and acceptance of each test:
+
+| Test | Mode | Reference | Acceptance |
+| --- | --- | --- | --- |
+| `compare.obdeect.equivalence` (gamma counts, probabilities) | cross-chain | v0.41.0-simtel | required |
+| `compare.obdeect.trigger_histograms` (multiplicity, core distance) | cross-chain | v0.41.0-simtel | required |
+| `compare.flasher_response` | cross-chain | v0.41.0-simtel | required |
+| `compare.obdeect.nsb_equivalence` | regression | v0.40.0 | required |
+| `compare.obdeect.bias_curves` (includes protons) | regression | v0.40.0 | advisory |
+| `compare.compute_resources`, `flasher_response.scan` | reference only | none | recorded |
+
+`simtools-tests/v0.41.0-simtel/science_tests/` generates the sim_telarray reference with the same
+image, simulation models, interaction models, grids and base seed. Run it before the v0.41.0
+comparisons. Both chains use the same seeds for each run; the equivalence test treats the runs as
+independent, which overestimates the uncertainty if their results are positively correlated.
+
+The release sets the air-shower chain in `release.yml`. Each site sets the
 flasher chain in `telescope_configuration_overrides` for the simulation step.
 
 - air showers: `corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera`
 - flasher: `obdeect_flasher, obdeect_camera`
 
-Tests: `production.gamma.*`, `derive.trigger_histograms`, `compare.obdeect.trigger_histograms`,
-`production.bias_curves.*`, `derive.bias_curves`, `compare.obdeect.bias_curves`,
-`flasher_response.scan`, and `compare.obdeect.equivalence`.
-
-Before running the equivalence comparison, provide `equivalence/samples.yml` under each site's
-baseline and candidate directories. The comparison uses provisional acceptance limits.
-Any nonzero `summary.non_pass_count` fails the gate.
+The equivalence comparisons read gamma runs from each site's `gamma` production and NSB rates
+from `derived/bias_curves`. Limits are provisional. Failed or missing comparisons fail the test.
+If the only other verdicts are `UNDERPOWERED`, the test is `underpowered`, which also blocks
+qualification.
 
 Dry run (set `SIMTOOLS_SCIENCE_TESTS_ROOT`; production is submitted only after grid review):
 

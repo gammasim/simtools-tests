@@ -95,8 +95,7 @@ rules:
   # validation plan (validation-plan/README.md section 2, agreed 2026-12-06).
   # PROVISIONAL: the G-EQ equivalence test (90 % CI inside +-delta, SE <= delta/4) is not
   # expressible here; these are one-sided limits on the release-to-release metrics.
-  # Not yet implemented here: paired trigger-probability difference per bin (+-0.02),
-  # triggered-count ratio (+-2 %). They need metric keys the comparison does not write.
+  # Independent trigger probabilities and counts are gated by obdeect-equivalence.
   obdeect-gamma-events:
     mode: thresholds
     metrics:
@@ -205,18 +204,22 @@ rules:
     - file: __SCIENCE_REPORT_PATH__/science-comparison.json
       key: summary.max_charge_rms_relative_difference
       maximum: 0.03
-  # PROVISIONAL. Gates compare.obdeect.equivalence (simtools-compare-science-results). The
-  # comparison lists a verdict per test (PASS, FAIL, UNDERPOWERED, MISSING); summary.non_pass_count
-  # counts the tests that are not PASS. A missing file or key is an error; a count above 0 is
-  # a failure. Margins (workflow equivalence.yml): triggered-count ratio +-2 %, trigger
-  # probability per bin +-0.02, NSB bias rate ratio +-10 % (rates >= 100 Hz). The proton bias
-  # rate is not gated: it would need about 3600 runs per side.
+  # PROVISIONAL. Gates compare.obdeect.equivalence and compare.obdeect.nsb_equivalence
+  # (simtools-compare-science-results), which list a verdict per test. FAIL and MISSING verdicts
+  # fail the test; if only UNDERPOWERED verdicts remain, the test is underpowered. Margins are
+  # set in the workflows: triggered-count ratio +-2 %, trigger probability per energy range
+  # +-0.02, NSB rate ratio +-10 % (rates >= 100 Hz). The proton bias rate is not gated: it
+  # would need about 3600 runs per side.
   obdeect-equivalence:
     mode: thresholds
     metrics:
     - file: __SCIENCE_REPORT_PATH__/science-comparison.json
-      key: summary.non_pass_count
+      key: summary.failed_count
       maximum: 0
+    - file: __SCIENCE_REPORT_PATH__/science-comparison.json
+      key: summary.underpowered_count
+      maximum: 0
+      violation_status: underpowered
   atmosphere-common-wavelengths:
     mode: thresholds
     metrics:

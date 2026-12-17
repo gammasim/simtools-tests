@@ -41,6 +41,9 @@ tests:
   compare.obdeect.equivalence:
   - __SCIENCE_REPORT_PATH__/science-comparison.json
   - __SCIENCE_REPORT_PATH__/report.pdf
+  compare.obdeect.nsb_equivalence:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
   compare.atmospheres:
   - __SCIENCE_REPORT_PATH__/atmosphere_profiles.pdf
   - __SCIENCE_REPORT_PATH__/atmosphere_transmission.pdf
