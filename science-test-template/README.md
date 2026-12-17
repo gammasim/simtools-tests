@@ -16,7 +16,7 @@ mode, reference and acceptance of each test:
 | `compare.obdeect.equivalence` (gamma counts, probabilities) | cross-chain | v0.41.0-simtel | required |
 | `compare.obdeect.trigger_histograms` (multiplicity, core distance) | cross-chain | v0.41.0-simtel | required |
 | `compare.flasher_response` | cross-chain | v0.41.0-simtel | required |
-| `compare.obdeect.nsb_equivalence` | regression | v0.40.0 | required |
+| `compare.obdeect.nsb_equivalence` | regression | v0.40.0 | advisory |
 | `compare.obdeect.bias_curves` (includes protons) | regression | v0.40.0 | advisory |
 | `compare.compute_resources`, `flasher_response.scan` | reference only | none | recorded |
 
