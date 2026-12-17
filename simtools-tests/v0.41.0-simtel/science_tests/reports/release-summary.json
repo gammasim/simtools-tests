@@ -1,0 +1,497 @@
+{
+  "release": "v0.41.0-simtel",
+  "baseline": "v0.40.0",
+  "required_sites": [
+    "north",
+    "south"
+  ],
+  "dry_run": false,
+  "campaign_sha256": "f8e6b548d2625ce056151161c917dece7b28fa60ea33aac4f694e1baa2b84c17",
+  "qualified": false,
+  "results": [
+    {
+      "id": "derive.trigger_histograms.north",
+      "test": "derive.trigger_histograms",
+      "site": "north",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Upstream evidence changed; rerun required."
+    },
+    {
+      "id": "flasher_response.scan.north",
+      "test": "flasher_response.scan",
+      "site": "north",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Upstream evidence changed; rerun required."
+    },
+    {
+      "id": "production.gamma.north",
+      "test": "production.gamma",
+      "site": "north",
+      "workflow": "workflows/production/gamma_submit.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0-simtel",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/work/science-tests/north/production.gamma",
+      "report": null,
+      "run_id": "01a283a4-7324-74b6-8fd3-905855394fe3",
+      "runtime": "host (no container)",
+      "software": {
+        "simtools": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+          "commit": "cc0936b20787826911ce8710e5192c8c005fd392"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2.sif",
+          "sha256": "43e686a1b5ba32528c24341673a5605bbb42bd1fda738c660048b45b25962fd9",
+          "reason": null
+        }
+      },
+      "dependency_compatibility": {
+        "default": "v0.20.0",
+        "allowed": ">=0.18.0",
+        "policy": "target catalog range",
+        "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+        "status": "development; not production-qualified",
+        "version": "0.19.0",
+        "target_simtools": "0.40.0+gcc0936b"
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/north/gamma"
+      ],
+      "execution": "failed",
+      "status": "incomplete",
+      "execution_log": "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/work/science-tests/north/production.gamma/execution.log",
+      "error": "Command failed with return code 127.\nStandard error:\n/bin/sh: line 1: simtools-simulate-prod: command not found\n"
+    },
+    {
+      "id": "production.gamma.collect.north",
+      "test": "production.gamma.collect",
+      "site": "north",
+      "workflow": "workflows/production/gamma_collect.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0-simtel",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/work/science-tests/north/production.gamma.collect",
+      "report": null,
+      "run_id": "01a283a4-7324-74b6-8fd3-905855394fe3",
+      "runtime": "host (no container)",
+      "software": {
+        "simtools": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+          "commit": "cc0936b20787826911ce8710e5192c8c005fd392"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": null,
+          "sha256": null,
+          "reason": "No container image (host execution)."
+        }
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/north"
+      ],
+      "execution": "blocked",
+      "status": "blocked",
+      "reason": "Dependency failed or is not complete."
+    },
+    {
+      "id": "production.gamma.grid.north",
+      "test": "production.gamma.grid",
+      "site": "north",
+      "workflow": "workflows/production/gamma_job_grid.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0-simtel",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/work/science-tests/north/production.gamma.grid",
+      "report": null,
+      "run_id": "01a283a4-7324-74b6-8fd3-905855394fe3",
+      "runtime": "apptainer (image: /lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2.sif)",
+      "software": {
+        "simtools": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+          "commit": "cc0936b20787826911ce8710e5192c8c005fd392"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2.sif",
+          "sha256": "43e686a1b5ba32528c24341673a5605bbb42bd1fda738c660048b45b25962fd9",
+          "reason": null
+        }
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel"
+      ],
+      "execution": "reused",
+      "status": "pass"
+    },
+    {
+      "id": "derive.trigger_histograms.south",
+      "test": "derive.trigger_histograms",
+      "site": "south",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Upstream evidence changed; rerun required."
+    },
+    {
+      "id": "flasher_response.scan.south",
+      "test": "flasher_response.scan",
+      "site": "south",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Upstream evidence changed; rerun required."
+    },
+    {
+      "id": "production.gamma.south",
+      "test": "production.gamma",
+      "site": "south",
+      "workflow": "workflows/production/gamma_submit.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0-simtel",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/work/science-tests/south/production.gamma",
+      "report": null,
+      "run_id": "01a283a4-7324-74b6-8fd3-905855394fe3",
+      "runtime": "host (no container)",
+      "software": {
+        "simtools": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+          "commit": "cc0936b20787826911ce8710e5192c8c005fd392"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2.sif",
+          "sha256": "43e686a1b5ba32528c24341673a5605bbb42bd1fda738c660048b45b25962fd9",
+          "reason": null
+        }
+      },
+      "dependency_compatibility": {
+        "default": "v0.20.0",
+        "allowed": ">=0.18.0",
+        "policy": "target catalog range",
+        "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+        "status": "development; not production-qualified",
+        "version": "0.19.0",
+        "target_simtools": "0.40.0+gcc0936b"
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/south/gamma"
+      ],
+      "execution": "failed",
+      "status": "incomplete",
+      "execution_log": "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/work/science-tests/south/production.gamma/execution.log",
+      "error": "Command failed with return code 127.\nStandard error:\n/bin/sh: line 1: simtools-simulate-prod: command not found\n"
+    },
+    {
+      "id": "production.gamma.collect.south",
+      "test": "production.gamma.collect",
+      "site": "south",
+      "workflow": "workflows/production/gamma_collect.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0-simtel",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/work/science-tests/south/production.gamma.collect",
+      "report": null,
+      "run_id": "01a283a4-7324-74b6-8fd3-905855394fe3",
+      "runtime": "host (no container)",
+      "software": {
+        "simtools": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+          "commit": "cc0936b20787826911ce8710e5192c8c005fd392"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": null,
+          "sha256": null,
+          "reason": "No container image (host execution)."
+        }
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/south"
+      ],
+      "execution": "blocked",
+      "status": "blocked",
+      "reason": "Dependency failed or is not complete."
+    },
+    {
+      "id": "production.gamma.grid.south",
+      "test": "production.gamma.grid",
+      "site": "south",
+      "workflow": "workflows/production/gamma_job_grid.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0-simtel",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/work/science-tests/south/production.gamma.grid",
+      "report": null,
+      "run_id": "01a283a4-7324-74b6-8fd3-905855394fe3",
+      "runtime": "apptainer (image: /lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2.sif)",
+      "software": {
+        "simtools": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+          "commit": "cc0936b20787826911ce8710e5192c8c005fd392"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2.sif",
+          "sha256": "43e686a1b5ba32528c24341673a5605bbb42bd1fda738c660048b45b25962fd9",
+          "reason": null
+        }
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel"
+      ],
+      "execution": "reused",
+      "status": "pass"
+    }
+  ],
+  "production_history": [
+    {
+      "id": "production.gamma.north",
+      "test": "production.gamma",
+      "site": "north",
+      "workflow": "workflows/production/gamma_submit.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0-simtel",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/work/science-tests/north/production.gamma",
+      "report": null,
+      "run_id": "01a283a4-7324-74b6-8fd3-905855394fe3",
+      "runtime": "host (no container)",
+      "software": {
+        "simtools": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+          "commit": "cc0936b20787826911ce8710e5192c8c005fd392"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2.sif",
+          "sha256": "43e686a1b5ba32528c24341673a5605bbb42bd1fda738c660048b45b25962fd9",
+          "reason": null
+        }
+      },
+      "dependency_compatibility": {
+        "default": "v0.20.0",
+        "allowed": ">=0.18.0",
+        "policy": "target catalog range",
+        "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+        "status": "development; not production-qualified",
+        "version": "0.19.0",
+        "target_simtools": "0.40.0+gcc0936b"
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/north/gamma"
+      ],
+      "execution": "failed",
+      "status": "incomplete",
+      "execution_log": "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/work/science-tests/north/production.gamma/execution.log",
+      "error": "Command failed with return code 127.\nStandard error:\n/bin/sh: line 1: simtools-simulate-prod: command not found\n"
+    },
+    {
+      "id": "production.gamma.grid.north",
+      "test": "production.gamma.grid",
+      "site": "north",
+      "workflow": "workflows/production/gamma_job_grid.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0-simtel",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/work/science-tests/north/production.gamma.grid",
+      "report": null,
+      "run_id": "01a283a4-7324-74b6-8fd3-905855394fe3",
+      "runtime": "apptainer (image: /lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2.sif)",
+      "software": {
+        "simtools": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+          "commit": "cc0936b20787826911ce8710e5192c8c005fd392"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2.sif",
+          "sha256": "43e686a1b5ba32528c24341673a5605bbb42bd1fda738c660048b45b25962fd9",
+          "reason": null
+        }
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel"
+      ],
+      "execution": "reused",
+      "status": "pass"
+    },
+    {
+      "id": "production.gamma.south",
+      "test": "production.gamma",
+      "site": "south",
+      "workflow": "workflows/production/gamma_submit.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0-simtel",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/work/science-tests/south/production.gamma",
+      "report": null,
+      "run_id": "01a283a4-7324-74b6-8fd3-905855394fe3",
+      "runtime": "host (no container)",
+      "software": {
+        "simtools": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+          "commit": "cc0936b20787826911ce8710e5192c8c005fd392"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2.sif",
+          "sha256": "43e686a1b5ba32528c24341673a5605bbb42bd1fda738c660048b45b25962fd9",
+          "reason": null
+        }
+      },
+      "dependency_compatibility": {
+        "default": "v0.20.0",
+        "allowed": ">=0.18.0",
+        "policy": "target catalog range",
+        "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+        "status": "development; not production-qualified",
+        "version": "0.19.0",
+        "target_simtools": "0.40.0+gcc0936b"
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/south/gamma"
+      ],
+      "execution": "failed",
+      "status": "incomplete",
+      "execution_log": "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/work/science-tests/south/production.gamma/execution.log",
+      "error": "Command failed with return code 127.\nStandard error:\n/bin/sh: line 1: simtools-simulate-prod: command not found\n"
+    },
+    {
+      "id": "production.gamma.grid.south",
+      "test": "production.gamma.grid",
+      "site": "south",
+      "workflow": "workflows/production/gamma_job_grid.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0-simtel",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel/work/science-tests/south/production.gamma.grid",
+      "report": null,
+      "run_id": "01a283a4-7324-74b6-8fd3-905855394fe3",
+      "runtime": "apptainer (image: /lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2.sif)",
+      "software": {
+        "simtools": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+          "commit": "cc0936b20787826911ce8710e5192c8c005fd392"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2.sif",
+          "sha256": "43e686a1b5ba32528c24341673a5605bbb42bd1fda738c660048b45b25962fd9",
+          "reason": null
+        }
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0-simtel"
+      ],
+      "execution": "reused",
+      "status": "pass"
+    }
+  ]
+}

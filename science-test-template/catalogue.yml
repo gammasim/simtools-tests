@@ -25,7 +25,7 @@ tests:
     workflow: workflows/production/bias_curves_collect.yml
     sites: [north, south]
     tier: release-light
-    depends_on: []
+    depends_on: [production.bias_curves.submit]
     collect_production: true
     requires:
     - __SCIENCE_CANDIDATE_SITE_PATH__/bias_curves/*/jobs/**/submission.json
@@ -71,25 +71,35 @@ tests:
     - __SCIENCE_CANDIDATE_SITE_PATH__/derived/bias_curves/*/bias_curve.ecsv
     - __SCIENCE_BASELINE_SITE_PATH__/derived/bias_curves/*/bias_curve.ecsv
     result_status_file: __SCIENCE_REPORT_PATH__/science-comparison.json
-  # PROVISIONAL. Statistical equivalence of the obdeect chain with the baseline chain
-  # (simtools-compare-science-results, comparison_type equivalence); the obdeect-equivalence
-  # acceptance rule checks the number of tests that are not equivalent.
+  # PROVISIONAL. Statistical equivalence of independent obdeect and reference runs
+  # (simtools-compare-science-results, comparison_type equivalence). The gamma and NSB
+  # comparisons are separate tests because a release can give each its own reference.
   compare.obdeect.equivalence:
     acceptance_rule: obdeect-equivalence
     workflow: workflows/comparison/equivalence.yml
     sites: [north, south]
     tier: release-light
     runtime_role: analysis
-    depends_on: [derive.trigger_histograms, derive.bias_curves]
+    depends_on: [derive.trigger_histograms]
     requires:
-    - __SCIENCE_CANDIDATE_SITE_PATH__/equivalence/samples.yml
-    - __SCIENCE_BASELINE_SITE_PATH__/equivalence/samples.yml
+    - __SCIENCE_CANDIDATE_SITE_PATH__/gamma/**/simulate_prod_job_metadata.yml
+    - __SCIENCE_BASELINE_SITE_PATH__/gamma/**/simulate_prod_job_metadata.yml
+  compare.obdeect.nsb_equivalence:
+    acceptance_rule: obdeect-equivalence
+    workflow: workflows/comparison/nsb_equivalence.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: analysis
+    depends_on: [derive.bias_curves]
+    requires:
+    - __SCIENCE_CANDIDATE_SITE_PATH__/derived/bias_curves/*/nsb_rates.ecsv
+    - __SCIENCE_BASELINE_SITE_PATH__/derived/bias_curves/*/nsb_rates.ecsv
   production.gamma:
     workflow: workflows/production/gamma_submit.yml
     sites: [north, south]
     tier: release-prod
-    # Explicit selection and --allow_production are required after grid review.
-    depends_on: []
+    # Review the grid before authorizing production.
+    depends_on: [production.gamma.grid]
     requires:
     - __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
     produces_production: true
@@ -98,7 +108,7 @@ tests:
     workflow: workflows/production/gamma_collect.yml
     sites: [north, south]
     tier: release-light
-    depends_on: []
+    depends_on: [production.gamma]
     collect_production: true
     reviewed_grid: __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
     requires:
@@ -171,6 +181,9 @@ tests:
     tier: release-light
     runtime_role: analysis
     depends_on: [flasher_response.scan]
+    requires:
+    - __SCIENCE_CANDIDATE_REPORTS_PATH__/flasher_response.scan/*/flasher_response_summary.ecsv
+    - __SCIENCE_BASELINE_REPORTS_PATH__/flasher_response.scan/*/flasher_response_summary.ecsv
   flasher_dc.scan:
     acceptance_rule: flasher-dc
     workflow: workflows/flasher_dc/scan.yml

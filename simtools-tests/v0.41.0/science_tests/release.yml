@@ -1,23 +1,44 @@
 ---
-# v0.41.0: the candidate is the obdeect chain (all components including the native camera model),
-# compared with the sim_telarray products of v0.40.0 (model 8.0.0).
+# v0.41.0: the candidate is the obdeect chain (all components including the native camera model).
+# It is compared with sim_telarray simulations made with the same simtools, models and interaction
+# models (v0.41.0-simtel), and with the bias curves of v0.40.0.
 catalogue: ../../../science-test-template/catalogue.yml
 required_sites: [north, south]
 baseline: v0.40.0
 release_label: v0.41.0
 simtools_version: 0.41.0
 # CORSIKA high-energy/low-energy interaction models (science-test-template gamma_job_grid.yml).
-interaction_model: qgs3/urqmd
+interaction_model: epos/urqmd
 # The release swaps the simulation chain (obdeect), is a new simtools release, and uses
 # released models v0.19.0 where v0.40.0 used `main`.
-declared_axis: [simtools, simulation_software, models_revision]
+declared_axis: [simtools, simulation_software, models_revision, interaction_model]
 simulation_models_git_revision: v0.19.0
 model_version: 8.0.0
-expected_changes: []
+references:
+  simtel:
+    release: v0.41.0-simtel
+    declared_axis: simulation_software
+comparisons:
+  compare.obdeect.bias_curves: {mode: regression, acceptance: advisory}
+  # NSB baseline has 25 runs per threshold: too few for a precise comparison, so the result
+  # is reported against the provisional margin but does not block qualification.
+  compare.obdeect.nsb_equivalence: {mode: regression, acceptance: advisory}
+  compare.obdeect.equivalence: {mode: cross_chain, reference: simtel, acceptance: required}
+  compare.obdeect.trigger_histograms: {mode: cross_chain, reference: simtel, acceptance: required}
+  compare.flasher_response: {mode: cross_chain, reference: simtel, acceptance: required}
+  compare.compute_resources: {mode: reference_only, acceptance: advisory}
+  flasher_response.scan: {mode: reference_only, acceptance: required}
+expected_changes: [configuration.simulation_software]
 configuration_overrides:
+  production.gamma:
+    base_seed: 41
+  production.bias_curves.submit:
+    base_seed: 41
   production.gamma.grid:
+    corsika_he_interaction: [epos]
+    corsika_le_interaction: urqmd
     simulation_software: [corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera]
   production.bias_curves.grid:
     simulation_software: [corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera]
   compare.obdeect.trigger_histograms:
-    compare_by: []
+    compare_by: [configuration.simulation_software]

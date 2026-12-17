@@ -7,11 +7,16 @@ required_tests:
 - production.bias_curves.collect
 - derive.bias_curves
 - compare.obdeect.bias_curves
+- production.gamma.grid
+- production.gamma
 - production.gamma.collect
 - derive.trigger_histograms
 - compare.obdeect.trigger_histograms
 - compare.obdeect.equivalence
+- compare.obdeect.nsb_equivalence
+- compare.compute_resources
 - flasher_response.scan
+- compare.flasher_response
 array_layout_name: CTAO-North-Alpha
 camera_telescopes: [LSTN-01, LSTN-02, MSTN-01]
 telescope_configuration_overrides:
@@ -28,7 +33,7 @@ telescope_configuration_overrides:
       proton_number_of_runs: 20
       nsb_showers_per_run: 5000
       nsb_number_of_runs: 25
-      trigger_thresholds: [220, 15, 10]
+      trigger_thresholds: [220, 8, 20]
       core_scatter: 10 1900 m
       proton_energy_range: 3 GeV 20 TeV
     LSTN-02:
@@ -36,7 +41,7 @@ telescope_configuration_overrides:
       proton_number_of_runs: 20
       nsb_showers_per_run: 5000
       nsb_number_of_runs: 25
-      trigger_thresholds: [220, 15, 10]
+      trigger_thresholds: [220, 8, 20]
       core_scatter: 10 1900 m
       proton_energy_range: 3 GeV 20 TeV
     MSTN-01:
@@ -44,6 +49,6 @@ telescope_configuration_overrides:
       proton_number_of_runs: 20
       nsb_showers_per_run: 5000
       nsb_number_of_runs: 25
-      trigger_thresholds: [22, 10, 2]
+      trigger_thresholds: [22, 8, 2]
       core_scatter: 10 1900 m
       proton_energy_range: 20 GeV 20 TeV
