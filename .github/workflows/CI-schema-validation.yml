@@ -26,8 +26,9 @@ jobs:
     env:
       # Use the production_path schema from gammasim/simtools#2874 until it reaches main.
       SIMTOOLS_DEFAULT_REF: e16e3896b6875d7bdc580da2de0f6caac99ebe01
-      COMPANION_SIMTOOLS_REF: ${{ inputs.simtools_ref }}
-      COMPANION_OBDEECT_REF: ${{ inputs.obdeect_ref }}
+      # TEMPORARY (simulation-models-refactoring): revert to inputs only before merge
+      COMPANION_SIMTOOLS_REF: ${{ inputs.simtools_ref || 'simulation-models-refactoring' }}
+      COMPANION_OBDEECT_REF: ${{ inputs.obdeect_ref || '202612-simulation-models-refactoring' }}
 
     permissions:
       contents: read

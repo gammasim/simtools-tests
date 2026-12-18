@@ -26,8 +26,9 @@ jobs:
     env:
       # Default simtools ref used when no companion development branch applies
       SIMTOOLS_DEFAULT_REF: main
-      COMPANION_SIMTOOLS_REF: ${{ inputs.simtools_ref }}
-      COMPANION_OBDEECT_REF: ${{ inputs.obdeect_ref }}
+      # TEMPORARY (simulation-models-refactoring): revert to inputs only before merge
+      COMPANION_SIMTOOLS_REF: ${{ inputs.simtools_ref || 'simulation-models-refactoring' }}
+      COMPANION_OBDEECT_REF: ${{ inputs.obdeect_ref || '202612-simulation-models-refactoring' }}
 
     permissions:
       contents: read

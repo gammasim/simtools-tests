@@ -1,0 +1,10 @@
+{
+  "instrument": "LSTN-design",
+  "parameter": "telescope.camera.signal_chain.gain_channels",
+  "parameter_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "value": [
+    "high_gain",
+    "low_gain"
+  ]
+}
