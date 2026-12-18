@@ -3,6 +3,15 @@ name: CI-schema-validation
 
 on:
   workflow_dispatch:
+    inputs:
+      simtools_ref:
+        description: "simtools ref override (branch, tag or SHA); empty for the default"
+        type: string
+        default: ""
+      obdeect_ref:
+        description: "obdeect ref override (branch, tag or SHA); empty for the default"
+        type: string
+        default: ""
   pull_request:
 
 permissions: {}
@@ -14,17 +23,17 @@ jobs:
     defaults:
       run:
         shell: bash -leo pipefail {0}
+    env:
+      # Use the production_path schema from gammasim/simtools#2874 until it reaches main.
+      SIMTOOLS_DEFAULT_REF: e16e3896b6875d7bdc580da2de0f6caac99ebe01
+      # TEMPORARY (simulation-models-refactoring): revert to inputs only before merge
+      COMPANION_SIMTOOLS_REF: ${{ inputs.simtools_ref || 'simulation-models-refactoring' }}
+      COMPANION_OBDEECT_REF: ${{ inputs.obdeect_ref || '202612-simulation-models-refactoring' }}
 
     permissions:
       contents: read
       packages: read
       statuses: write
-
-    env:
-      # TEMPORARY (simulation-models-refactoring): revert to main/release before merge
-      SIMTOOLS_REF: simulation-models-refactoring
-      # TEMPORARY (simulation-models-refactoring): revert to main/release before merge
-      OBDEECT_REF: 202612-simulation-models-refactoring
 
     steps:
       - name: checkout
@@ -39,23 +48,9 @@ jobs:
         with:
           python-version: "3.14"
 
-      - name: Install obdeect
-        run: |
-          # Root meta-package plus components, all from the same branch commit.
-          python -m pip install \
-            "git+https://github.com/gammasim/obdeect.git@${OBDEECT_REF}" \
-            "git+https://github.com/gammasim/obdeect.git@${OBDEECT_REF}#subdirectory=src/camera" \
-            "git+https://github.com/gammasim/obdeect.git@${OBDEECT_REF}#subdirectory=src/propagation" \
-            "git+https://github.com/gammasim/obdeect.git@${OBDEECT_REF}#subdirectory=src/ray_tracing" \
-            "git+https://github.com/gammasim/obdeect.git@${OBDEECT_REF}#subdirectory=src/shower" \
-            "git+https://github.com/gammasim/obdeect.git@${OBDEECT_REF}#subdirectory=src/sources" \
-            "git+https://github.com/gammasim/obdeect.git@${OBDEECT_REF}#subdirectory=src/stream"
-
       - name: Installation
         run: |
-          # Matching simtools branch until its schema changes reach main.
-          python -m pip install \
-            "git+https://github.com/gammasim/simtools.git@${SIMTOOLS_REF}"
+          sh .github/scripts/companion_refs.sh install --simtools-default "$SIMTOOLS_DEFAULT_REF"
 
       - name: Workflow and science-test config validation
         env:
