@@ -12,8 +12,8 @@ model_update: null
 model_version_history: []
 description: "Test file for changes to model applied through command line"
 changes:
-  # changed parameter for LSTs-01
-  LSTS-01:
+  # changed parameter for LSTS-02
+  LSTS-02:
     effective_focal_length:
       version: '3.0.0'
       value: [2923.7, 0., 0., 2, 0.]
