@@ -1,4 +1,5 @@
 ---
+# One review page per array element, in this order.
 telescopes: [LSTN-01, LSTN-02, MSTN-01, LSTS-01, MSTS-01, SSTS-01]
 calibration_devices: []
 sites: [North, South]
@@ -8,9 +9,3 @@ layouts:
 - site: South
   name: CTAO-South-Beta
 computing_resources: true
-# Display isolated observations when no current measurements are available.
-# These files never supply comparison inputs or qualification verdicts.
-archived_examples:
-  derive.bias_curves: v0.40.0
-  flasher_response.scan: v0.41.0-simtel
-  compare.compute_resources: v0.41.0
