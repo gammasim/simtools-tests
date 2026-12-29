@@ -34,7 +34,7 @@ flasher chain in `telescope_configuration_overrides` for the simulation step.
 The equivalence comparisons read gamma runs from each site's `gamma` production and NSB rates
 from `derived/bias_curves`. Limits are provisional. Failed or missing comparisons fail the test.
 If the only other verdicts are `UNDERPOWERED`, the test is `underpowered`, which also blocks
-qualification.
+qualification. The advisory NSB comparison reports both cases as `advisory` and blocks nothing.
 
 Dry run (set `SIMTOOLS_SCIENCE_TESTS_ROOT`; production is submitted only after grid review):
 
