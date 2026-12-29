@@ -10,7 +10,7 @@ files:
     sha256: 3f6c60e7f9715043c67932c38dcac5341e871dc7f5d5f1e51dd011d7f98ce798
     description: Configuration for testing camera-efficiency changes.
   - file_name: info_test_model_parameter_changes.yml
-    sha256: 741e0fef37c73caa128b3f63b97eda0ccd44540f646ce221aaa6ee91720e32b6
+    sha256: 45bc7d7c1efa329856db4911396d634dcf1fcde9e0a44ce448c2aeff2953cb06
     description: Configuration for testing model-parameter changes.
   - file_name: model_parameters/schema-0.2.0/num_gains-1.0.0.json
     sha256: 5eaa7ef5955a12e31abb829874dc07f97ea06c3c679b948881e458885d9bb9e7

@@ -15,6 +15,7 @@ collection:
   - CTAO-South-CTAO-South-Beta.cfg
   - CTAO-LSTS-02.cfg
   - CTAO-MSTS-01.cfg
+  - CTAO-SSTS-01.cfg
 schema_name: application_workflow.metaschema
 schema_url: https://github.com/gammasim/simtools/blob/main/src/simtools/schemas/application_workflow.metaschema.yml
 schema_version: 0.4.0
