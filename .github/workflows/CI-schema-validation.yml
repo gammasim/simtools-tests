@@ -72,6 +72,7 @@ jobs:
               'science-test-template/**/*.yml' \
               'simtools-tests/*/science_tests/catalogue.yml' \
               'simtools-tests/*/science_tests/release.yml' \
+              'simtools-tests/*/science_tests/review.yml' \
               'simtools-tests/*/science_tests/context.yml' \
               'simtools-tests/*/science_tests/sites/*.yml'
           } | sort -u | while IFS= read -r file; do
@@ -86,6 +87,9 @@ jobs:
                 ;;
               science-test-template/catalogue.yml|simtools-tests/*/science_tests/catalogue.yml)
                 schema_file=science_tests/catalogue.schema.yml
+                ;;
+              simtools-tests/*/science_tests/review.yml)
+                schema_file=science_tests/review.schema.yml
                 ;;
               science-test-template/context.example.yml|simtools-tests/*/science_tests/context.yml)
                 schema_file=science_tests/context.schema.yml

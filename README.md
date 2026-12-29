@@ -155,7 +155,10 @@ for setup, execution, and result interpretation.
 
 Keep runner output in the local `science_tests/reports/` directory. Publish a short
 `science_tests/review/README.md` linking to Markdown pages by entity and topic.
-Include the reference, coverage, limits and verdict, with figures only where useful.
+Run `simtools-review-science-tests --release_dir <release>/science_tests --output_dir tmp-review`
+with the release's `review.yml` to build the overview, entity pages and available plots.
+Review the Markdown and figures before copying them to the release. Keep the local
+generation manifest and raw runner products out of Git.
 
 ### Science-test dependencies
 
