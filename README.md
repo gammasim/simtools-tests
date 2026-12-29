@@ -153,7 +153,6 @@ repository owns the runner and its operating instructions. See the [science-test
 simtools](https://github.com/gammasim/simtools/blob/main/docs/source/developer-guide/testing_science.md)
 for setup, execution, and result interpretation.
 
-Start with the [v0.41.0 review](simtools-tests/v0.41.0/science_tests/review/README.md).
 Keep runner output in the local `science_tests/reports/` directory. Publish a short
 `science_tests/review/README.md` linking to Markdown pages by entity and topic.
 Include the reference, coverage, limits and verdict, with figures only where useful.
