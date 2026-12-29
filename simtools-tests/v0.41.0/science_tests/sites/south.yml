@@ -19,13 +19,14 @@ required_tests:
 - compare.flasher_response
 array_layout_name: CTAO-South-Beta
 camera_telescopes: [LSTS-01, MSTS-01, SSTS-01]
+# Model 8.0.0 has no SST calibration device, so SSTS-01 has no flasher scan.
+test_telescopes:
+  flasher_response.scan: [LSTS-01, MSTS-01]
 telescope_configuration_overrides:
   flasher_response.scan:
     LSTS-01:
       simulation_software: [obdeect_flasher, obdeect_camera]
     MSTS-01:
-      simulation_software: [obdeect_flasher, obdeect_camera]
-    SSTS-01:
       simulation_software: [obdeect_flasher, obdeect_camera]
   production.bias_curves.grid:
     LSTS-01:

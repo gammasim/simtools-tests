@@ -1,0 +1,173 @@
+---
+ctao:
+  reference:
+    version: 3.0.0
+  contact:
+    organization: CTAO
+    name: maierg
+  product:
+    description: Plot simulated events from sim_telarray files.
+    creation_time: '2026-12-18T17:28:38+00:00'
+    id: 01a28a32-dbe8-739d-b94e-8736ec51dd9e
+    data:
+      category: SIM
+      level: null
+      model:
+        name: null
+        version: null
+    format: ecsv
+    filename: 01a28a28-4cc0-7051-a68a-d8546dcbb3aa-simtools-plot-simtel-events.ecsv
+  instrument:
+    site: North
+    class: telescope
+    type: LSTN
+    id: LSTN-01
+  process:
+    type: simulation
+  activity:
+    name: setting_workflow
+    type: software
+    id: 01a28a25-6bf3-7578-a80e-e7f4460c3ebe
+    software:
+      name: simtools
+      version: 0.40.1.dev142+g1f6aa1a0e.d20261214
+    start: '2026-12-18T17:17:06+00:00'
+    end: '2026-12-18T17:30:24+00:00'
+    runtime_environment:
+      container_engine: apptainer
+      image: /lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2.sif
+      environment_file: /cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools-tests/science-test-template/profiles/htcondor.env
+      options:
+      - --bind
+      - /lustre/fs24/group/cta/science_tests/simulation-models:/lustre/fs24/group/cta/science_tests/simulation-models:ro
+  context:
+    application_configuration:
+      schema_version: 2.0.0
+      application: plot_simtel_events
+      arguments:
+        plots:
+        - all
+        number_of_pixels: 3
+        pixel_step: 10
+        half_width: 8
+        offset: 16
+        sum_threshold: 10.0
+        peak_width: 8
+        examples: 3
+        max_events: 50
+        average_events: true
+        gain: high
+        pedestal_source: waveform
+        save_pngs: false
+        flat_fielding: false
+        figure_dpi: 300
+        telescope: LSTN-01
+        output_file: 01a28a28-4cc0-7051-a68a-d8546dcbb3aa-simtools-plot-simtel-events.ecsv
+        output_file_format: ecsv
+        skip_output_validation: false
+        activity_id: 01a28a28-4cc0-7051-a68a-d8546dcbb3aa
+        test: false
+        label: simtools-plot-simtel-events
+        log_level: info
+        disable_log_file: true
+        figure_format:
+        - png
+        figure_png_palette: false
+        ignore_runtime_environment: false
+        overwrite_collection_files: false
+        output_file_from_default: true
+        application_label: plot_simtel_events
+      sources:
+        simtel_file: cli
+        plots: default
+        number_of_pixels: default
+        pixel_step: default
+        max_pixels: default
+        vmax: default
+        half_width: default
+        offset: default
+        sum_threshold: default
+        peak_width: default
+        examples: default
+        timing_bins: default
+        distance: default
+        event_id: default
+        max_events: cli
+        average_events: cli
+        gain: default
+        pedestal_source: default
+        save_pngs: default
+        flat_fielding: default
+        figure_dpi: default
+        site: default
+        telescope: cli
+        output_path: cli
+        output_file: default
+        output_file_format: default
+        skip_output_validation: default
+        config: default
+        env_file: default
+        activity_id: cli
+        test: default
+        label: cli
+        log_level: default
+        log_file: default
+        log_file_path: default
+        disable_log_file: cli
+        figure_format: default
+        figure_png_palette: default
+        export_build_info: default
+        version: default
+        build_info: default
+        runtime_environment_file: default
+        apptainer_image: default
+        ignore_runtime_environment: default
+        overwrite_collection_files: default
+        show_options: default
+        user_name: default
+        user_organization: default
+        user_email: default
+        user_orcid: default
+    associated_activities:
+    - activity_name: simtools-simulate-flasher
+      activity_id: 01a28a28-4cc0-7051-a68a-d84effd37cf1
+    - activity_name: simtools-simulate-flasher
+      activity_id: 01a28a28-4cc0-7051-a68a-d84fbedea142
+    - activity_name: simtools-simulate-flasher
+      activity_id: 01a28a28-4cc0-7051-a68a-d850bb7d9d9c
+    - activity_name: simtools-analyze-flasher-response
+      activity_id: 01a28a28-4cc0-7051-a68a-d851d6fbdc77
+    - activity_name: simtools-analyze-flasher-response
+      activity_id: 01a28a28-4cc0-7051-a68a-d85242d74bd4
+    - activity_name: simtools-analyze-flasher-response
+      activity_id: 01a28a28-4cc0-7051-a68a-d853944a3e4f
+    - activity_name: simtools-plot-simtel-events
+      activity_id: 01a28a28-4cc0-7051-a68a-d8546dcbb3aa
+    - activity_name: simtools-plot-simtel-events
+      activity_id: 01a28a28-4cc0-7051-a68a-d85567fd7661
+    - activity_name: simtools-plot-simtel-events
+      activity_id: 01a28a28-4cc0-7051-a68a-d856e8586246
+    - activity_name: simtools-plot-simtel-events
+      activity_id: 01a28a28-4cc0-7051-a68a-d8574f30fb42
+    - activity_name: simtools-plot-simtel-events
+      activity_id: 01a28a28-4cc0-7051-a68a-d858fbaf610a
+    - activity_name: simtools-plot-simtel-events
+      activity_id: 01a28a28-4cc0-7051-a68a-d859cbb44c65
+    - activity_name: simtools-plot-simtel-events
+      activity_id: 01a28a28-4cc0-7051-a68a-d85acc78c6cc
+    - activity_name: simtools-plot-simtel-events
+      activity_id: 01a28a28-4cc0-7051-a68a-d85b49003f5b
+    - activity_name: simtools-plot-simtel-events
+      activity_id: 01a28a28-4cc0-7051-a68a-d85c0ab634bd
+    - activity_name: simtools-plot-simtel-events
+      activity_id: 01a28a28-4cc0-7051-a68a-d85d9063677b
+    - activity_name: simtools-plot-simtel-events
+      activity_id: 01a28a28-4cc0-7051-a68a-d85eb52102b5
+    - activity_name: simtools-plot-simtel-events
+      activity_id: 01a28a28-4cc0-7051-a68a-d85f60ab683c
+    - activity_name: simtools-plot-simtel-events
+      activity_id: 01a28a28-4cc0-7051-a68a-d860a83820bd
+    - activity_name: simtools-plot-simtel-events
+      activity_id: 01a28a28-4cc0-7051-a68a-d861f9f8af7b
+    - activity_name: simtools-plot-simtel-events
+      activity_id: 01a28a28-4cc0-7051-a68a-d862fb78cef4

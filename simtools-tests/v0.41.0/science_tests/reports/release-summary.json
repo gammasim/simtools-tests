@@ -1,0 +1,1475 @@
+{
+  "release": "v0.41.0",
+  "baseline": "v0.40.0",
+  "required_sites": [
+    "north",
+    "south"
+  ],
+  "dry_run": false,
+  "campaign_sha256": "da822bf28b17f250649398cdb2a8a65dec11e313301e06c6389ea452fbcf97b8",
+  "qualified": false,
+  "results": [
+    {
+      "id": "compare.compute_resources.north",
+      "test": "compare.compute_resources",
+      "site": "north",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "compare.flasher_response.north",
+      "test": "compare.flasher_response",
+      "site": "north",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "compare.obdeect.bias_curves.north",
+      "test": "compare.obdeect.bias_curves",
+      "site": "north",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "compare.obdeect.equivalence.north",
+      "test": "compare.obdeect.equivalence",
+      "site": "north",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "compare.obdeect.nsb_equivalence.north",
+      "test": "compare.obdeect.nsb_equivalence",
+      "site": "north",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "compare.obdeect.trigger_histograms.north",
+      "test": "compare.obdeect.trigger_histograms",
+      "site": "north",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "derive.bias_curves.north",
+      "test": "derive.bias_curves",
+      "site": "north",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "derive.trigger_histograms.north",
+      "test": "derive.trigger_histograms",
+      "site": "north",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "flasher_response.scan.north",
+      "test": "flasher_response.scan",
+      "site": "north",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "production.bias_curves.collect.north",
+      "test": "production.bias_curves.collect",
+      "site": "north",
+      "workflow": "workflows/production/bias_curves_collect.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/north/production.bias_curves.collect",
+      "report": null,
+      "run_id": "01a28a64-f8c7-718e-bd4f-3c14b30f30ca",
+      "runtime": "host (no container)",
+      "software": {
+        "simtools": "0.40.1.dev164+g380f02d54.d20261218",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev164+g380f02d54.d20261218",
+          "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": null,
+          "sha256": null,
+          "reason": "No container image (host execution)."
+        }
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north"
+      ],
+      "execution": "pending",
+      "status": "pending",
+      "reason": "Wait limit reached. Resume to continue collection."
+    },
+    {
+      "id": "production.bias_curves.grid.north",
+      "test": "production.bias_curves.grid",
+      "site": "north",
+      "workflow": "workflows/production/bias_curves_grid.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/north/production.bias_curves.grid",
+      "report": null,
+      "run_id": "01a28a64-f8c7-718e-bd4f-3c14b30f30ca",
+      "runtime": "apptainer (image: /lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif)",
+      "software": {
+        "simtools": "0.40.1.dev164+g380f02d54.d20261218",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev164+g380f02d54.d20261218",
+          "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+          "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+          "reason": null
+        }
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/LSTN-01/scan_grids",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/LSTN-02/scan_grids",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/MSTN-01/scan_grids"
+      ],
+      "execution": "reused",
+      "status": "pass"
+    },
+    {
+      "id": "production.bias_curves.submit.north",
+      "test": "production.bias_curves.submit",
+      "site": "north",
+      "workflow": "workflows/production/bias_curves_submit.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/north/production.bias_curves.submit",
+      "report": null,
+      "run_id": "01a28a64-f8c7-718e-bd4f-3c14b30f30ca",
+      "runtime": "host (no container)",
+      "software": {
+        "simtools": "0.40.1.dev164+g380f02d54.d20261218",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev164+g380f02d54.d20261218",
+          "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+          "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+          "reason": null
+        }
+      },
+      "dependency_compatibility": {
+        "default": "v0.20.0",
+        "allowed": ">=0.18.0",
+        "policy": "target catalog range",
+        "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+        "status": "development; not production-qualified",
+        "version": "0.19.0",
+        "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+      },
+      "additional_runtimes": [
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        },
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        },
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        },
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        },
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        }
+      ],
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/LSTN-01/jobs/nsb",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/LSTN-02/jobs/nsb",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/MSTN-01/jobs/nsb",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/LSTN-01/jobs/proton",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/LSTN-02/jobs/proton",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/MSTN-01/jobs/proton"
+      ],
+      "execution": "submitted",
+      "status": "pass",
+      "execution_log": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/north/production.bias_curves.submit/execution.log",
+      "reason": "Jobs submitted. Collection checks job completion and production outputs."
+    },
+    {
+      "id": "production.gamma.north",
+      "test": "production.gamma",
+      "site": "north",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "production.gamma.collect.north",
+      "test": "production.gamma.collect",
+      "site": "north",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "production.gamma.grid.north",
+      "test": "production.gamma.grid",
+      "site": "north",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "compare.compute_resources.south",
+      "test": "compare.compute_resources",
+      "site": "south",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "compare.flasher_response.south",
+      "test": "compare.flasher_response",
+      "site": "south",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "compare.obdeect.bias_curves.south",
+      "test": "compare.obdeect.bias_curves",
+      "site": "south",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "compare.obdeect.equivalence.south",
+      "test": "compare.obdeect.equivalence",
+      "site": "south",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "compare.obdeect.nsb_equivalence.south",
+      "test": "compare.obdeect.nsb_equivalence",
+      "site": "south",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "compare.obdeect.trigger_histograms.south",
+      "test": "compare.obdeect.trigger_histograms",
+      "site": "south",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "derive.bias_curves.south",
+      "test": "derive.bias_curves",
+      "site": "south",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "derive.trigger_histograms.south",
+      "test": "derive.trigger_histograms",
+      "site": "south",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "flasher_response.scan.south",
+      "test": "flasher_response.scan",
+      "site": "south",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "production.bias_curves.collect.south",
+      "test": "production.bias_curves.collect",
+      "site": "south",
+      "workflow": "workflows/production/bias_curves_collect.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/south/production.bias_curves.collect",
+      "report": null,
+      "run_id": "01a28a64-f8c7-718e-bd4f-3c14b30f30ca",
+      "runtime": "host (no container)",
+      "software": {
+        "simtools": "0.40.1.dev164+g380f02d54.d20261218",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev164+g380f02d54.d20261218",
+          "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": null,
+          "sha256": null,
+          "reason": "No container image (host execution)."
+        }
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south"
+      ],
+      "execution": "blocked",
+      "status": "blocked",
+      "reason": "Dependency failed or is not complete."
+    },
+    {
+      "id": "production.bias_curves.grid.south",
+      "test": "production.bias_curves.grid",
+      "site": "south",
+      "workflow": "workflows/production/bias_curves_grid.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/south/production.bias_curves.grid",
+      "report": null,
+      "run_id": "01a28a64-f8c7-718e-bd4f-3c14b30f30ca",
+      "runtime": "apptainer (image: /lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif)",
+      "software": {
+        "simtools": "0.40.1.dev164+g380f02d54.d20261218",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev164+g380f02d54.d20261218",
+          "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+          "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+          "reason": null
+        }
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/LSTS-01/scan_grids",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/MSTS-01/scan_grids",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/SSTS-01/scan_grids"
+      ],
+      "execution": "reused",
+      "status": "pass"
+    },
+    {
+      "id": "production.bias_curves.submit.south",
+      "test": "production.bias_curves.submit",
+      "site": "south",
+      "workflow": "workflows/production/bias_curves_submit.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/south/production.bias_curves.submit",
+      "report": null,
+      "run_id": "01a28a64-f8c7-718e-bd4f-3c14b30f30ca",
+      "runtime": "host (no container)",
+      "software": {
+        "simtools": "0.40.1.dev164+g380f02d54.d20261218",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev164+g380f02d54.d20261218",
+          "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+          "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+          "reason": null
+        }
+      },
+      "dependency_compatibility": {
+        "default": "v0.20.0",
+        "allowed": ">=0.18.0",
+        "policy": "target catalog range",
+        "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+        "status": "development; not production-qualified",
+        "version": "0.19.0",
+        "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+      },
+      "additional_runtimes": [
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        },
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        },
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        },
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        },
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        }
+      ],
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/LSTS-01/jobs/nsb",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/MSTS-01/jobs/nsb",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/SSTS-01/jobs/nsb",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/LSTS-01/jobs/proton",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/MSTS-01/jobs/proton",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/SSTS-01/jobs/proton"
+      ],
+      "execution": "failed",
+      "status": "incomplete",
+      "execution_log": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/south/production.bias_curves.submit/execution.log",
+      "error": "Command failed with return code 1.\nStandard error:\nINFO: simtools application simulate_prod started with activity ID 01a28f8c-d6e8-759b-aac4-987047d131c5\nINFO: simtools: 0.40.1.dev164+g380f02d54.d20261218 CORSIKA: None sim_telarray: None\nINFO: Checking models for target simtools 0.40.1.dev164+g380f02d54.d20261218 (host 0.40.1.dev164+g380f02d54.d20261218)\nWARNING: Models development; not production-qualified; version 0.19.0 at /lustre/fs24/group/cta/science_tests/simulation-models; allowed >=0.18.0 (target catalog range)\nTraceback (most recent call last):\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/src/simtools/job_execution/backends/htcondor.py\", line 376, in submit\n    result = self._schedd.submit(submission, itemdata=iter(itemdata))\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/.venv/lib/python3.14/site-packages/htcondor2/_schedd.py\", line 927, in submit\n    return _schedd_submit(self._addr, real._handle, count, spool)\nhtcondor2_impl.HTCondorException: Failed to connect to schedd, errmsg=AUTHENTICATE:1003:Failed to authenticate with any method|AUTHENTICATE:1004:Failed to authenticate using IDTOKENS|AUTHENTICATE:1004:Failed to authenticate using KERBEROS\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/.venv/bin/simtools-simulate-prod\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/src/simtools/applications/simulate_prod.py\", line 359, in main\n    _execute_job_grid(app_context.args)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/src/simtools/applications/simulate_prod.py\", line 217, in _execute_job_grid\n    _resume_grid(job_specs, options, burst_size, delay)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/src/simtools/applications/simulate_prod.py\", line 231, in _resume_grid\n    _submit_bursts(remaining, options, burst_size, delay, wait=False)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/src/simtools/applications/simulate_prod.py\", line 305, in _submit_bursts\n    submissions.append(submit_jobs(burst, options))\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/src/simtools/job_execution/execution.py\", line 160, in submit_jobs\n    submission = _submit_validated(jobs, options, backend)\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/src/simtools/job_execution/execution.py\", line 373, in _submit_validated\n    submission = backend.submit(jobs, options)\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/src/simtools/job_execution/backends/htcondor.py\", line 378, in submit\n    raise BackendSubmissionError(f\"HTCondor submission failed: {exc}\") from exc\nsimtools.job_execution.backends.base.BackendSubmissionError: HTCondor submission failed: Failed to connect to schedd, errmsg=AUTHENTICATE:1003:Failed to authenticate with any method|AUTHENTICATE:1004:Failed to authenticate using IDTOKENS|AUTHENTICATE:1004:Failed to authenticate using KERBEROS\n"
+    },
+    {
+      "id": "production.gamma.south",
+      "test": "production.gamma",
+      "site": "south",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "production.gamma.collect.south",
+      "test": "production.gamma.collect",
+      "site": "south",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    },
+    {
+      "id": "production.gamma.grid.south",
+      "test": "production.gamma.grid",
+      "site": "south",
+      "report": null,
+      "status": "not_run",
+      "execution": "not_run",
+      "reason": "Not selected or not executed."
+    }
+  ],
+  "production_history": [
+    {
+      "id": "production.bias_curves.grid.north",
+      "test": "production.bias_curves.grid",
+      "site": "north",
+      "workflow": "workflows/production/bias_curves_grid.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/north/production.bias_curves.grid",
+      "report": null,
+      "run_id": "01a28a64-f8c7-718e-bd4f-3c14b30f30ca",
+      "runtime": "apptainer (image: /lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif)",
+      "software": {
+        "simtools": "0.40.1.dev164+g380f02d54.d20261218",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev164+g380f02d54.d20261218",
+          "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+          "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+          "reason": null
+        }
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/LSTN-01/scan_grids",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/LSTN-02/scan_grids",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/MSTN-01/scan_grids"
+      ],
+      "execution": "reused",
+      "status": "pass"
+    },
+    {
+      "id": "production.bias_curves.submit.north",
+      "test": "production.bias_curves.submit",
+      "site": "north",
+      "workflow": "workflows/production/bias_curves_submit.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/north/production.bias_curves.submit",
+      "report": null,
+      "run_id": "01a28a64-f8c7-718e-bd4f-3c14b30f30ca",
+      "runtime": "host (no container)",
+      "software": {
+        "simtools": "0.40.1.dev164+g380f02d54.d20261218",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev164+g380f02d54.d20261218",
+          "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+          "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+          "reason": null
+        }
+      },
+      "dependency_compatibility": {
+        "default": "v0.20.0",
+        "allowed": ">=0.18.0",
+        "policy": "target catalog range",
+        "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+        "status": "development; not production-qualified",
+        "version": "0.19.0",
+        "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+      },
+      "additional_runtimes": [
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        },
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        },
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        },
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        },
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        }
+      ],
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/LSTN-01/jobs/nsb",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/LSTN-02/jobs/nsb",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/MSTN-01/jobs/nsb",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/LSTN-01/jobs/proton",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/LSTN-02/jobs/proton",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/bias_curves/MSTN-01/jobs/proton"
+      ],
+      "execution": "submitted",
+      "status": "pass",
+      "execution_log": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/north/production.bias_curves.submit/execution.log",
+      "reason": "Jobs submitted. Collection checks job completion and production outputs."
+    },
+    {
+      "id": "production.gamma.north",
+      "test": "production.gamma",
+      "site": "north",
+      "workflow": "workflows/production/gamma_submit.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/north/production.gamma",
+      "report": null,
+      "run_id": "01a28a40-c863-711d-9d88-18fb15524003",
+      "runtime": "host (no container)",
+      "software": {
+        "simtools": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+          "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-intweights.sif",
+          "sha256": "106bc65badca1d0152cee1fd9bd88fc5bf3c071c615f553a039bc9b7c42cefa0",
+          "reason": null
+        }
+      },
+      "dependency_compatibility": {
+        "default": "v0.20.0",
+        "allowed": ">=0.18.0",
+        "policy": "target catalog range",
+        "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+        "status": "development; not production-qualified",
+        "version": "0.19.0",
+        "target_simtools": "0.40.0+g58ad44a"
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/north/gamma"
+      ],
+      "execution": "reused",
+      "status": "pass",
+      "execution_log": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/north/production.gamma/execution.log",
+      "reason": "Reused completed production."
+    },
+    {
+      "id": "production.gamma.grid.north",
+      "test": "production.gamma.grid",
+      "site": "north",
+      "workflow": "workflows/production/gamma_job_grid.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/north/production.gamma.grid",
+      "report": null,
+      "run_id": "01a28a40-c863-711d-9d88-18fb15524003",
+      "runtime": "apptainer (image: /lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-intweights.sif)",
+      "software": {
+        "simtools": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+          "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-intweights.sif",
+          "sha256": "106bc65badca1d0152cee1fd9bd88fc5bf3c071c615f553a039bc9b7c42cefa0",
+          "reason": null
+        }
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0"
+      ],
+      "execution": "reused",
+      "status": "pass"
+    },
+    {
+      "id": "production.bias_curves.grid.south",
+      "test": "production.bias_curves.grid",
+      "site": "south",
+      "workflow": "workflows/production/bias_curves_grid.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/south/production.bias_curves.grid",
+      "report": null,
+      "run_id": "01a28a64-f8c7-718e-bd4f-3c14b30f30ca",
+      "runtime": "apptainer (image: /lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif)",
+      "software": {
+        "simtools": "0.40.1.dev164+g380f02d54.d20261218",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev164+g380f02d54.d20261218",
+          "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+          "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+          "reason": null
+        }
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/LSTS-01/scan_grids",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/MSTS-01/scan_grids",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/SSTS-01/scan_grids"
+      ],
+      "execution": "reused",
+      "status": "pass"
+    },
+    {
+      "id": "production.bias_curves.submit.south",
+      "test": "production.bias_curves.submit",
+      "site": "south",
+      "workflow": "workflows/production/bias_curves_submit.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/south/production.bias_curves.submit",
+      "report": null,
+      "run_id": "01a28a64-f8c7-718e-bd4f-3c14b30f30ca",
+      "runtime": "host (no container)",
+      "software": {
+        "simtools": "0.40.1.dev164+g380f02d54.d20261218",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev164+g380f02d54.d20261218",
+          "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+          "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+          "reason": null
+        }
+      },
+      "dependency_compatibility": {
+        "default": "v0.20.0",
+        "allowed": ">=0.18.0",
+        "policy": "target catalog range",
+        "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+        "status": "development; not production-qualified",
+        "version": "0.19.0",
+        "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+      },
+      "additional_runtimes": [
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        },
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        },
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        },
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        },
+        {
+          "provenance": {
+            "simtools": {
+              "version": "0.40.1.dev164+g380f02d54.d20261218",
+              "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+            },
+            "simulation_models": {
+              "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+              "requested_revision": "v0.19.0",
+              "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+              "checkout_head_matches": true,
+              "reason": null
+            },
+            "container_image": {
+              "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-metafix.sif",
+              "sha256": "e65d67e1ad937809156bb7637ff8d345131047ab0619af98a706cda276d512c5",
+              "reason": null
+            }
+          },
+          "dependency_compatibility": {
+            "default": "v0.20.0",
+            "allowed": ">=0.18.0",
+            "policy": "target catalog range",
+            "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+            "status": "development; not production-qualified",
+            "version": "0.19.0",
+            "target_simtools": "0.40.1.dev164+g380f02d54.d20261218"
+          }
+        }
+      ],
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/LSTS-01/jobs/nsb",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/MSTS-01/jobs/nsb",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/SSTS-01/jobs/nsb",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/LSTS-01/jobs/proton",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/MSTS-01/jobs/proton",
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/bias_curves/SSTS-01/jobs/proton"
+      ],
+      "execution": "failed",
+      "status": "incomplete",
+      "execution_log": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/south/production.bias_curves.submit/execution.log",
+      "error": "Command failed with return code 1.\nStandard error:\nINFO: simtools application simulate_prod started with activity ID 01a28f8c-d6e8-759b-aac4-987047d131c5\nINFO: simtools: 0.40.1.dev164+g380f02d54.d20261218 CORSIKA: None sim_telarray: None\nINFO: Checking models for target simtools 0.40.1.dev164+g380f02d54.d20261218 (host 0.40.1.dev164+g380f02d54.d20261218)\nWARNING: Models development; not production-qualified; version 0.19.0 at /lustre/fs24/group/cta/science_tests/simulation-models; allowed >=0.18.0 (target catalog range)\nTraceback (most recent call last):\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/src/simtools/job_execution/backends/htcondor.py\", line 376, in submit\n    result = self._schedd.submit(submission, itemdata=iter(itemdata))\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/.venv/lib/python3.14/site-packages/htcondor2/_schedd.py\", line 927, in submit\n    return _schedd_submit(self._addr, real._handle, count, spool)\nhtcondor2_impl.HTCondorException: Failed to connect to schedd, errmsg=AUTHENTICATE:1003:Failed to authenticate with any method|AUTHENTICATE:1004:Failed to authenticate using IDTOKENS|AUTHENTICATE:1004:Failed to authenticate using KERBEROS\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/.venv/bin/simtools-simulate-prod\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/src/simtools/applications/simulate_prod.py\", line 359, in main\n    _execute_job_grid(app_context.args)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/src/simtools/applications/simulate_prod.py\", line 217, in _execute_job_grid\n    _resume_grid(job_specs, options, burst_size, delay)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/src/simtools/applications/simulate_prod.py\", line 231, in _resume_grid\n    _submit_bursts(remaining, options, burst_size, delay, wait=False)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/src/simtools/applications/simulate_prod.py\", line 305, in _submit_bursts\n    submissions.append(submit_jobs(burst, options))\n                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/src/simtools/job_execution/execution.py\", line 160, in submit_jobs\n    submission = _submit_validated(jobs, options, backend)\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/src/simtools/job_execution/execution.py\", line 373, in _submit_validated\n    submission = backend.submit(jobs, options)\n  File \"/cephfs/users/maierg/CTA/simpipe/202612/science-tests/simtools/src/simtools/job_execution/backends/htcondor.py\", line 378, in submit\n    raise BackendSubmissionError(f\"HTCondor submission failed: {exc}\") from exc\nsimtools.job_execution.backends.base.BackendSubmissionError: HTCondor submission failed: Failed to connect to schedd, errmsg=AUTHENTICATE:1003:Failed to authenticate with any method|AUTHENTICATE:1004:Failed to authenticate using IDTOKENS|AUTHENTICATE:1004:Failed to authenticate using KERBEROS\n"
+    },
+    {
+      "id": "production.gamma.south",
+      "test": "production.gamma",
+      "site": "south",
+      "workflow": "workflows/production/gamma_submit.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/south/production.gamma",
+      "report": null,
+      "run_id": "01a28a40-c863-711d-9d88-18fb15524003",
+      "runtime": "host (no container)",
+      "software": {
+        "simtools": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+          "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-intweights.sif",
+          "sha256": "106bc65badca1d0152cee1fd9bd88fc5bf3c071c615f553a039bc9b7c42cefa0",
+          "reason": null
+        }
+      },
+      "dependency_compatibility": {
+        "default": "v0.20.0",
+        "allowed": ">=0.18.0",
+        "policy": "target catalog range",
+        "source": "/lustre/fs24/group/cta/science_tests/simulation-models",
+        "status": "development; not production-qualified",
+        "version": "0.19.0",
+        "target_simtools": "0.40.0+g58ad44a"
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0/south/gamma"
+      ],
+      "execution": "reused",
+      "status": "pass",
+      "execution_log": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/south/production.gamma/execution.log",
+      "reason": "Reused completed production."
+    },
+    {
+      "id": "production.gamma.grid.south",
+      "test": "production.gamma.grid",
+      "site": "south",
+      "workflow": "workflows/production/gamma_job_grid.yml",
+      "baseline": "v0.40.0",
+      "candidate": "v0.41.0",
+      "comparison": {},
+      "execution_provenance": "/lustre/fs24/group/cta/science_tests/v0.41.0/work/science-tests/south/production.gamma.grid",
+      "report": null,
+      "run_id": "01a28a40-c863-711d-9d88-18fb15524003",
+      "runtime": "apptainer (image: /lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-intweights.sif)",
+      "software": {
+        "simtools": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+        "simulation_models": "v0.19.0"
+      },
+      "provenance": {
+        "simtools": {
+          "version": "0.40.1.dev142+g1f6aa1a0e.d20261214",
+          "commit": "380f02d54882d5418dcc12d39bd9217ce4e94918"
+        },
+        "simulation_models": {
+          "path": "/lustre/fs24/group/cta/science_tests/simulation-models",
+          "requested_revision": "v0.19.0",
+          "resolved_commit": "66f14d2d911c7e9cb72dcfc87f81dd3be2ae7c3d",
+          "checkout_head_matches": true,
+          "reason": null
+        },
+        "container_image": {
+          "path": "/lustre/fs24/group/cta/science_tests/v0.41.0/simtools-prod_20261217-v78050-v2025-11-30-rc-avx2-intweights.sif",
+          "sha256": "106bc65badca1d0152cee1fd9bd88fc5bf3c071c615f553a039bc9b7c42cefa0",
+          "reason": null
+        }
+      },
+      "output_paths": [
+        "/lustre/fs24/group/cta/science_tests/v0.41.0"
+      ],
+      "execution": "reused",
+      "status": "pass"
+    }
+  ]
+}
