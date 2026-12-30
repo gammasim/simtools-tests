@@ -1,0 +1,16 @@
+---
+# Field-angle optics scan (D80, effective mirror area, effective focal length). The ray-tracing
+# backend is selected per flavour (configuration_overrides.optics.ray_tracing_backend).
+applications:
+- application: simtools-validate-optics
+  configuration:
+    type: optics
+    model_version: __SCIENCE_MODEL_VERSION__
+    site: __SCIENCE_SITE__
+    telescope: __SCIENCE_CAMERA_TELESCOPE__
+    zenith_angle: 20
+    max_offset: 4.0
+    offset_step: 0.5
+    output_path: __SCIENCE_CANDIDATE_SITE_PATH__/optics/__SCIENCE_CAMERA_TELESCOPE__
+schema_name: application_workflow.metaschema
+schema_version: 0.7.0

@@ -6,27 +6,31 @@ required_tests:
 - production.bias_curves.submit
 - production.bias_curves.collect
 - derive.bias_curves
-- compare.obdeect.bias_curves
+- compare.bias_curves
 - production.gamma.grid
 - production.gamma
 - production.gamma.collect
 - derive.trigger_histograms
-- compare.obdeect.trigger_histograms
-- compare.obdeect.equivalence
-- compare.obdeect.nsb_equivalence
+- compare.trigger_histograms
+- compare.equivalence
+- compare.nsb_equivalence
 - compare.compute_resources
 - flasher_response.scan
 - compare.flasher_response
+- telescope_throughput
+- compare.telescope_throughput
+- optics
+- compare.optics
+- pedestals
+- compare.pedestals
+- compare.atmospheres
+- psf.cumulative
 array_layout_name: CTAO-North-Alpha
 camera_telescopes: [LSTN-01, LSTN-02, MSTN-01]
+# Measured PSF curve (LST-1) is only available for LSTN-01.
+test_telescopes:
+  psf.cumulative: [LSTN-01]
 telescope_configuration_overrides:
-  flasher_response.scan:
-    LSTN-01:
-      simulation_software: [obdeect_flasher, obdeect_camera]
-    LSTN-02:
-      simulation_software: [obdeect_flasher, obdeect_camera]
-    MSTN-01:
-      simulation_software: [obdeect_flasher, obdeect_camera]
   production.bias_curves.grid:
     LSTN-01:
       proton_showers_per_run: 10000

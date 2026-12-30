@@ -1,0 +1,25 @@
+---
+# Pedestal events per telescope (sim_telarray only; simtools-simulate-pedestals has no obdeect
+# chain) and their per-pixel mean and RMS. Needs CORSIKA interaction tables.
+applications:
+- application: simtools-simulate-pedestals
+  configuration:
+    run_mode: pedestals
+    number_of_events: 1000
+    nsb_scaling_factor: 1.0
+    model_version: __SCIENCE_MODEL_VERSION__
+    site: __SCIENCE_SITE__
+    array_layout_name: __SCIENCE_CAMERA_TELESCOPE__
+    run_number: 1
+    zenith_angle: 20
+    azimuth_angle: 0.0
+    label: science-pedestals
+    output_path: __SCIENCE_CANDIDATE_SITE_PATH__/pedestals_simulation/__SCIENCE_CAMERA_TELESCOPE__
+- application: simtools-analyze-pedestals
+  configuration:
+    telescope: __SCIENCE_CAMERA_TELESCOPE__
+    simtel_files:
+    - __SCIENCE_CANDIDATE_SITE_PATH__/pedestals_simulation/__SCIENCE_CAMERA_TELESCOPE__/sim_telarray/run000001/pedestals_run000001_za20deg_azm000deg___SCIENCE_SITE_____SCIENCE_CAMERA_TELESCOPE_____SCIENCE_MODEL_VERSION___science-pedestals.simtel.zst
+    output_path: __SCIENCE_CANDIDATE_SITE_PATH__/pedestals/__SCIENCE_CAMERA_TELESCOPE__
+schema_name: application_workflow.metaschema
+schema_version: 0.7.0

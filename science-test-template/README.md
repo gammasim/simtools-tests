@@ -5,28 +5,22 @@ Shared definitions for `simtools-run-science-tests` (guide:
 `workflows/` (application steps), `acceptance/` (expected products and numerical rules),
 `sites/` (site templates).
 
-## obdeect chain (v0.41.0)
+## Release flavours (v0.41.0)
 
-`simtools-tests/v0.41.0/science_tests/` runs the obdeect chain, including the native camera model,
-as the candidate (model 8.0.0, released simulation models). `release.yml` declares the comparison
-mode, reference and acceptance of each test:
+`simtools-tests/v0.41.0/science_tests/release.yml` declares two `flavours`, run in order with one
+image, simulation models, interaction models, grids and base seed; only the simulation chain
+differs. Products go to `$SIMTOOLS_SCIENCE_TESTS_ROOT/v0.41.0/<flavour>/<site>/<test>/`, reports to
+`reports/<flavour>/<site>/<test>/`. A missing reference gives `no_reference`, not a failure.
 
-| Test | Mode | Reference | Acceptance |
-| --- | --- | --- | --- |
-| `compare.obdeect.equivalence` (gamma counts, probabilities) | cross-chain | v0.41.0-simtel | required |
-| `compare.obdeect.trigger_histograms` (multiplicity, core distance) | cross-chain | v0.41.0-simtel | required |
-| `compare.flasher_response` | cross-chain | v0.41.0-simtel | required |
-| `compare.obdeect.nsb_equivalence` | regression | v0.40.0 | advisory |
-| `compare.obdeect.bias_curves` (includes protons) | regression | v0.40.0 | advisory |
-| `compare.compute_resources`, `flasher_response.scan` | reference only | none | recorded |
+| Flavour | Comparisons | Reference |
+| --- | --- | --- |
+| `sim_telarray` | regression | v0.40.0 (unflavoured layout) |
+| `obdeect` | cross-chain | `sim_telarray` flavour of the same release |
 
-`simtools-tests/v0.41.0-simtel/science_tests/` generates the sim_telarray reference with the same
-image, simulation models, interaction models, grids and base seed. Run it before the v0.41.0
-comparisons. Both chains use the same seeds for each run; the equivalence test treats the runs as
+`exclude_tests` keeps chain-independent tests (throughput, atmospheres) and tests without an
+obdeect chain (pedestals, flasher DC) in the `sim_telarray` flavour only. Run one flavour with
+`--flavour`. Both chains use the same seeds for each run; the equivalence test treats the runs as
 independent, which overestimates the uncertainty if their results are positively correlated.
-
-The release sets the air-shower chain in `release.yml`. Each site sets the
-flasher chain in `telescope_configuration_overrides` for the simulation step.
 
 - air showers: `corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera`
 - flasher: `obdeect_flasher, obdeect_camera`
