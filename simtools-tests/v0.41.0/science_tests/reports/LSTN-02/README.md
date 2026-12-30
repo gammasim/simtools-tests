@@ -2,6 +2,12 @@
 
 # LSTN-02
 
+| Source | simtools | CORSIKA | sim_telarray | obdeect | Image |
+| --- | --- | --- | --- | --- | --- |
+| v0.41.0 sim_telarray | 0.40.0+g56571e2 | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | 0.20.1 | `simtools-prod_20261230b-v78050-v2025-11-30-rc-avx2.sif` |
+| v0.41.0 obdeect | 0.40.0+g56571e2 | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | 0.20.1 | `simtools-prod_20261230b-v78050-v2025-11-30-rc-avx2.sif` |
+| v0.40.0 | 0.39.0+g6854cbc | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | - | `simtools-prod_20261124-v78050-v2025-11-30-rc-avx2.sif` |
+
 **Status: fail** (most severe test status)
 
 | Test | Status |
@@ -39,26 +45,26 @@ No products: v0.40.0.
 
 **Status: pass**
 
-On-axis efficiency of mirrors, shadowing, window and photodetectors for the Cherenkov spectrum of showers.
+On-axis efficiency of mirrors, shadowing, window and photodetectors for the Cherenkov spectrum of showers. Calculated by simtools from the model parameters, without a simulation chain; run once per release.
 
 ![Telescope throughput](throughput.png)
 
 | Source | Telescope efficiency | Camera efficiency | Mirror reflectivity | Cherenkov/sqrt(NSB) |
 | --- | --- | --- | --- | --- |
-| v0.41.0 sim_telarray | 0.241 | 0.2498 | 0.903 | 0.4796 |
+| v0.41.0 | 0.241 | 0.2498 | 0.903 | 0.4796 |
 
 No products: v0.40.0.
 
 | Source | Check | Comparison | Status | Detail |
 | --- | --- | --- | --- | --- |
-| v0.41.0 sim_telarray | `telescope_throughput` |  | pass |  |
-| v0.41.0 sim_telarray | `compare.telescope_throughput` | regression vs v0.40.0 | no reference | Missing or empty required product: $SIMTOOLS_SCIENCE_TESTS_ROOT/v0.40.0/north/telescope_throughput/*/*_summary_*.yml |
+| v0.41.0 | `telescope_throughput` |  | pass |  |
+| v0.41.0 | `compare.telescope_throughput` | regression vs v0.40.0 | no reference | Missing or empty required product: $SIMTOOLS_SCIENCE_TESTS_ROOT/v0.40.0/north/telescope_throughput/*/*_summary_*.yml |
 
 ## Pedestals
 
 **Status: pass**
 
-Pixel pedestal level and noise from pedestal events with the site's dark NSB.
+Pixel pedestal level and noise from pedestal events with the site's dark NSB. sim_telarray only: simtools-simulate-pedestals has no obdeect chain yet.
 
 ![Pedestals](pedestals.png)
 

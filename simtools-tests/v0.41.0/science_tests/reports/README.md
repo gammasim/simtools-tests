@@ -2,6 +2,12 @@
 
 Model 8.0.0 &middot; sources: v0.41.0 sim_telarray, v0.41.0 obdeect, v0.40.0
 
+| Source | simtools | CORSIKA | sim_telarray | obdeect | Image |
+| --- | --- | --- | --- | --- | --- |
+| v0.41.0 sim_telarray | 0.40.0+g56571e2 | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | 0.20.1 | `simtools-prod_20261230b-v78050-v2025-11-30-rc-avx2.sif` |
+| v0.41.0 obdeect | 0.40.0+g56571e2 | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | 0.20.1 | `simtools-prod_20261230b-v78050-v2025-11-30-rc-avx2.sif` |
+| v0.40.0 | 0.39.0+g6854cbc | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | - | `simtools-prod_20261124-v78050-v2025-11-30-rc-avx2.sif` |
+
 ## Array elements
 
 | Entity | Status | Optics | Cumulative PSF | Telescope throughput | Pedestals | Flasher response | DC flasher illumination | Bias curves | Night-sky background rates |
@@ -54,8 +60,8 @@ A test's status is the first status of its checks in the order of this table; an
 | --- | --- | --- | --- |
 | Optics | telescope | `optics`, `compare.optics` | D80 and effective area from ray tracing at 20 deg zenith, off-axis towards east (solid) and north (dashed). |
 | Cumulative PSF | telescope | `psf.cumulative` | On-axis cumulative point-spread function compared with the measured curve. |
-| Telescope throughput | telescope | `telescope_throughput`, `compare.telescope_throughput` | On-axis efficiency of mirrors, shadowing, window and photodetectors for the Cherenkov spectrum of showers. |
-| Pedestals | telescope | `pedestals`, `compare.pedestals` | Pixel pedestal level and noise from pedestal events with the site's dark NSB. |
+| Telescope throughput | telescope | `telescope_throughput`, `compare.telescope_throughput` | On-axis efficiency of mirrors, shadowing, window and photodetectors for the Cherenkov spectrum of showers. Calculated by simtools from the model parameters, without a simulation chain; run once per release. |
+| Pedestals | telescope | `pedestals`, `compare.pedestals` | Pixel pedestal level and noise from pedestal events with the site's dark NSB. sim_telarray only: simtools-simulate-pedestals has no obdeect chain yet. |
 | Flasher response | telescope | `flasher_response.scan`, `compare.flasher_response` | Mean charge of pixel 0 against flasher intensity, high and low gain. |
 | DC flasher illumination | telescope | `flasher_dc.scan` | Pixel rates under continuous flat-field illumination. |
 | Bias curves | telescope | `derive.bias_curves`, `compare.bias_curves` | Trigger rates from NSB and protons against the discriminator threshold. |
