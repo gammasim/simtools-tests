@@ -153,12 +153,21 @@ repository owns the runner and its operating instructions. See the [science-test
 simtools](https://github.com/gammasim/simtools/blob/main/docs/source/developer-guide/testing_science.md)
 for setup, execution, and result interpretation.
 
-Keep runner output in the local `science_tests/reports/` directory. Publish a short
-`science_tests/review/README.md` linking to Markdown pages by entity and topic.
-Run `simtools-review-science-tests --release_dir <release>/science_tests --output_dir tmp-review`
-with the release's `review.yml` to build the overview, entity pages and available plots.
-Review the Markdown and figures before copying them to the release. Keep the local
-generation manifest and raw runner products out of Git.
+The results of each release are published in Git, in `simtools-tests/<version>/science_tests/reports/`:
+one report per array element, site and computing, with one figure per test that overlays all
+sources (release flavours, the previous release, measurements), key numbers and one status.
+
+```text
+reports/README.md            overview: entity x test status table, legend, sources
+reports/LSTN-01/README.md    all tests of LSTN-01 (optics, PSF, throughput, pedestals, flasher, ...)
+reports/OBS-North/README.md  atmosphere and gamma-shower tests of the site
+reports/computing/README.md  computing resources
+```
+
+Write them after a run with
+`simtools-report-science-tests --release_dir simtools-tests/<version>/science_tests`.
+Products and runner outputs (per-test comparisons, release summaries) stay on the shared storage,
+in `$SIMTOOLS_SCIENCE_TESTS_ROOT/<version>/<flavour>/` and its `runner/` directory.
 
 ### Science-test dependencies
 

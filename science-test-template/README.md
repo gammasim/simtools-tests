@@ -9,12 +9,14 @@ Shared definitions for `simtools-run-science-tests` (guide:
 
 `simtools-tests/v0.41.0/science_tests/release.yml` declares two `flavours`, run in order with one
 image, simulation models, interaction models, grids and base seed; only the simulation chain
-differs. Products go to `$SIMTOOLS_SCIENCE_TESTS_ROOT/v0.41.0/<flavour>/<site>/<test>/`, reports to
-`reports/<flavour>/<site>/<test>/`. A missing reference gives `no_reference`, not a failure.
+differs. Products go to `$SIMTOOLS_SCIENCE_TESTS_ROOT/v0.41.0/<flavour>/<site>/<test>/`, runner
+outputs to `$SIMTOOLS_SCIENCE_TESTS_ROOT/v0.41.0/<flavour>/runner/<site>/<test>/`, and the entity
+reports (written by `simtools-report-science-tests`) to `reports/<entity>/README.md` of the release.
+A missing reference gives `no_reference`, not a failure.
 
 | Flavour | Comparisons | Reference |
 | --- | --- | --- |
-| `sim_telarray` | regression | v0.40.0 (unflavoured layout) |
+| `sim_telarray` | regression | v0.40.0 (unflavoured layout; runner outputs in `v0.40.0/runner/`) |
 | `obdeect` | cross-chain | `sim_telarray` flavour of the same release |
 
 `exclude_tests` keeps chain-independent tests (throughput, atmospheres) and tests without an
@@ -23,7 +25,7 @@ obdeect chain (pedestals, flasher DC) in the `sim_telarray` flavour only. Run on
 independent, which overestimates the uncertainty if their results are positively correlated.
 
 - air showers: `corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera`
-- flasher: `obdeect_flasher, obdeect_camera`
+- flasher: `obdeect_flasher, obdeect_optics, obdeect_camera`
 
 The equivalence comparisons read gamma runs from each site's `gamma` production and NSB rates
 from `derived/bias_curves`. Limits are provisional. Failed or missing comparisons fail the test.

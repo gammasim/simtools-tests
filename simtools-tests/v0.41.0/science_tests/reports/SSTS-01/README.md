@@ -1,0 +1,105 @@
+[All reports](../README.md) &middot; Model 8.0.0 &middot; sources: v0.41.0 sim_telarray, v0.41.0 obdeect, v0.40.0 &middot; site South
+
+# SSTS-01
+
+**Status: not run** (most severe test status)
+
+| Test | Status |
+| --- | --- |
+| [Optics](#optics) | pass |
+| [Telescope throughput](#telescope-throughput) | pass |
+| [Pedestals](#pedestals) | pass |
+| [Bias curves](#bias-curves) | not run |
+| [Night-sky background rates](#night-sky-background-rates) | not run |
+
+## Optics
+
+**Status: pass**
+
+D80 and effective area from ray tracing at 20 deg zenith, off-axis towards east (solid) and north (dashed).
+
+![Optics](optics.png)
+
+| Source | D80 on-axis (cm) | D80 at 4 deg (cm) | Eff. area on-axis (m2) | Eff. focal length at 1 deg (cm) |
+| --- | --- | --- | --- | --- |
+| v0.41.0 sim_telarray | 0.7053 | 0.6531 | 7.477 | 214.8 |
+| v0.41.0 obdeect | 0.7052 | 0.6532 | 7.475 | 214.8 |
+
+No products: v0.40.0.
+
+| Source | Check | Comparison | Status | Detail |
+| --- | --- | --- | --- | --- |
+| v0.41.0 sim_telarray | `optics` |  | pass |  |
+| v0.41.0 sim_telarray | `compare.optics` | regression vs v0.40.0 | no reference | Missing or empty required product: $SIMTOOLS_SCIENCE_TESTS_ROOT/v0.40.0/south/optics/*/results/ray_tracing_*.ecsv |
+| v0.41.0 obdeect | `optics` |  | pass |  |
+| v0.41.0 obdeect | `compare.optics` | cross_chain vs v0.41.0-sim_telarray | pass | 26 values within tolerance. |
+
+## Telescope throughput
+
+**Status: pass**
+
+On-axis efficiency of mirrors, shadowing, window and photodetectors for the Cherenkov spectrum of showers.
+
+![Telescope throughput](throughput.png)
+
+| Source | Telescope efficiency | Camera efficiency | Mirror reflectivity | Cherenkov/sqrt(NSB) |
+| --- | --- | --- | --- | --- |
+| v0.41.0 sim_telarray | 0.3135 | 0.3378 | 0.8713 | 0.4481 |
+
+No products: v0.40.0.
+
+| Source | Check | Comparison | Status | Detail |
+| --- | --- | --- | --- | --- |
+| v0.41.0 sim_telarray | `telescope_throughput` |  | pass |  |
+| v0.41.0 sim_telarray | `compare.telescope_throughput` | regression vs v0.40.0 | no reference | Missing or empty required product: $SIMTOOLS_SCIENCE_TESTS_ROOT/v0.40.0/south/telescope_throughput/*/*_summary_*.yml |
+
+## Pedestals
+
+**Status: pass**
+
+Pixel pedestal level and noise from pedestal events with the site's dark NSB.
+
+![Pedestals](pedestals.png)
+
+| Source | HG median pedestal | HG median RMS |
+| --- | --- | --- |
+| v0.41.0 sim_telarray | 1000.0 | 5.725 |
+
+No products: v0.40.0.
+
+| Source | Check | Comparison | Status | Detail |
+| --- | --- | --- | --- | --- |
+| v0.41.0 sim_telarray | `pedestals` |  | pass |  |
+| v0.41.0 sim_telarray | `compare.pedestals` | regression vs v0.40.0 | no reference | Missing or empty required product: $SIMTOOLS_SCIENCE_TESTS_ROOT/v0.40.0/south/pedestals/*/pedestal_summary.ecsv |
+
+## Bias curves
+
+**Status: not run**
+
+Trigger rates from NSB and protons against the discriminator threshold.
+
+![Bias curves](bias_curves.png)
+
+| Source | Thresholds | NSB rate at 6 (Hz) | Proton rate at 6 (Hz) |
+| --- | --- | --- | --- |
+| v0.40.0 | 10 | 227500.0 | 663.9 |
+
+No products: v0.41.0 sim_telarray, v0.41.0 obdeect.
+
+| Source | Check | Comparison | Status | Detail |
+| --- | --- | --- | --- | --- |
+| v0.41.0 sim_telarray | `derive.bias_curves` |  | not run | Not selected or not executed. |
+| v0.41.0 sim_telarray | `compare.bias_curves` |  | not run | Not selected or not executed. |
+| v0.41.0 obdeect | `derive.bias_curves` |  | not run | Not selected or not executed. |
+| v0.41.0 obdeect | `compare.bias_curves` |  | not run | Not selected or not executed. |
+
+## Night-sky background rates
+
+**Status: not run**
+
+Pixel NSB rates of the gamma production.
+
+| Source | Check | Comparison | Status | Detail |
+| --- | --- | --- | --- | --- |
+| v0.41.0 sim_telarray | `compare.nsb_equivalence` |  | not run | Not selected or not executed. |
+| v0.41.0 obdeect | `compare.nsb_equivalence` |  | not run | Not selected or not executed. |

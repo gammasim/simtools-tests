@@ -10,6 +10,3 @@ simtools.code-workspace
 
 # temp generate files
 tmp*
-
-# Local science runner output. Reviewed Markdown lives in science_tests/review/.
-/simtools-tests/v*/science_tests/reports/
