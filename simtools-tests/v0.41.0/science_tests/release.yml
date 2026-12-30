@@ -36,6 +36,7 @@ flavours:
     expected_changes: []
     configuration_overrides:
       optics: {ray_tracing_backend: sim_telarray}
+      psf.cumulative: {ray_tracing_backend: sim_telarray}
       compare.trigger_histograms: {compare_by: []}
     comparisons:
       compare.equivalence: {mode: regression, acceptance: required}
@@ -58,10 +59,12 @@ flavours:
       production.bias_curves.grid:
         simulation_software: [corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera]
       flasher_response.scan:
-        simulation_software: [obdeect_flasher, obdeect_camera]
+        # obdeect >= 0.20: the flasher emits inside the telescope; light goes through the optics.
+        simulation_software: [obdeect_flasher, obdeect_optics, obdeect_camera]
       compare.trigger_histograms:
         compare_by: [configuration.simulation_software]
       optics: {ray_tracing_backend: obdeect}
+      psf.cumulative: {ray_tracing_backend: obdeect}
     references:
       sim_telarray: {flavour: sim_telarray, declared_axis: simulation_software}
     comparisons:

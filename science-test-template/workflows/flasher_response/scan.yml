@@ -9,7 +9,8 @@ applications:
     model_version: __SCIENCE_MODEL_VERSION__
     site: __SCIENCE_SITE__
     run_number: 100
-    number_of_events: 50
+    # 30 events: obdeect sources refuse more than 1e8 photon rows (3e6 photons x 30 = 9e7).
+    number_of_events: 30
     simulation_software:
     - light_emission
     - sim_telarray
@@ -37,7 +38,7 @@ applications:
 - application: simtools-plot-simtel-events
   configuration:
     telescope: __SCIENCE_CAMERA_TELESCOPE__
-    max_events: 50
+    max_events: 30
     average_events: true
     output_path: __SCIENCE_REPORT_PATH__/__SCIENCE_CAMERA_TELESCOPE__/events/__FLASHER_PHOTONS__/high
 schema_name: application_workflow.metaschema

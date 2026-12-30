@@ -5,7 +5,7 @@ applications:
 - application: simtools-simulate-pedestals
   configuration:
     run_mode: pedestals
-    number_of_events: 1000
+    number_of_events: 200
     nsb_scaling_factor: 1.0
     model_version: __SCIENCE_MODEL_VERSION__
     site: __SCIENCE_SITE__

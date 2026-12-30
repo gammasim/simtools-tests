@@ -59,7 +59,7 @@ tests:
   - __SCIENCE_REPORT_PATH__/science-comparison.json
   - __SCIENCE_REPORT_PATH__/report.pdf
   psf.cumulative:
-  - __SCIENCE_CANDIDATE_SITE_PATH__/psf_cumulative/*/*.ecsv
+  - __SCIENCE_CANDIDATE_SITE_PATH__/psf_cumulative/*/*_cumulative_PSF.png
   pedestals:
   - __SCIENCE_CANDIDATE_SITE_PATH__/pedestals/*/pedestal_summary.ecsv
   compare.pedestals:

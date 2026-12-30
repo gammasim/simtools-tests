@@ -10,7 +10,8 @@ applications:
     telescope: __SCIENCE_CAMERA_TELESCOPE__
     zenith_angle: 20
     max_offset: 4.0
-    offset_step: 0.5
+    offset_step: 1.0
+    offset_directions: N,E
     output_path: __SCIENCE_CANDIDATE_SITE_PATH__/optics/__SCIENCE_CAMERA_TELESCOPE__
 schema_name: application_workflow.metaschema
 schema_version: 0.7.0
