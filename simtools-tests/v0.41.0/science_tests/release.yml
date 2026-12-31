@@ -38,6 +38,7 @@ flavours:
     configuration_overrides:
       optics: {ray_tracing_backend: sim_telarray}
       psf.cumulative: {ray_tracing_backend: sim_telarray}
+      transmission: {transmission_backend: sim_telarray}
       compare.trigger_histograms: {compare_by: []}
     comparisons:
       compare.equivalence: {mode: regression, acceptance: required}
@@ -46,6 +47,7 @@ flavours:
       compare.bias_curves: {mode: regression, acceptance: advisory}
       compare.nsb_equivalence: {mode: regression, acceptance: advisory}
       compare.optics: {mode: regression, acceptance: advisory}
+      compare.transmission: {mode: regression, acceptance: advisory}
       compare.telescope_throughput: {mode: regression, acceptance: advisory}
       compare.pedestals: {mode: regression, acceptance: advisory}
       compare.atmospheres: {mode: absolute, acceptance: advisory}
@@ -66,6 +68,7 @@ flavours:
         compare_by: [configuration.simulation_software]
       optics: {ray_tracing_backend: obdeect}
       psf.cumulative: {ray_tracing_backend: obdeect}
+      transmission: {transmission_backend: obdeect}
     references:
       sim_telarray: {flavour: sim_telarray, declared_axis: simulation_software}
     comparisons:
@@ -77,3 +80,4 @@ flavours:
       compare.bias_curves: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
       compare.nsb_equivalence: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
       compare.optics: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
+      compare.transmission: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}

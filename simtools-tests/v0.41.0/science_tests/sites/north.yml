@@ -21,6 +21,8 @@ required_tests:
 - compare.telescope_throughput
 - optics
 - compare.optics
+- transmission
+- compare.transmission
 - pedestals
 - compare.pedestals
 - compare.atmospheres

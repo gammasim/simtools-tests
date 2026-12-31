@@ -189,6 +189,23 @@ tests:
     requires:
     - __SCIENCE_CANDIDATE_SITE_PATH__/optics/*/results/ray_tracing_*.ecsv
     - __SCIENCE_BASELINE_SITE_PATH__/optics/*/results/ray_tracing_*.ecsv
+  transmission:
+    workflow: workflows/transmission/run.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: camera
+    depends_on: []
+  compare.transmission:
+    acceptance_rule: transmission-provisional
+    workflow: workflows/transmission/compare.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: analysis
+    depends_on: [transmission]
+    result_status_file: __SCIENCE_REPORT_PATH__/science-comparison.json
+    requires:
+    - __SCIENCE_CANDIDATE_SITE_PATH__/transmission/*/*_transmission.ecsv
+    - __SCIENCE_BASELINE_SITE_PATH__/transmission/*/*_transmission.ecsv
   psf.cumulative:
     workflow: workflows/optics/cumulative_psf.yml
     sites: [north]

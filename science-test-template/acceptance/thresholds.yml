@@ -238,6 +238,11 @@ rules:
   pedestals-provisional:
     mode: advisory
     metrics: []
+  # PROVISIONAL, advisory. Transmission comparison (comparison_type transmission); the flags are
+  # in science-comparison.json.
+  transmission-provisional:
+    mode: advisory
+    metrics: []
   computing:
     mode: advisory
     metrics:
