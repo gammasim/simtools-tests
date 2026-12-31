@@ -4,18 +4,18 @@
 
 | Source | simtools | CORSIKA | sim_telarray | obdeect | Image |
 | --- | --- | --- | --- | --- | --- |
-| v0.41.0 sim_telarray | 0.40.0+g56571e2 | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | 0.20.1 | `simtools-prod_20261230b-v78050-v2025-11-30-rc-avx2.sif` |
-| v0.41.0 obdeect | 0.40.0+g56571e2 | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | 0.20.1 | `simtools-prod_20261230b-v78050-v2025-11-30-rc-avx2.sif` |
+| v0.41.0 sim_telarray | 0.40.0+g07b8230 | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | 0.20.1 | `simtools-prod_20261230d-v78050-v2025-11-30-rc-avx2.sif` |
+| v0.41.0 obdeect | 0.40.0+g07b8230 | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | 0.20.1 | `simtools-prod_20261230d-v78050-v2025-11-30-rc-avx2.sif` |
 | v0.40.0 | 0.39.0+g6854cbc | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | - | `simtools-prod_20261124-v78050-v2025-11-30-rc-avx2.sif` |
 
-**Status: not run** (most severe test status)
+**Status: incomplete** (most severe test status)
 
 | Test | Status |
 | --- | --- |
 | [Optics](#optics) | pass |
 | [Telescope throughput](#telescope-throughput) | pass |
 | [Pedestals](#pedestals) | pass |
-| [Bias curves](#bias-curves) | not run |
+| [Bias curves](#bias-curves) | incomplete |
 | [Night-sky background rates](#night-sky-background-rates) | not run |
 
 ## Optics
@@ -28,8 +28,8 @@ D80 and effective area from ray tracing at 20 deg zenith, off-axis towards east 
 
 | Source | D80 on-axis (cm) | D80 at 4 deg (cm) | Eff. area on-axis (m2) | Eff. focal length at 1 deg (cm) |
 | --- | --- | --- | --- | --- |
-| v0.41.0 sim_telarray | 0.7053 | 0.6531 | 7.477 | 214.8 |
-| v0.41.0 obdeect | 0.7052 | 0.6532 | 7.475 | 214.8 |
+| v0.41.0 sim_telarray | 0.7052 | 0.6525 | 7.486 | 214.8 |
+| v0.41.0 obdeect | 0.7058 | 0.6521 | 7.481 | 214.8 |
 
 No products: v0.40.0.
 
@@ -80,7 +80,7 @@ No products: v0.40.0.
 
 ## Bias curves
 
-**Status: not run**
+**Status: incomplete**
 
 Trigger rates from NSB and protons against the discriminator threshold.
 
@@ -88,16 +88,16 @@ Trigger rates from NSB and protons against the discriminator threshold.
 
 | Source | Thresholds | NSB rate at 6 (Hz) | Proton rate at 6 (Hz) |
 | --- | --- | --- | --- |
+| v0.41.0 sim_telarray | 8 | 226600.0 | 731.4 |
+| v0.41.0 obdeect | 8 | 227100.0 | 702.3 |
 | v0.40.0 | 10 | 227500.0 | 663.9 |
-
-No products: v0.41.0 sim_telarray, v0.41.0 obdeect.
 
 | Source | Check | Comparison | Status | Detail |
 | --- | --- | --- | --- | --- |
-| v0.41.0 sim_telarray | `derive.bias_curves` |  | not run | Not selected or not executed. |
-| v0.41.0 sim_telarray | `compare.bias_curves` |  | not run | Not selected or not executed. |
-| v0.41.0 obdeect | `derive.bias_curves` |  | not run | Not selected or not executed. |
-| v0.41.0 obdeect | `compare.bias_curves` |  | not run | Not selected or not executed. |
+| v0.41.0 sim_telarray | `derive.bias_curves` |  | pass |  |
+| v0.41.0 sim_telarray | `compare.bias_curves` | regression vs v0.40.0 | pass | 2 values within tolerance. |
+| v0.41.0 obdeect | `derive.bias_curves` |  | pass |  |
+| v0.41.0 obdeect | `compare.bias_curves` | cross_chain vs v0.41.0-sim_telarray | incomplete | Science-test result is incomplete: $SIMTOOLS_SCIENCE_TESTS_ROOT/v0.41.0/obdeect/work/science-tests/south/compare.bias_curves/science-comparison.json |
 
 ## Night-sky background rates
 
@@ -107,5 +107,5 @@ Pixel NSB rates of the gamma production.
 
 | Source | Check | Comparison | Status | Detail |
 | --- | --- | --- | --- | --- |
-| v0.41.0 sim_telarray | `compare.nsb_equivalence` |  | not run | Not selected or not executed. |
-| v0.41.0 obdeect | `compare.nsb_equivalence` |  | not run | Not selected or not executed. |
+| v0.41.0 sim_telarray | `compare.nsb_equivalence` |  | not run | Upstream evidence changed; rerun required. |
+| v0.41.0 obdeect | `compare.nsb_equivalence` |  | not run | Upstream evidence changed; rerun required. |

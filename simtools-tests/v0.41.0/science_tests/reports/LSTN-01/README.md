@@ -4,8 +4,8 @@
 
 | Source | simtools | CORSIKA | sim_telarray | obdeect | Image |
 | --- | --- | --- | --- | --- | --- |
-| v0.41.0 sim_telarray | 0.40.0+g56571e2 | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | 0.20.1 | `simtools-prod_20261230b-v78050-v2025-11-30-rc-avx2.sif` |
-| v0.41.0 obdeect | 0.40.0+g56571e2 | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | 0.20.1 | `simtools-prod_20261230b-v78050-v2025-11-30-rc-avx2.sif` |
+| v0.41.0 sim_telarray | 0.40.0+g07b8230 | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | 0.20.1 | `simtools-prod_20261230d-v78050-v2025-11-30-rc-avx2.sif` |
+| v0.41.0 obdeect | 0.40.0+g07b8230 | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | 0.20.1 | `simtools-prod_20261230d-v78050-v2025-11-30-rc-avx2.sif` |
 | v0.40.0 | 0.39.0+g6854cbc | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | - | `simtools-prod_20261124-v78050-v2025-11-30-rc-avx2.sif` |
 
 **Status: fail** (most severe test status)
@@ -17,7 +17,7 @@
 | [Telescope throughput](#telescope-throughput) | pass |
 | [Pedestals](#pedestals) | pass |
 | [Flasher response](#flasher-response) | fail |
-| [Bias curves](#bias-curves) | not run |
+| [Bias curves](#bias-curves) | pass |
 | [Night-sky background rates](#night-sky-background-rates) | not run |
 
 ## Optics
@@ -30,8 +30,8 @@ D80 and effective area from ray tracing at 20 deg zenith, off-axis towards east 
 
 | Source | D80 on-axis (cm) | D80 at 4 deg (cm) | Eff. area on-axis (m2) | Eff. focal length at 1 deg (cm) |
 | --- | --- | --- | --- | --- |
-| v0.41.0 sim_telarray | 3.058 | 16.96 | 365.6 | 2930.0 |
-| v0.41.0 obdeect | 3.061 | 16.94 | 365.7 | 2930.0 |
+| v0.41.0 sim_telarray | 3.053 | 16.94 | 365.9 | 2930.0 |
+| v0.41.0 obdeect | 3.057 | 16.92 | 365.7 | 2930.0 |
 
 No products: v0.40.0.
 
@@ -48,13 +48,13 @@ No products: v0.40.0.
 
 On-axis cumulative point-spread function compared with the measured curve.
 
-v0.41.0 sim_telarray:
+![Cumulative PSF](psf.png)
 
-![Cumulative PSF, v0.41.0 sim_telarray](psf-0.png)
-
-v0.41.0 obdeect:
-
-![Cumulative PSF, v0.41.0 obdeect](psf-1.png)
+| Source | Radius of 80 % containment (cm) |
+| --- | --- |
+| measured | 1.546 |
+| v0.41.0 sim_telarray | 1.524 |
+| v0.41.0 obdeect | 1.528 |
 
 No products: v0.40.0.
 
@@ -92,7 +92,7 @@ Pixel pedestal level and noise from pedestal events with the site's dark NSB. si
 
 | Source | HG median pedestal | HG median RMS | LG median pedestal | LG median RMS |
 | --- | --- | --- | --- | --- |
-| v0.41.0 sim_telarray | 400.0 | 19.25 | 400.0 | 5.776 |
+| v0.41.0 sim_telarray | 400.0 | 19.23 | 400.0 | 5.784 |
 
 No products: v0.40.0.
 
@@ -124,7 +124,7 @@ Mean charge of pixel 0 against flasher intensity, high and low gain.
 
 ## Bias curves
 
-**Status: not run**
+**Status: pass**
 
 Trigger rates from NSB and protons against the discriminator threshold.
 
@@ -132,16 +132,16 @@ Trigger rates from NSB and protons against the discriminator threshold.
 
 | Source | Thresholds | NSB rate at 220 (Hz) | Proton rate at 220 (Hz) |
 | --- | --- | --- | --- |
+| v0.41.0 sim_telarray | 8 | 365600.0 | 8448.0 |
+| v0.41.0 obdeect | 8 | 413400.0 | 10290.0 |
 | v0.40.0 | 15 | 368800.0 | 6513.0 |
-
-No products: v0.41.0 sim_telarray, v0.41.0 obdeect.
 
 | Source | Check | Comparison | Status | Detail |
 | --- | --- | --- | --- | --- |
-| v0.41.0 sim_telarray | `derive.bias_curves` |  | not run | Not selected or not executed. |
-| v0.41.0 sim_telarray | `compare.bias_curves` |  | not run | Not selected or not executed. |
-| v0.41.0 obdeect | `derive.bias_curves` |  | not run | Not selected or not executed. |
-| v0.41.0 obdeect | `compare.bias_curves` |  | not run | Not selected or not executed. |
+| v0.41.0 sim_telarray | `derive.bias_curves` |  | pass |  |
+| v0.41.0 sim_telarray | `compare.bias_curves` | regression vs v0.40.0 | pass | 2 values within tolerance. |
+| v0.41.0 obdeect | `derive.bias_curves` |  | pass |  |
+| v0.41.0 obdeect | `compare.bias_curves` | cross_chain vs v0.41.0-sim_telarray | pass | 2 values within tolerance. |
 
 ## Night-sky background rates
 
@@ -151,5 +151,5 @@ Pixel NSB rates of the gamma production.
 
 | Source | Check | Comparison | Status | Detail |
 | --- | --- | --- | --- | --- |
-| v0.41.0 sim_telarray | `compare.nsb_equivalence` |  | not run | Not selected or not executed. |
-| v0.41.0 obdeect | `compare.nsb_equivalence` |  | not run | Not selected or not executed. |
+| v0.41.0 sim_telarray | `compare.nsb_equivalence` |  | not run | Upstream evidence changed; rerun required. |
+| v0.41.0 obdeect | `compare.nsb_equivalence` |  | not run | Upstream evidence changed; rerun required. |

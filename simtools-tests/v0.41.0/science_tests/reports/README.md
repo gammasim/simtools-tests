@@ -4,20 +4,20 @@ Model 8.0.0 &middot; sources: v0.41.0 sim_telarray, v0.41.0 obdeect, v0.40.0
 
 | Source | simtools | CORSIKA | sim_telarray | obdeect | Image |
 | --- | --- | --- | --- | --- | --- |
-| v0.41.0 sim_telarray | 0.40.0+g56571e2 | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | 0.20.1 | `simtools-prod_20261230b-v78050-v2025-11-30-rc-avx2.sif` |
-| v0.41.0 obdeect | 0.40.0+g56571e2 | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | 0.20.1 | `simtools-prod_20261230b-v78050-v2025-11-30-rc-avx2.sif` |
+| v0.41.0 sim_telarray | 0.40.0+g07b8230 | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | 0.20.1 | `simtools-prod_20261230d-v78050-v2025-11-30-rc-avx2.sif` |
+| v0.41.0 obdeect | 0.40.0+g07b8230 | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | 0.20.1 | `simtools-prod_20261230d-v78050-v2025-11-30-rc-avx2.sif` |
 | v0.40.0 | 0.39.0+g6854cbc | v78050-avx2-gl1 | v2025-11-30-rc-gl1 | - | `simtools-prod_20261124-v78050-v2025-11-30-rc-avx2.sif` |
 
 ## Array elements
 
 | Entity | Status | Optics | Cumulative PSF | Telescope throughput | Pedestals | Flasher response | DC flasher illumination | Bias curves | Night-sky background rates |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [LSTN-01](LSTN-01/README.md) | **fail** | pass | pass | pass | pass | fail | - | not run | not run |
-| [LSTN-02](LSTN-02/README.md) | **fail** | pass | - | pass | pass | fail | - | not run | not run |
-| [MSTN-01](MSTN-01/README.md) | **fail** | pass | - | pass | pass | fail | - | not run | not run |
-| [LSTS-01](LSTS-01/README.md) | **fail** | pass | - | pass | pass | fail | - | not run | not run |
-| [MSTS-01](MSTS-01/README.md) | **fail** | review | - | pass | pass | fail | incomplete | not run | not run |
-| [SSTS-01](SSTS-01/README.md) | **not run** | pass | - | pass | pass | - | - | not run | not run |
+| [LSTN-01](LSTN-01/README.md) | **fail** | pass | pass | pass | pass | fail | - | pass | not run |
+| [LSTN-02](LSTN-02/README.md) | **fail** | pass | - | pass | pass | fail | - | pass | not run |
+| [MSTN-01](MSTN-01/README.md) | **fail** | pass | - | pass | pass | fail | - | pass | not run |
+| [LSTS-01](LSTS-01/README.md) | **fail** | pass | - | pass | pass | fail | - | incomplete | not run |
+| [MSTS-01](MSTS-01/README.md) | **fail** | pass | - | pass | pass | fail | incomplete | incomplete | not run |
+| [SSTS-01](SSTS-01/README.md) | **incomplete** | pass | - | pass | pass | - | - | incomplete | not run |
 
 ## Sites
 
