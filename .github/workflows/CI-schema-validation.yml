@@ -25,7 +25,7 @@ jobs:
         shell: bash -leo pipefail {0}
     env:
       # Use the science-test schemas from gammasim/simtools#2893 until it reaches main.
-      SIMTOOLS_DEFAULT_REF: fa6c67fba1b1b903efa04d32b60551ddcd7925ee
+      SIMTOOLS_DEFAULT_REF: 07b82305e6bd15b7f684df7426a68bd3a3c3764a
       COMPANION_SIMTOOLS_REF: ${{ inputs.simtools_ref }}
       COMPANION_OBDEECT_REF: ${{ inputs.obdeect_ref }}
 
