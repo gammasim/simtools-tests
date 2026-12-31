@@ -3,6 +3,7 @@ applications:
 - application: simtools-write-trigger-histograms
   configuration:
     require_complete_runs: true
+    job_grid_file: __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
     energy_bins_per_decade: 10
     angular_distance_bin_width: 0.5 deg
     core_distance_bin_width: 20 m
