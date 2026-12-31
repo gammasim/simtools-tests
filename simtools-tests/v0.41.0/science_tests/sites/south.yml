@@ -19,6 +19,7 @@ required_tests:
 - compare.flasher_response
 - telescope_throughput
 - compare.telescope_throughput
+- calibration_devices
 - optics
 - compare.optics
 - pedestals
@@ -32,6 +33,7 @@ test_telescopes:
   flasher_response.scan: [LSTS-01, MSTS-01]
   # The DC flasher workflow simulates MSTS-01 only.
   flasher_dc.scan: [MSTS-01]
+  calibration_devices: [LSTS-01, MSTS-01]
 telescope_configuration_overrides:
   production.bias_curves.grid:
     LSTS-01:

@@ -146,6 +146,13 @@ tests:
     requires:
     - __SCIENCE_CANDIDATE_SITE_PATH__/telescope_throughput/*/*_summary_*.yml
     - __SCIENCE_BASELINE_SITE_PATH__/telescope_throughput/*/*_summary_*.yml
+  calibration_devices:
+    publish_report: false
+    workflow: workflows/calibration_devices/run.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: camera
+    depends_on: []
   flasher_response.scan:
     expand_flasher_scan: true
     # Full-simulation intensity scan of every telescope in the site's camera_telescopes.
