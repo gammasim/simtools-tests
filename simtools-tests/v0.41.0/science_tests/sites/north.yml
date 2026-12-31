@@ -6,29 +6,38 @@ required_tests:
 - production.bias_curves.submit
 - production.bias_curves.collect
 - derive.bias_curves
-- compare.obdeect.bias_curves
+- compare.bias_curves
+- production.gamma.grid
+- production.gamma
 - production.gamma.collect
 - derive.trigger_histograms
-- compare.obdeect.trigger_histograms
-- compare.obdeect.equivalence
+- compare.trigger_histograms
+- compare.equivalence
+- compare.nsb_equivalence
+- compare.compute_resources
 - flasher_response.scan
+- compare.flasher_response
+- telescope_throughput
+- compare.telescope_throughput
+- optics
+- compare.optics
+- pedestals
+- compare.pedestals
+- compare.atmospheres
+- psf.cumulative
 array_layout_name: CTAO-North-Alpha
 camera_telescopes: [LSTN-01, LSTN-02, MSTN-01]
+# Measured PSF curve (LST-1) is only available for LSTN-01.
+test_telescopes:
+  psf.cumulative: [LSTN-01]
 telescope_configuration_overrides:
-  flasher_response.scan:
-    LSTN-01:
-      simulation_software: [obdeect_flasher, obdeect_camera]
-    LSTN-02:
-      simulation_software: [obdeect_flasher, obdeect_camera]
-    MSTN-01:
-      simulation_software: [obdeect_flasher, obdeect_camera]
   production.bias_curves.grid:
     LSTN-01:
       proton_showers_per_run: 10000
       proton_number_of_runs: 20
       nsb_showers_per_run: 5000
       nsb_number_of_runs: 25
-      trigger_thresholds: [220, 15, 10]
+      trigger_thresholds: [220, 8, 20]
       core_scatter: 10 1900 m
       proton_energy_range: 3 GeV 20 TeV
     LSTN-02:
@@ -36,7 +45,7 @@ telescope_configuration_overrides:
       proton_number_of_runs: 20
       nsb_showers_per_run: 5000
       nsb_number_of_runs: 25
-      trigger_thresholds: [220, 15, 10]
+      trigger_thresholds: [220, 8, 20]
       core_scatter: 10 1900 m
       proton_energy_range: 3 GeV 20 TeV
     MSTN-01:
@@ -44,6 +53,6 @@ telescope_configuration_overrides:
       proton_number_of_runs: 20
       nsb_showers_per_run: 5000
       nsb_number_of_runs: 25
-      trigger_thresholds: [22, 10, 2]
+      trigger_thresholds: [22, 8, 2]
       core_scatter: 10 1900 m
       proton_energy_range: 20 GeV 20 TeV

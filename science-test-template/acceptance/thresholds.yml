@@ -91,13 +91,13 @@ rules:
       minimum_entries: 100
       warning_maximum: 0.03
       maximum: 0.05
-  # obdeect equivalence rules (variant obdeect, see ../README.md). Margins from the obdeect
-  # validation plan (validation-plan/README.md section 2, agreed 2026-12-06).
+  # Cross-chain limits (same release, seeds and models; only the simulation chain differs).
+  # Margins from the obdeect validation plan (section 2, agreed 2026-12-06). Selected per
+  # comparison with `acceptance_rule` in release.yml; regressions use gamma-events.
   # PROVISIONAL: the G-EQ equivalence test (90 % CI inside +-delta, SE <= delta/4) is not
   # expressible here; these are one-sided limits on the release-to-release metrics.
-  # Not yet implemented here: paired trigger-probability difference per bin (+-0.02),
-  # triggered-count ratio (+-2 %). They need metric keys the comparison does not write.
-  obdeect-gamma-events:
+  # Independent trigger probabilities and counts are gated by equivalence.
+  gamma-events-cross-chain:
     mode: thresholds
     metrics:
     # PROVISIONAL: every simulated event must be paired (plan: matched pairs = simulated events).
@@ -185,18 +185,11 @@ rules:
         metric: jensen_shannon
       minimum_entries: 1000
       maximum: 0.01
-  # PROVISIONAL, advisory only. Plan limits: proton and NSB rate ratio within +-10 % for
-  # rates >= 100 Hz; safe threshold within +-1 %. Enforced only once a tolerance is passed to
-  # the bias-curve comparison (compare_results); the key layout of science-comparison.json
-  # is not checked here.
-  obdeect-bias-curves:
-    mode: advisory
-    metrics: []
   # PROVISIONAL. Gates compare.flasher_response (simtools-compare-science-results, comparison_type flasher_response) on the maxima
   # over telescopes and gain channels: mean charge +-1 %, charge RMS +-3 %. Saturation onset
   # (plan limit +-3 %) is reported in the same file but not gated: the key is omitted when no
   # telescope has an onset on both sides, and acceptance has no optional metrics yet.
-  obdeect-flasher-response:
+  flasher-response:
     mode: thresholds
     metrics:
     - file: __SCIENCE_REPORT_PATH__/science-comparison.json
@@ -205,18 +198,22 @@ rules:
     - file: __SCIENCE_REPORT_PATH__/science-comparison.json
       key: summary.max_charge_rms_relative_difference
       maximum: 0.03
-  # PROVISIONAL. Gates compare.obdeect.equivalence (simtools-compare-science-results). The
-  # comparison lists a verdict per test (PASS, FAIL, UNDERPOWERED, MISSING); summary.non_pass_count
-  # counts the tests that are not PASS. A missing file or key is an error; a count above 0 is
-  # a failure. Margins (workflow equivalence.yml): triggered-count ratio +-2 %, trigger
-  # probability per bin +-0.02, NSB bias rate ratio +-10 % (rates >= 100 Hz). The proton bias
-  # rate is not gated: it would need about 3600 runs per side.
-  obdeect-equivalence:
+  # PROVISIONAL. Gates compare.equivalence and compare.nsb_equivalence
+  # (simtools-compare-science-results), which list a verdict per test. FAIL and MISSING verdicts
+  # fail the test; if only UNDERPOWERED verdicts remain, the test is underpowered. Margins are
+  # set in the workflows: triggered-count ratio +-2 %, trigger probability per energy range
+  # +-0.02, NSB rate ratio +-10 % (rates >= 100 Hz). The proton bias rate is not gated: it
+  # would need about 3600 runs per side.
+  equivalence:
     mode: thresholds
     metrics:
     - file: __SCIENCE_REPORT_PATH__/science-comparison.json
-      key: summary.non_pass_count
+      key: summary.failed_count
       maximum: 0
+    - file: __SCIENCE_REPORT_PATH__/science-comparison.json
+      key: summary.underpowered_count
+      maximum: 0
+      violation_status: underpowered
   atmosphere-common-wavelengths:
     mode: thresholds
     metrics:
@@ -226,7 +223,19 @@ rules:
     - file: __SCIENCE_REPORT_PATH__/atmosphere_summary.json
       key: fallback_to_candidate
       maximum: 0
+  # PROVISIONAL, advisory only. Plan limits: proton and NSB rate ratio within +-10 % for
+  # rates >= 100 Hz; safe threshold within +-1 %. Not enforced: the bias-curve comparison has no
+  # tolerance yet.
   bias-curves-provisional:
+    mode: advisory
+    metrics: []
+  # PROVISIONAL, advisory. Optics scan comparison (comparison_type optics); tolerances are set in
+  # workflows/optics/compare.yml. Not gated until the comparison reports its verdicts.
+  optics-provisional:
+    mode: advisory
+    metrics: []
+  # PROVISIONAL, advisory. Pedestal comparison (comparison_type pedestals); no metrics defined yet.
+  pedestals-provisional:
     mode: advisory
     metrics: []
   computing:

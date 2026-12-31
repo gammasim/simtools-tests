@@ -1,23 +1,79 @@
 ---
-# v0.41.0: the candidate is the obdeect chain (all components including the native camera model),
-# compared with the sim_telarray products of v0.40.0 (model 8.0.0).
+# v0.41.0 has two flavours of the same release: the candidate simulation chain is either
+# sim_telarray (listed first, regression against the v0.40.0 baseline) or obdeect (cross-chain
+# comparison with the sim_telarray flavour of this release). Both use the same simtools, simulation
+# models, interaction models, grids and base seed.
 catalogue: ../../../science-test-template/catalogue.yml
 required_sites: [north, south]
 baseline: v0.40.0
 release_label: v0.41.0
 simtools_version: 0.41.0
 # CORSIKA high-energy/low-energy interaction models (science-test-template gamma_job_grid.yml).
-interaction_model: qgs3/urqmd
-# The release swaps the simulation chain (obdeect), is a new simtools release, and uses
-# released models v0.19.0 where v0.40.0 used `main`.
-declared_axis: [simtools, simulation_software, models_revision]
+interaction_model: epos/urqmd
+# A new simtools release with released models v0.19.0 (v0.40.0 used `main`) and obdeect 0.20.1
+# (v0.40.0 image: 0.10.1); CORSIKA7 and sim_telarray are unchanged.
+declared_axis: [simtools, simulation_software, models_revision, interaction_model, obdeect]
 simulation_models_git_revision: v0.19.0
 model_version: 8.0.0
-expected_changes: []
+expected_changes: [configuration.simulation_software]
+comparisons:
+  # Flasher scans are reference-only in both flavours; the telescope summaries are compared by
+  # compare.flasher_response.
+  flasher_response.scan: {mode: reference_only, acceptance: required}
+  compare.compute_resources: {mode: reference_only, acceptance: advisory}
 configuration_overrides:
+  production.gamma:
+    base_seed: 41
+  production.bias_curves.submit:
+    base_seed: 41
   production.gamma.grid:
-    simulation_software: [corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera]
-  production.bias_curves.grid:
-    simulation_software: [corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera]
-  compare.obdeect.trigger_histograms:
-    compare_by: []
+    corsika_he_interaction: [epos]
+    corsika_le_interaction: urqmd
+flavours:
+  # Ordered: sim_telarray first.
+  sim_telarray:
+    # Same chain as v0.40.0; simtools, models and interaction models changed.
+    declared_axis: [simtools, models_revision, interaction_model, obdeect]
+    expected_changes: []
+    configuration_overrides:
+      optics: {ray_tracing_backend: sim_telarray}
+      psf.cumulative: {ray_tracing_backend: sim_telarray}
+      compare.trigger_histograms: {compare_by: []}
+    comparisons:
+      compare.equivalence: {mode: regression, acceptance: required}
+      compare.trigger_histograms: {mode: regression, acceptance: required}
+      compare.flasher_response: {mode: regression, acceptance: required}
+      compare.bias_curves: {mode: regression, acceptance: advisory}
+      compare.nsb_equivalence: {mode: regression, acceptance: advisory}
+      compare.optics: {mode: regression, acceptance: advisory}
+      compare.telescope_throughput: {mode: regression, acceptance: advisory}
+      compare.pedestals: {mode: regression, acceptance: advisory}
+      compare.atmospheres: {mode: absolute, acceptance: advisory}
+  obdeect:
+    # No obdeect chain in simtools-simulate-pedestals or the flasher DC workflow; throughput and
+    # atmospheres do not depend on the chain (run once, in the sim_telarray flavour).
+    exclude_tests: [pedestals, compare.pedestals, flasher_dc.scan, telescope_throughput,
+                    compare.telescope_throughput, compare.atmospheres]
+    configuration_overrides:
+      production.gamma.grid:
+        simulation_software: [corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera]
+      production.bias_curves.grid:
+        simulation_software: [corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera]
+      flasher_response.scan:
+        # obdeect >= 0.20: the flasher emits inside the telescope; light goes through the optics.
+        simulation_software: [obdeect_flasher, obdeect_optics, obdeect_camera]
+      compare.trigger_histograms:
+        compare_by: [configuration.simulation_software]
+      optics: {ray_tracing_backend: obdeect}
+      psf.cumulative: {ray_tracing_backend: obdeect}
+    references:
+      sim_telarray: {flavour: sim_telarray, declared_axis: simulation_software}
+    comparisons:
+      compare.equivalence: {mode: cross_chain, reference: sim_telarray, acceptance: required}
+      compare.trigger_histograms:
+        {mode: cross_chain, reference: sim_telarray, acceptance: required,
+         acceptance_rule: gamma-events-cross-chain}
+      compare.flasher_response: {mode: cross_chain, reference: sim_telarray, acceptance: required}
+      compare.bias_curves: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
+      compare.nsb_equivalence: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
+      compare.optics: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}

@@ -31,14 +31,10 @@ tests:
   compare.compute_resources:
   - __SCIENCE_REPORT_PATH__/resource_requirements.md
   - __SCIENCE_REPORT_PATH__/resource_requirements.json
-  compare.obdeect.trigger_histograms:
-  - __SCIENCE_REPORT_PATH__/comparison_inventory.json
-  - __SCIENCE_REPORT_PATH__/comparison_statistics.json
-  - __SCIENCE_REPORT_PATH__/comparison_metrics.csv
-  compare.obdeect.bias_curves:
+  compare.equivalence:
   - __SCIENCE_REPORT_PATH__/science-comparison.json
   - __SCIENCE_REPORT_PATH__/report.pdf
-  compare.obdeect.equivalence:
+  compare.nsb_equivalence:
   - __SCIENCE_REPORT_PATH__/science-comparison.json
   - __SCIENCE_REPORT_PATH__/report.pdf
   compare.atmospheres:
@@ -55,6 +51,18 @@ tests:
   - __SCIENCE_REPORT_PATH__/*/flasher_response_summary.ecsv
   - __SCIENCE_REPORT_PATH__/*/flasher_response.pdf
   compare.flasher_response:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
+  optics:
+  - __SCIENCE_CANDIDATE_SITE_PATH__/optics/*/results/ray_tracing_*.ecsv
+  compare.optics:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
+  psf.cumulative:
+  - __SCIENCE_CANDIDATE_SITE_PATH__/psf_cumulative/*/*_cumulative_PSF.png
+  pedestals:
+  - __SCIENCE_CANDIDATE_SITE_PATH__/pedestals/*/pedestal_summary.ecsv
+  compare.pedestals:
   - __SCIENCE_REPORT_PATH__/science-comparison.json
   - __SCIENCE_REPORT_PATH__/report.pdf
   flasher_dc.scan:
