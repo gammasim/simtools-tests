@@ -10,8 +10,9 @@ release_label: v0.41.0
 simtools_version: 0.41.0
 # CORSIKA high-energy/low-energy interaction models (science-test-template gamma_job_grid.yml).
 interaction_model: epos/urqmd
-# The release is a new simtools release and uses released models v0.19.0 where v0.40.0 used `main`.
-declared_axis: [simtools, simulation_software, models_revision, interaction_model]
+# A new simtools release with released models v0.19.0 (v0.40.0 used `main`) and obdeect 0.20.1
+# (v0.40.0 image: 0.10.1); CORSIKA7 and sim_telarray are unchanged.
+declared_axis: [simtools, simulation_software, models_revision, interaction_model, obdeect]
 simulation_models_git_revision: v0.19.0
 model_version: 8.0.0
 expected_changes: [configuration.simulation_software]
@@ -32,7 +33,7 @@ flavours:
   # Ordered: sim_telarray first.
   sim_telarray:
     # Same chain as v0.40.0; simtools, models and interaction models changed.
-    declared_axis: [simtools, models_revision, interaction_model]
+    declared_axis: [simtools, models_revision, interaction_model, obdeect]
     expected_changes: []
     configuration_overrides:
       optics: {ray_tracing_backend: sim_telarray}
