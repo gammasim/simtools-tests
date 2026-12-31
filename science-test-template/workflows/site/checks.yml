@@ -1,0 +1,9 @@
+---
+applications:
+- application: simtools-validate-site-parameters
+  configuration:
+    model_version: __SCIENCE_MODEL_VERSION__
+    site: __SCIENCE_SITE__
+    output_path: __SCIENCE_REPORT_PATH__
+schema_name: application_workflow.metaschema
+schema_version: 0.7.0
