@@ -1,0 +1,25 @@
+---
+# Size, width, length and multiplicity of the gamma images of each camera telescope, from the
+# camera events of the gamma production (both flavours). Telescopes of the other site are not
+# in the production and are skipped.
+applications:
+- application: simtools-write-image-parameters
+  configuration:
+    production_path: __SCIENCE_CANDIDATE_SITE_PATH__/gamma
+    select:
+    - configuration.primary=gamma
+    job_grid_file: __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
+    require_complete_runs: true
+    telescopes:
+    - LSTN-01
+    - LSTN-02
+    - MSTN-01
+    - LSTS-01
+    - MSTS-01
+    - SSTS-01
+    picture_threshold: 8.0
+    boundary_threshold: 4.0
+    max_workers: 8
+    output_path: __SCIENCE_CANDIDATE_SITE_PATH__/derived/image_parameters
+schema_name: application_workflow.metaschema
+schema_version: 0.7.0

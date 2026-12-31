@@ -28,6 +28,11 @@ tests:
   - __SCIENCE_REPORT_PATH__/comparison_inventory.json
   - __SCIENCE_REPORT_PATH__/comparison_statistics.json
   - __SCIENCE_REPORT_PATH__/comparison_metrics.csv
+  derive.image_parameters:
+  - __SCIENCE_CANDIDATE_SITE_PATH__/derived/image_parameters/*/image_parameters.hdf5
+  compare.image_parameters:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
   compare.compute_resources:
   - __SCIENCE_REPORT_PATH__/resource_requirements.md
   - __SCIENCE_REPORT_PATH__/resource_requirements.json

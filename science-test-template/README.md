@@ -5,6 +5,10 @@ Shared definitions for `simtools-run-science-tests` (guide:
 `workflows/` (application steps), `acceptance/` (expected products and numerical rules),
 `sites/` (site templates).
 
+`derive.image_parameters` and `compare.image_parameters` read the camera events of the gamma
+production of both flavours (true photo-electrons, tail cuts 8/4) and compare size, width,
+length and time gradient per telescope and zenith angle with advisory margins of 1 %.
+
 ## Release flavours (v0.41.0)
 
 `simtools-tests/v0.41.0/science_tests/release.yml` declares two `flavours`, run in order with one
