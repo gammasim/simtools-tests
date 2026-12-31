@@ -189,6 +189,23 @@ tests:
     requires:
     - __SCIENCE_CANDIDATE_SITE_PATH__/optics/*/results/ray_tracing_*.ecsv
     - __SCIENCE_BASELINE_SITE_PATH__/optics/*/results/ray_tracing_*.ecsv
+  illuminator:
+    workflow: workflows/illuminator/run.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: camera
+    depends_on: []
+  compare.illuminator:
+    acceptance_rule: illuminator-provisional
+    workflow: workflows/illuminator/compare.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: analysis
+    depends_on: [illuminator]
+    result_status_file: __SCIENCE_REPORT_PATH__/science-comparison.json
+    requires:
+    - __SCIENCE_CANDIDATE_SITE_PATH__/illuminator/*/illuminator_summary.ecsv
+    - __SCIENCE_BASELINE_SITE_PATH__/illuminator/*/illuminator_summary.ecsv
   psf.cumulative:
     workflow: workflows/optics/cumulative_psf.yml
     sites: [north]

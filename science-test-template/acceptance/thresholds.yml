@@ -238,6 +238,11 @@ rules:
   pedestals-provisional:
     mode: advisory
     metrics: []
+  # PROVISIONAL, advisory. Illuminator image comparison (comparison_type illuminator); limits
+  # are set in workflows/illuminator/compare.yml.
+  illuminator-provisional:
+    mode: advisory
+    metrics: []
   computing:
     mode: advisory
     metrics:

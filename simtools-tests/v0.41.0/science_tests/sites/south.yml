@@ -21,6 +21,8 @@ required_tests:
 - compare.telescope_throughput
 - optics
 - compare.optics
+- illuminator
+- compare.illuminator
 - pedestals
 - compare.pedestals
 - compare.atmospheres
@@ -33,6 +35,12 @@ test_telescopes:
   # The DC flasher workflow simulates MSTS-01 only.
   flasher_dc.scan: [MSTS-01]
 telescope_configuration_overrides:
+  # Illuminator pointed at each telescope.
+  # ILLS-01 is not visible from SSTS-01 (model 8.0.0 visibility table).
+  illuminator:
+    LSTS-01: {light_source: ILLS-01}
+    MSTS-01: {light_source: ILLS-01}
+    SSTS-01: {light_source: ILLS-04}
   production.bias_curves.grid:
     LSTS-01:
       proton_showers_per_run: 10000

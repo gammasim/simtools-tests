@@ -49,6 +49,7 @@ flavours:
       compare.telescope_throughput: {mode: regression, acceptance: advisory}
       compare.pedestals: {mode: regression, acceptance: advisory}
       compare.atmospheres: {mode: absolute, acceptance: advisory}
+      compare.illuminator: {mode: regression, acceptance: advisory}
   obdeect:
     # No obdeect chain in simtools-simulate-pedestals or the flasher DC workflow; throughput and
     # atmospheres do not depend on the chain (run once, in the sim_telarray flavour).
@@ -65,6 +66,14 @@ flavours:
       compare.trigger_histograms:
         compare_by: [configuration.simulation_software]
       optics: {ray_tracing_backend: obdeect}
+      illuminator:
+        # obdeect source, atmosphere and optics; the camera is simulated by sim_telarray, as the
+        # obdeect camera output holds no photoelectrons.
+        simulation_software:
+        - obdeect_illuminator
+        - obdeect_atmosphere
+        - obdeect_optics
+        - sim_telarray:bypass_optics=camera_entrance
       psf.cumulative: {ray_tracing_backend: obdeect}
     references:
       sim_telarray: {flavour: sim_telarray, declared_axis: simulation_software}
@@ -77,3 +86,4 @@ flavours:
       compare.bias_curves: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
       compare.nsb_equivalence: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
       compare.optics: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
+      compare.illuminator: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
