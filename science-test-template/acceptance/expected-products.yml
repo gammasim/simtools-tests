@@ -46,6 +46,12 @@ tests:
   compare.telescope_throughput:
   - __SCIENCE_REPORT_PATH__/science-comparison.json
   - __SCIENCE_REPORT_PATH__/report.pdf
+  mirror_structure:
+  - __SCIENCE_CANDIDATE_SITE_PATH__/mirror_structure/*/mirror_structure_summary_*.yml
+  - __SCIENCE_CANDIDATE_SITE_PATH__/mirror_structure/*/mirror_reflectivity_*.ecsv
+  compare.mirror_structure:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
   flasher_response.scan:
   - __SCIENCE_REPORT_PATH__/*/flasher_response.ecsv
   - __SCIENCE_REPORT_PATH__/*/flasher_response_summary.ecsv
