@@ -30,6 +30,9 @@ independent, which overestimates the uncertainty if their results are positively
 
 - air showers: `corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera`
 - flasher: `obdeect_flasher, obdeect_optics, obdeect_camera`
+- illuminator: `obdeect_illuminator, obdeect_atmosphere, obdeect_optics,
+  sim_telarray:bypass_optics=camera_entrance` (the obdeect camera output holds no
+  photoelectrons)
 
 The equivalence comparisons read gamma runs from each site's `gamma` production and NSB rates
 from `derived/bias_curves`. Limits are provisional. Failed or missing comparisons fail the test.
