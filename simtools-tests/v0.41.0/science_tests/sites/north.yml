@@ -20,11 +20,14 @@ required_tests:
 - telescope_throughput
 - compare.telescope_throughput
 - calibration_devices
+- mirror_structure
+- compare.mirror_structure
 - optics
 - compare.optics
 - pedestals
 - compare.pedestals
 - compare.atmospheres
+- site.checks
 - psf.cumulative
 array_layout_name: CTAO-North-Alpha
 camera_telescopes: [LSTN-01, LSTN-02, MSTN-01]

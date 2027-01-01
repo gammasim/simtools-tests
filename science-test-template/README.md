@@ -19,9 +19,9 @@ A missing reference gives `no_reference`, not a failure.
 | `sim_telarray` | regression | v0.40.0 (unflavoured layout; runner outputs in `v0.40.0/runner/`) |
 | `obdeect` | cross-chain | `sim_telarray` flavour of the same release |
 
-`exclude_tests` keeps chain-independent tests (throughput, atmospheres) and tests without an
-obdeect chain (pedestals, flasher DC) in the `sim_telarray` flavour only. Run one flavour with
-`--flavour`. Both chains use the same seeds for each run; the equivalence test treats the runs as
+`exclude_tests` keeps chain-independent tests (throughput, atmospheres, site checks) and tests
+without an obdeect chain (pedestals, flasher DC) in the `sim_telarray` flavour only. Run one
+flavour with `--flavour`. Both chains use the same seeds for each run; the equivalence test treats the runs as
 independent, which overestimates the uncertainty if their results are positively correlated.
 
 - air showers: `corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera`

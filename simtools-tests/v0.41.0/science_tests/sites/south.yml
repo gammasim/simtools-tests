@@ -20,11 +20,14 @@ required_tests:
 - telescope_throughput
 - compare.telescope_throughput
 - calibration_devices
+- mirror_structure
+- compare.mirror_structure
 - optics
 - compare.optics
 - pedestals
 - compare.pedestals
 - compare.atmospheres
+- site.checks
 - flasher_dc.scan
 array_layout_name: CTAO-South-Beta
 camera_telescopes: [LSTS-01, MSTS-01, SSTS-01]

@@ -129,6 +129,13 @@ tests:
     depends_on: []
     runtime_role: camera
     acceptance_rule: atmosphere-common-wavelengths
+  site.checks:
+    # Record-only checks of the site model parameters.
+    workflow: workflows/site/checks.yml
+    sites: [north, south]
+    tier: release-light
+    depends_on: []
+    runtime_role: analysis
   telescope_throughput:
     publish_report: false
     workflow: workflows/telescope_throughput/run.yml
@@ -153,6 +160,23 @@ tests:
     tier: release-light
     runtime_role: camera
     depends_on: []
+  mirror_structure:
+    publish_report: false
+    workflow: workflows/mirror_structure/run.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: camera
+    depends_on: []
+  compare.mirror_structure:
+    workflow: workflows/mirror_structure/compare.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: analysis
+    depends_on: [mirror_structure]
+    result_status_file: __SCIENCE_REPORT_PATH__/science-comparison.json
+    requires:
+    - __SCIENCE_CANDIDATE_SITE_PATH__/mirror_structure/*/mirror_structure_summary_*.yml
+    - __SCIENCE_BASELINE_SITE_PATH__/mirror_structure/*/mirror_structure_summary_*.yml
   flasher_response.scan:
     expand_flasher_scan: true
     # Full-simulation intensity scan of every telescope in the site's camera_telescopes.

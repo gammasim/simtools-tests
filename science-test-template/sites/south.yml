@@ -8,6 +8,7 @@ required_tests:
 - derive.bias_curves
 - compare.bias_curves
 - compare.atmospheres
+- site.checks
 - production.gamma.collect
 - derive.trigger_histograms
 - compare.trigger_histograms
