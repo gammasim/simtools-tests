@@ -1,0 +1,19 @@
+---
+# PROVISIONAL. Candidate vs baseline gamma image parameters. Margins from the obdeect-validation
+# Hillas cases (lst/hillas*, mst/hillas, sst/hillas, lst/offaxis-lstn01-diffuse).
+applications:
+- application: simtools-compare-science-results
+  configuration:
+    comparison_type: image_parameters
+    baseline_path: __SCIENCE_BASELINE_SITE_PATH__/derived/image_parameters
+    candidate_path: __SCIENCE_CANDIDATE_SITE_PATH__/derived/image_parameters
+    baseline_label: __SCIENCE_BASELINE_LABEL__
+    candidate_label: __SCIENCE_RELEASE_LABEL__
+    output_path: __SCIENCE_REPORT_PATH__
+    tolerance:
+    - size=0.01
+    - width=0.01
+    - length=0.01
+    - time_gradient=0.01
+schema_name: application_workflow.metaschema
+schema_version: 0.7.0

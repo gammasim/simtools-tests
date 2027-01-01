@@ -243,6 +243,16 @@ rules:
   transmission-provisional:
     mode: advisory
     metrics: []
+  # PROVISIONAL, advisory. Image-parameter comparison (comparison_type image_parameters);
+  # margins are set in workflows/comparison/image_parameters.yml.
+  image-parameters-provisional:
+    mode: advisory
+    metrics: []
+  # PROVISIONAL, advisory. Illuminator image comparison (comparison_type illuminator); limits
+  # are set in workflows/illuminator/compare.yml.
+  illuminator-provisional:
+    mode: advisory
+    metrics: []
   computing:
     mode: advisory
     metrics:

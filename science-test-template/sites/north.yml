@@ -8,8 +8,11 @@ required_tests:
 - derive.bias_curves
 - compare.bias_curves
 - compare.atmospheres
+- site.checks
 - production.gamma.collect
 - derive.trigger_histograms
+- derive.image_parameters
+- compare.image_parameters
 - compare.trigger_histograms
 - compare.compute_resources
 - flasher_response.scan

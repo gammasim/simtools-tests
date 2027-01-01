@@ -1,0 +1,46 @@
+---
+applications:
+- application: simtools-simulate-flasher
+  configuration:
+    run_mode: full_simulation
+    light_source_type: flat_fielding
+    telescopes:
+    - __SCIENCE_CAMERA_TELESCOPE__
+    model_version: __SCIENCE_MODEL_VERSION__
+    site: __SCIENCE_SITE__
+    run_number: 100
+    # Every event is read out, so that intensities far below the trigger threshold are kept.
+    number_of_events: 200
+    simulation_software:
+    - light_emission
+    - sim_telarray:forced_readout=true
+    max_photoelectrons: 40000000
+    # About 0.1 photoelectrons per pixel: 1e3 photons for LSTs, 1e4 for MSTN.
+    flasher_photons:
+    - 1000
+    - 10000
+    label: flasher_response
+    output_path: __SCIENCE_CANDIDATE_SITE_PATH__/flasher_response/__SCIENCE_CAMERA_TELESCOPE__/single_pe/simulation
+    sim_telarray_seed:
+    - 101
+    - 102
+    max_workers: 4
+- application: simtools-analyze-flasher-response
+  configuration:
+    simtel_files:
+    - __SCIENCE_CANDIDATE_SITE_PATH__/flasher_response/__SCIENCE_CAMERA_TELESCOPE__/single_pe/simulation/run__FLASHER_RUN__/sim_telarray/full_simulation_run__FLASHER_RUN_____SCIENCE_SITE_____SCIENCE_MODEL_VERSION___flasher_response___SCIENCE_CAMERA_TELESCOPE__.simtel.zst
+    telescope: __SCIENCE_CAMERA_TELESCOPE__
+    # Pixel 0: flasher_response_summary.ecsv. All pixels: flasher_camera_summary.ecsv.
+    pixels:
+    - 0
+    model_version: __SCIENCE_MODEL_VERSION__
+    site: __SCIENCE_SITE__
+    output_path: __SCIENCE_REPORT_PATH__/__SCIENCE_CAMERA_TELESCOPE__
+- application: simtools-plot-simtel-events
+  configuration:
+    telescope: __SCIENCE_CAMERA_TELESCOPE__
+    max_events: 30
+    average_events: true
+    output_path: __SCIENCE_REPORT_PATH__/__SCIENCE_CAMERA_TELESCOPE__/events/__FLASHER_PHOTONS__/high
+schema_name: application_workflow.metaschema
+schema_version: 0.7.0

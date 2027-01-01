@@ -11,32 +11,50 @@ required_tests:
 - production.gamma
 - production.gamma.collect
 - derive.trigger_histograms
+- derive.image_parameters
+- compare.image_parameters
 - compare.trigger_histograms
 - compare.equivalence
 - compare.nsb_equivalence
 - compare.compute_resources
 - flasher_response.scan
+- flasher_response.single_pe
 - compare.flasher_response
 - telescope_throughput
 - compare.telescope_throughput
+- calibration_devices
+- mirror_structure
+- compare.mirror_structure
 - optics
 - compare.optics
 - transmission
 - compare.transmission
+- illuminator
+- compare.illuminator
 - pedestals
 - compare.pedestals
 - compare.atmospheres
+- site.checks
 - flasher_dc.scan
 array_layout_name: CTAO-South-Beta
-camera_telescopes: [LSTS-01, MSTS-01, SSTS-01]
+# South telescopes must be in CTAO-South-Beta (no LSTS-01).
+camera_telescopes: [LSTS-02, MSTS-01, SSTS-01]
 # Model 8.0.0 has no SST calibration device, so SSTS-01 has no flasher scan.
 test_telescopes:
-  flasher_response.scan: [LSTS-01, MSTS-01]
+  flasher_response.scan: [LSTS-02, MSTS-01]
+  flasher_response.single_pe: [LSTS-02, MSTS-01]
   # The DC flasher workflow simulates MSTS-01 only.
   flasher_dc.scan: [MSTS-01]
+  calibration_devices: [LSTS-02, MSTS-01]
 telescope_configuration_overrides:
+  # Illuminator pointed at each telescope.
+  # ILLS-01 is not visible from SSTS-01 (model 8.0.0 visibility table).
+  illuminator:
+    LSTS-02: {light_source: ILLS-02}
+    MSTS-01: {light_source: ILLS-01}
+    SSTS-01: {light_source: ILLS-04}
   production.bias_curves.grid:
-    LSTS-01:
+    LSTS-02:
       proton_showers_per_run: 10000
       proton_number_of_runs: 20
       nsb_showers_per_run: 5000

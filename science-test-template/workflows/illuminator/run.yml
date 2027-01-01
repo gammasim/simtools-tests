@@ -1,0 +1,19 @@
+---
+# Illuminator image of each telescope: total photoelectrons, centroid, length, width and
+# photoelectrons per pixel. The illuminator of each telescope is set in the site configuration.
+# The obdeect flavour overrides simulation_software; its camera is simulated by sim_telarray,
+# as the obdeect camera output holds no photoelectrons.
+applications:
+- application: simtools-simulate-illuminator
+  configuration:
+    telescope: __SCIENCE_CAMERA_TELESCOPE__
+    model_version: __SCIENCE_MODEL_VERSION__
+    site: __SCIENCE_SITE__
+    number_of_events: 10
+    instrument_seed: 1
+    simulation_seed: 1
+    image_summary: true
+    label: science-illuminator
+    output_path: __SCIENCE_CANDIDATE_SITE_PATH__/illuminator/__SCIENCE_CAMERA_TELESCOPE__
+schema_name: application_workflow.metaschema
+schema_version: 0.7.0

@@ -5,6 +5,10 @@ Shared definitions for `simtools-run-science-tests` (guide:
 `workflows/` (application steps), `acceptance/` (expected products and numerical rules),
 `sites/` (site templates).
 
+`derive.image_parameters` and `compare.image_parameters` read the camera events of the gamma
+production of both flavours (true photo-electrons, tail cuts 8/4) and compare size, width,
+length and time gradient per telescope and zenith angle with advisory margins of 1 %.
+
 ## Release flavours (v0.41.0)
 
 `simtools-tests/v0.41.0/science_tests/release.yml` declares two `flavours`, run in order with one
@@ -19,13 +23,16 @@ A missing reference gives `no_reference`, not a failure.
 | `sim_telarray` | regression | v0.40.0 (unflavoured layout; runner outputs in `v0.40.0/runner/`) |
 | `obdeect` | cross-chain | `sim_telarray` flavour of the same release |
 
-`exclude_tests` keeps chain-independent tests (throughput, atmospheres) and tests without an
-obdeect chain (pedestals, flasher DC) in the `sim_telarray` flavour only. Run one flavour with
-`--flavour`. Both chains use the same seeds for each run; the equivalence test treats the runs as
+`exclude_tests` keeps chain-independent tests (throughput, atmospheres, site checks) and tests
+without an obdeect chain (pedestals, flasher DC) in the `sim_telarray` flavour only. Run one
+flavour with `--flavour`. Both chains use the same seeds for each run; the equivalence test treats the runs as
 independent, which overestimates the uncertainty if their results are positively correlated.
 
 - air showers: `corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera`
 - flasher: `obdeect_flasher, obdeect_optics, obdeect_camera`
+- illuminator: `obdeect_illuminator, obdeect_atmosphere, obdeect_optics,
+  sim_telarray:bypass_optics=camera_entrance` (the obdeect camera output holds no
+  photoelectrons)
 
 The equivalence comparisons read gamma runs from each site's `gamma` production and NSB rates
 from `derived/bias_curves`. Limits are provisional. Failed or missing comparisons fail the test.
