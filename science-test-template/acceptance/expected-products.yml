@@ -68,6 +68,10 @@ tests:
   - __SCIENCE_REPORT_PATH__/*/flasher_response.ecsv
   - __SCIENCE_REPORT_PATH__/*/flasher_response_summary.ecsv
   - __SCIENCE_REPORT_PATH__/*/flasher_response.pdf
+  - __SCIENCE_REPORT_PATH__/*/flasher_camera_summary.ecsv
+  flasher_response.single_pe:
+  - __SCIENCE_REPORT_PATH__/*/flasher_camera_summary.ecsv
+  - __SCIENCE_REPORT_PATH__/*/flasher_spe_spectrum.ecsv
   compare.flasher_response:
   - __SCIENCE_REPORT_PATH__/science-comparison.json
   - __SCIENCE_REPORT_PATH__/report.pdf

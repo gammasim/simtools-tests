@@ -205,6 +205,14 @@ tests:
     tier: release-light
     runtime_role: camera
     depends_on: []
+  flasher_response.single_pe:
+    expand_flasher_scan: true
+    # Single-photoelectron intensities with every event read out (sim_telarray only).
+    workflow: workflows/flasher_response/single_pe.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: camera
+    depends_on: []
   compare.flasher_response:
     # PROVISIONAL. Candidate vs baseline per-telescope flasher-response summaries.
     acceptance_rule: flasher-response

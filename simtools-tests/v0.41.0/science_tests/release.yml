@@ -20,6 +20,7 @@ comparisons:
   # Flasher scans are reference-only in both flavours; the telescope summaries are compared by
   # compare.flasher_response.
   flasher_response.scan: {mode: reference_only, acceptance: required}
+  flasher_response.single_pe: {mode: reference_only, acceptance: advisory}
   compare.compute_resources: {mode: reference_only, acceptance: advisory}
   # Flasher properties from the models: recorded, no verdict.
   calibration_devices: {mode: reference_only, acceptance: advisory}
@@ -57,12 +58,14 @@ flavours:
       # Record-only; reported as recorded.
       site.checks: {mode: reference_only, acceptance: advisory}
   obdeect:
-    # No obdeect chain in simtools-simulate-pedestals or the flasher DC workflow; throughput,
-    # mirrors and structure, atmospheres, site checks and calibration devices do not depend
-    # on the chain (run once, in the sim_telarray flavour).
+    # No obdeect chain in simtools-simulate-pedestals or the flasher DC workflow; obdeect writes
+    # triggered events only (no single-pe scan); throughput, mirrors and structure, atmospheres,
+    # site checks and calibration devices do not depend on the chain (run once, in the
+    # sim_telarray flavour).
     exclude_tests: [pedestals, compare.pedestals, flasher_dc.scan, telescope_throughput,
                     compare.telescope_throughput, mirror_structure, compare.mirror_structure,
-                    compare.atmospheres, site.checks, calibration_devices]
+                    compare.atmospheres, site.checks, calibration_devices,
+                    flasher_response.single_pe]
     configuration_overrides:
       production.gamma.grid:
         simulation_software: [corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera]

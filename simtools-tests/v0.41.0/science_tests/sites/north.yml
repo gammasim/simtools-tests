@@ -18,6 +18,7 @@ required_tests:
 - compare.nsb_equivalence
 - compare.compute_resources
 - flasher_response.scan
+- flasher_response.single_pe
 - compare.flasher_response
 - telescope_throughput
 - compare.telescope_throughput
