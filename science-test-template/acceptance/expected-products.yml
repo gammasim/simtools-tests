@@ -41,6 +41,9 @@ tests:
   - __SCIENCE_REPORT_PATH__/atmosphere_profiles.pdf
   - __SCIENCE_REPORT_PATH__/atmosphere_transmission.pdf
   - __SCIENCE_REPORT_PATH__/atmosphere_summary.json
+  - __SCIENCE_REPORT_PATH__/atmosphere_variants.ecsv
+  site.checks:
+  - __SCIENCE_REPORT_PATH__/site_checks.json
   telescope_throughput:
   - __SCIENCE_CANDIDATE_SITE_PATH__/telescope_throughput/*/*_summary_*.yml
   compare.telescope_throughput:
