@@ -47,14 +47,19 @@ flavours:
       compare.nsb_equivalence: {mode: regression, acceptance: advisory}
       compare.optics: {mode: regression, acceptance: advisory}
       compare.telescope_throughput: {mode: regression, acceptance: advisory}
+      compare.mirror_structure: {mode: regression, acceptance: advisory}
       compare.pedestals: {mode: regression, acceptance: advisory}
       compare.atmospheres: {mode: absolute, acceptance: advisory}
       compare.illuminator: {mode: regression, acceptance: advisory}
+      # Record-only; reported as recorded.
+      site.checks: {mode: reference_only, acceptance: advisory}
   obdeect:
-    # No obdeect chain in simtools-simulate-pedestals or the flasher DC workflow; throughput and
-    # atmospheres do not depend on the chain (run once, in the sim_telarray flavour).
+    # No obdeect chain in simtools-simulate-pedestals or the flasher DC workflow; throughput,
+    # mirrors and structure, atmospheres and site checks do not depend on the chain (run once,
+    # in the sim_telarray flavour).
     exclude_tests: [pedestals, compare.pedestals, flasher_dc.scan, telescope_throughput,
-                    compare.telescope_throughput, compare.atmospheres]
+                    compare.telescope_throughput, mirror_structure, compare.mirror_structure,
+                    compare.atmospheres, site.checks]
     configuration_overrides:
       production.gamma.grid:
         simulation_software: [corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera]

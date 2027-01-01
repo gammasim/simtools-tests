@@ -1,0 +1,17 @@
+---
+# Advisory. Mirror reflectivity and telescope structure are model inputs: the reflectivity
+# tolerance is that of compare.telescope_throughput, all other values must be unchanged.
+applications:
+- application: simtools-compare-science-results
+  configuration:
+    comparison_type: mirror_structure
+    baseline_path: __SCIENCE_BASELINE_SITE_PATH__/mirror_structure
+    candidate_path: __SCIENCE_CANDIDATE_SITE_PATH__/mirror_structure
+    baseline_label: __SCIENCE_BASELINE_LABEL__
+    candidate_label: __SCIENCE_RELEASE_LABEL__
+    output_path: __SCIENCE_REPORT_PATH__
+    tolerance:
+    - reflectivity=0.05
+    - structure=0.0
+schema_name: application_workflow.metaschema
+schema_version: 0.7.0

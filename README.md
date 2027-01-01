@@ -160,7 +160,7 @@ sources (release flavours, the previous release, measurements), key numbers and 
 ```text
 reports/README.md            overview: entity x test status table, legend, sources
 reports/LSTN-01/README.md    all tests of LSTN-01 (optics, PSF, throughput, pedestals, flasher, ...)
-reports/OBS-North/README.md  atmosphere and gamma-shower tests of the site
+reports/OBS-North/README.md  atmosphere, site-check and gamma-shower tests of the site
 reports/computing/README.md  computing resources
 ```
 

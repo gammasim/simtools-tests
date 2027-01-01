@@ -8,6 +8,7 @@ required_tests:
 - derive.bias_curves
 - compare.bias_curves
 - compare.atmospheres
+- site.checks
 - production.gamma.collect
 - derive.trigger_histograms
 - compare.trigger_histograms
@@ -15,6 +16,7 @@ required_tests:
 - flasher_response.scan
 - flasher_dc.scan
 array_layout_name: CTAO-South-Beta
+# South telescopes must be in CTAO-South-Beta (no LSTS-01).
 camera_telescopes: [LSTS-02, MSTS-01, SSTS-01]
 telescope_configuration_overrides:
   production.bias_curves.grid:

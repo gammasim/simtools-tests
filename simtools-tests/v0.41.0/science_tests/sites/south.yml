@@ -19,6 +19,8 @@ required_tests:
 - compare.flasher_response
 - telescope_throughput
 - compare.telescope_throughput
+- mirror_structure
+- compare.mirror_structure
 - optics
 - compare.optics
 - illuminator
@@ -26,8 +28,10 @@ required_tests:
 - pedestals
 - compare.pedestals
 - compare.atmospheres
+- site.checks
 - flasher_dc.scan
 array_layout_name: CTAO-South-Beta
+# South telescopes must be in CTAO-South-Beta (no LSTS-01).
 camera_telescopes: [LSTS-02, MSTS-01, SSTS-01]
 # Model 8.0.0 has no SST calibration device, so SSTS-01 has no flasher scan.
 test_telescopes:
