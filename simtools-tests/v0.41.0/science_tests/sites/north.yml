@@ -19,6 +19,7 @@ required_tests:
 - compare.flasher_response
 - telescope_throughput
 - compare.telescope_throughput
+- calibration_devices
 - mirror_structure
 - compare.mirror_structure
 - optics

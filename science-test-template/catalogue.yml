@@ -153,6 +153,13 @@ tests:
     requires:
     - __SCIENCE_CANDIDATE_SITE_PATH__/telescope_throughput/*/*_summary_*.yml
     - __SCIENCE_BASELINE_SITE_PATH__/telescope_throughput/*/*_summary_*.yml
+  calibration_devices:
+    publish_report: false
+    workflow: workflows/calibration_devices/run.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: camera
+    depends_on: []
   mirror_structure:
     publish_report: false
     workflow: workflows/mirror_structure/run.yml
