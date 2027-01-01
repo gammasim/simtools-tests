@@ -112,6 +112,26 @@ tests:
     - __SCIENCE_BASELINE_SITE_PATH__/derived/trigger_histograms/**/*.hdf5
     acceptance_rule: gamma-events
     reviewed_grid: __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
+  derive.image_parameters:
+    workflow: workflows/derivation/image_parameters.yml
+    sites: [north, south]
+    tier: release-light
+    depends_on: [production.gamma.collect]
+    requires_completed_production: true
+    production_path: __SCIENCE_CANDIDATE_SITE_PATH__/gamma
+    reviewed_grid: __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
+  compare.image_parameters:
+    # PROVISIONAL. Mean image parameters of gamma showers per telescope and zenith angle.
+    acceptance_rule: image-parameters-provisional
+    workflow: workflows/comparison/image_parameters.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: analysis
+    depends_on: [derive.image_parameters]
+    result_status_file: __SCIENCE_REPORT_PATH__/science-comparison.json
+    requires:
+    - __SCIENCE_CANDIDATE_SITE_PATH__/derived/image_parameters/*/image_parameters.hdf5
+    - __SCIENCE_BASELINE_SITE_PATH__/derived/image_parameters/*/image_parameters.hdf5
   compare.compute_resources:
     workflow: workflows/comparison/compute_resources.yml
     sites: [north, south]
@@ -129,6 +149,13 @@ tests:
     depends_on: []
     runtime_role: camera
     acceptance_rule: atmosphere-common-wavelengths
+  site.checks:
+    # Record-only checks of the site model parameters.
+    workflow: workflows/site/checks.yml
+    sites: [north, south]
+    tier: release-light
+    depends_on: []
+    runtime_role: analysis
   telescope_throughput:
     publish_report: false
     workflow: workflows/telescope_throughput/run.yml
@@ -146,6 +173,30 @@ tests:
     requires:
     - __SCIENCE_CANDIDATE_SITE_PATH__/telescope_throughput/*/*_summary_*.yml
     - __SCIENCE_BASELINE_SITE_PATH__/telescope_throughput/*/*_summary_*.yml
+  calibration_devices:
+    publish_report: false
+    workflow: workflows/calibration_devices/run.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: camera
+    depends_on: []
+  mirror_structure:
+    publish_report: false
+    workflow: workflows/mirror_structure/run.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: camera
+    depends_on: []
+  compare.mirror_structure:
+    workflow: workflows/mirror_structure/compare.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: analysis
+    depends_on: [mirror_structure]
+    result_status_file: __SCIENCE_REPORT_PATH__/science-comparison.json
+    requires:
+    - __SCIENCE_CANDIDATE_SITE_PATH__/mirror_structure/*/mirror_structure_summary_*.yml
+    - __SCIENCE_BASELINE_SITE_PATH__/mirror_structure/*/mirror_structure_summary_*.yml
   flasher_response.scan:
     expand_flasher_scan: true
     # Full-simulation intensity scan of every telescope in the site's camera_telescopes.
@@ -197,6 +248,23 @@ tests:
     requires:
     - __SCIENCE_CANDIDATE_SITE_PATH__/optics/*/results/ray_tracing_*.ecsv
     - __SCIENCE_BASELINE_SITE_PATH__/optics/*/results/ray_tracing_*.ecsv
+  illuminator:
+    workflow: workflows/illuminator/run.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: camera
+    depends_on: []
+  compare.illuminator:
+    acceptance_rule: illuminator-provisional
+    workflow: workflows/illuminator/compare.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: analysis
+    depends_on: [illuminator]
+    result_status_file: __SCIENCE_REPORT_PATH__/science-comparison.json
+    requires:
+    - __SCIENCE_CANDIDATE_SITE_PATH__/illuminator/*/illuminator_summary.ecsv
+    - __SCIENCE_BASELINE_SITE_PATH__/illuminator/*/illuminator_summary.ecsv
   psf.cumulative:
     workflow: workflows/optics/cumulative_psf.yml
     sites: [north]

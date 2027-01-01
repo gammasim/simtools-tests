@@ -22,6 +22,8 @@ comparisons:
   flasher_response.scan: {mode: reference_only, acceptance: required}
   flasher_response.single_pe: {mode: reference_only, acceptance: advisory}
   compare.compute_resources: {mode: reference_only, acceptance: advisory}
+  # Flasher properties from the models: recorded, no verdict.
+  calibration_devices: {mode: reference_only, acceptance: advisory}
 configuration_overrides:
   production.gamma:
     base_seed: 41
@@ -47,15 +49,22 @@ flavours:
       compare.bias_curves: {mode: regression, acceptance: advisory}
       compare.nsb_equivalence: {mode: regression, acceptance: advisory}
       compare.optics: {mode: regression, acceptance: advisory}
+      compare.image_parameters: {mode: regression, acceptance: advisory}
       compare.telescope_throughput: {mode: regression, acceptance: advisory}
+      compare.mirror_structure: {mode: regression, acceptance: advisory}
       compare.pedestals: {mode: regression, acceptance: advisory}
       compare.atmospheres: {mode: absolute, acceptance: advisory}
+      compare.illuminator: {mode: regression, acceptance: advisory}
+      # Record-only; reported as recorded.
+      site.checks: {mode: reference_only, acceptance: advisory}
   obdeect:
     # No obdeect chain in simtools-simulate-pedestals or the flasher DC workflow; obdeect writes
-    # triggered events only (no single-pe scan); throughput and atmospheres do not depend on the
-    # chain (run once, in the sim_telarray flavour).
+    # triggered events only (no single-pe scan); throughput, mirrors and structure, atmospheres,
+    # site checks and calibration devices do not depend on the chain (run once, in the
+    # sim_telarray flavour).
     exclude_tests: [pedestals, compare.pedestals, flasher_dc.scan, telescope_throughput,
-                    compare.telescope_throughput, compare.atmospheres,
+                    compare.telescope_throughput, mirror_structure, compare.mirror_structure,
+                    compare.atmospheres, site.checks, calibration_devices,
                     flasher_response.single_pe]
     configuration_overrides:
       production.gamma.grid:
@@ -68,6 +77,14 @@ flavours:
       compare.trigger_histograms:
         compare_by: [configuration.simulation_software]
       optics: {ray_tracing_backend: obdeect}
+      illuminator:
+        # obdeect source, atmosphere and optics; the camera is simulated by sim_telarray, as the
+        # obdeect camera output holds no photoelectrons.
+        simulation_software:
+        - obdeect_illuminator
+        - obdeect_atmosphere
+        - obdeect_optics
+        - sim_telarray:bypass_optics=camera_entrance
       psf.cumulative: {ray_tracing_backend: obdeect}
     references:
       sim_telarray: {flavour: sim_telarray, declared_axis: simulation_software}
@@ -80,3 +97,5 @@ flavours:
       compare.bias_curves: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
       compare.nsb_equivalence: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
       compare.optics: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
+      compare.image_parameters: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
+      compare.illuminator: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
