@@ -1,0 +1,13 @@
+---
+# Flat-fielding flasher of each telescope from its model: camera illumination, pulse shape,
+# beam width and the fraction of the light blocked by the telescope. Values are recorded
+# without a verdict. Independent of the simulation chain.
+applications:
+- application: simtools-validate-calibration-devices
+  configuration:
+    model_version: __SCIENCE_MODEL_VERSION__
+    site: __SCIENCE_SITE__
+    telescope: __SCIENCE_CAMERA_TELESCOPE__
+    output_path: __SCIENCE_CANDIDATE_SITE_PATH__/calibration_devices/__SCIENCE_CAMERA_TELESCOPE__
+schema_name: application_workflow.metaschema
+schema_version: 0.7.0

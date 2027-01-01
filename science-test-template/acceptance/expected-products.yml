@@ -46,9 +46,22 @@ tests:
   - __SCIENCE_REPORT_PATH__/atmosphere_profiles.pdf
   - __SCIENCE_REPORT_PATH__/atmosphere_transmission.pdf
   - __SCIENCE_REPORT_PATH__/atmosphere_summary.json
+  - __SCIENCE_REPORT_PATH__/atmosphere_variants.ecsv
+  site.checks:
+  - __SCIENCE_REPORT_PATH__/site_checks.json
   telescope_throughput:
   - __SCIENCE_CANDIDATE_SITE_PATH__/telescope_throughput/*/*_summary_*.yml
   compare.telescope_throughput:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
+  calibration_devices:
+  - __SCIENCE_CANDIDATE_SITE_PATH__/calibration_devices/*/calibration_device.yml
+  - __SCIENCE_CANDIDATE_SITE_PATH__/calibration_devices/*/flasher_illumination.ecsv
+  - __SCIENCE_CANDIDATE_SITE_PATH__/calibration_devices/*/flasher_pulse_shape.ecsv
+  mirror_structure:
+  - __SCIENCE_CANDIDATE_SITE_PATH__/mirror_structure/*/mirror_structure_summary_*.yml
+  - __SCIENCE_CANDIDATE_SITE_PATH__/mirror_structure/*/mirror_reflectivity_*.ecsv
+  compare.mirror_structure:
   - __SCIENCE_REPORT_PATH__/science-comparison.json
   - __SCIENCE_REPORT_PATH__/report.pdf
   flasher_response.scan:

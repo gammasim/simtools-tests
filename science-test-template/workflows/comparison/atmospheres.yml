@@ -50,6 +50,7 @@ applications:
       __SCIENCE_CANDIDATE_SITE_PATH__/atmosphere-comparison/candidate/atmospheric_transmission.ecsv,
     ]
     fallback_to_candidate: true
+    synthetic_tables: true
     figure_format: [pdf]
     output_path: __SCIENCE_REPORT_PATH__
 schema_name: application_workflow.metaschema
