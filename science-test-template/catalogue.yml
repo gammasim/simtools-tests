@@ -112,6 +112,26 @@ tests:
     - __SCIENCE_BASELINE_SITE_PATH__/derived/trigger_histograms/**/*.hdf5
     acceptance_rule: gamma-events
     reviewed_grid: __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
+  derive.image_parameters:
+    workflow: workflows/derivation/image_parameters.yml
+    sites: [north, south]
+    tier: release-light
+    depends_on: [production.gamma.collect]
+    requires_completed_production: true
+    production_path: __SCIENCE_CANDIDATE_SITE_PATH__/gamma
+    reviewed_grid: __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
+  compare.image_parameters:
+    # PROVISIONAL. Mean image parameters of gamma showers per telescope and zenith angle.
+    acceptance_rule: image-parameters-provisional
+    workflow: workflows/comparison/image_parameters.yml
+    sites: [north, south]
+    tier: release-light
+    runtime_role: analysis
+    depends_on: [derive.image_parameters]
+    result_status_file: __SCIENCE_REPORT_PATH__/science-comparison.json
+    requires:
+    - __SCIENCE_CANDIDATE_SITE_PATH__/derived/image_parameters/*/image_parameters.hdf5
+    - __SCIENCE_BASELINE_SITE_PATH__/derived/image_parameters/*/image_parameters.hdf5
   compare.compute_resources:
     workflow: workflows/comparison/compute_resources.yml
     sites: [north, south]

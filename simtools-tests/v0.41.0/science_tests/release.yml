@@ -48,6 +48,7 @@ flavours:
       compare.bias_curves: {mode: regression, acceptance: advisory}
       compare.nsb_equivalence: {mode: regression, acceptance: advisory}
       compare.optics: {mode: regression, acceptance: advisory}
+      compare.image_parameters: {mode: regression, acceptance: advisory}
       compare.telescope_throughput: {mode: regression, acceptance: advisory}
       compare.mirror_structure: {mode: regression, acceptance: advisory}
       compare.pedestals: {mode: regression, acceptance: advisory}
@@ -93,4 +94,5 @@ flavours:
       compare.bias_curves: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
       compare.nsb_equivalence: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
       compare.optics: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
+      compare.image_parameters: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
       compare.illuminator: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}

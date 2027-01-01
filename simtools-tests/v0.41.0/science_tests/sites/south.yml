@@ -11,6 +11,8 @@ required_tests:
 - production.gamma
 - production.gamma.collect
 - derive.trigger_histograms
+- derive.image_parameters
+- compare.image_parameters
 - compare.trigger_histograms
 - compare.equivalence
 - compare.nsb_equivalence
