@@ -24,6 +24,8 @@ required_tests:
 - compare.mirror_structure
 - optics
 - compare.optics
+- illuminator
+- compare.illuminator
 - pedestals
 - compare.pedestals
 - compare.atmospheres
@@ -39,6 +41,12 @@ test_telescopes:
   flasher_dc.scan: [MSTS-01]
   calibration_devices: [LSTS-02, MSTS-01]
 telescope_configuration_overrides:
+  # Illuminator pointed at each telescope.
+  # ILLS-01 is not visible from SSTS-01 (model 8.0.0 visibility table).
+  illuminator:
+    LSTS-02: {light_source: ILLS-02}
+    MSTS-01: {light_source: ILLS-01}
+    SSTS-01: {light_source: ILLS-04}
   production.bias_curves.grid:
     LSTS-02:
       proton_showers_per_run: 10000
