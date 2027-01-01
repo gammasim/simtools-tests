@@ -1,0 +1,13 @@
+---
+# Atmospheric transmission to the telescope platform and telescope transmission against off-axis
+# angle. The backend is selected per flavour (configuration_overrides.transmission.transmission_backend);
+# sim_telarray values are evaluated by simtools, without a sim_telarray run.
+applications:
+- application: simtools-validate-transmission
+  configuration:
+    model_version: __SCIENCE_MODEL_VERSION__
+    site: __SCIENCE_SITE__
+    telescope: __SCIENCE_CAMERA_TELESCOPE__
+    output_path: __SCIENCE_CANDIDATE_SITE_PATH__/transmission/__SCIENCE_CAMERA_TELESCOPE__
+schema_name: application_workflow.metaschema
+schema_version: 0.7.0

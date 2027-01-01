@@ -80,6 +80,12 @@ tests:
   compare.optics:
   - __SCIENCE_REPORT_PATH__/science-comparison.json
   - __SCIENCE_REPORT_PATH__/report.pdf
+  transmission:
+  - __SCIENCE_CANDIDATE_SITE_PATH__/transmission/*/atmospheric_transmission.ecsv
+  - __SCIENCE_CANDIDATE_SITE_PATH__/transmission/*/telescope_transmission.ecsv
+  compare.transmission:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
   psf.cumulative:
   - __SCIENCE_CANDIDATE_SITE_PATH__/psf_cumulative/*/*_cumulative_PSF.png
   illuminator:

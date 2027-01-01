@@ -41,6 +41,7 @@ flavours:
     configuration_overrides:
       optics: {ray_tracing_backend: sim_telarray}
       psf.cumulative: {ray_tracing_backend: sim_telarray}
+      transmission: {transmission_backend: sim_telarray}
       compare.trigger_histograms: {compare_by: []}
     comparisons:
       compare.equivalence: {mode: regression, acceptance: required}
@@ -49,6 +50,7 @@ flavours:
       compare.bias_curves: {mode: regression, acceptance: advisory}
       compare.nsb_equivalence: {mode: regression, acceptance: advisory}
       compare.optics: {mode: regression, acceptance: advisory}
+      compare.transmission: {mode: regression, acceptance: advisory}
       compare.image_parameters: {mode: regression, acceptance: advisory}
       compare.telescope_throughput: {mode: regression, acceptance: advisory}
       compare.mirror_structure: {mode: regression, acceptance: advisory}
@@ -86,6 +88,7 @@ flavours:
         - obdeect_optics
         - sim_telarray:bypass_optics=camera_entrance
       psf.cumulative: {ray_tracing_backend: obdeect}
+      transmission: {transmission_backend: obdeect}
     references:
       sim_telarray: {flavour: sim_telarray, declared_axis: simulation_software}
     comparisons:
@@ -97,5 +100,6 @@ flavours:
       compare.bias_curves: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
       compare.nsb_equivalence: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
       compare.optics: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
+      compare.transmission: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
       compare.image_parameters: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
       compare.illuminator: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}

@@ -27,6 +27,8 @@ required_tests:
 - compare.mirror_structure
 - optics
 - compare.optics
+- transmission
+- compare.transmission
 - illuminator
 - compare.illuminator
 - pedestals
