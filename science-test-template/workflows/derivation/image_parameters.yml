@@ -14,7 +14,7 @@ applications:
     - LSTN-01
     - LSTN-02
     - MSTN-01
-    - LSTS-01
+    - LSTS-02
     - MSTS-01
     - SSTS-01
     picture_threshold: 8.0
