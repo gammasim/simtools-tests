@@ -13,6 +13,8 @@ applications:
     instrument_seed: 1
     simulation_seed: 1
     image_summary: true
+    # The image summary needs one wavelength; model 8.0.0 illuminators emit at 300 nm only.
+    wavelength: 300
     label: science-illuminator
     output_path: __SCIENCE_CANDIDATE_SITE_PATH__/illuminator/__SCIENCE_CAMERA_TELESCOPE__
 schema_name: application_workflow.metaschema
