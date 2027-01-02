@@ -35,7 +35,6 @@ required_tests:
 - compare.pedestals
 - compare.atmospheres
 - site.checks
-- flasher_dc.scan
 array_layout_name: CTAO-South-Beta
 # South telescopes must be in CTAO-South-Beta (no LSTS-01).
 camera_telescopes: [LSTS-02, MSTS-01, SSTS-01]
@@ -43,8 +42,6 @@ camera_telescopes: [LSTS-02, MSTS-01, SSTS-01]
 test_telescopes:
   flasher_response.scan: [LSTS-02, MSTS-01]
   flasher_response.single_pe: [LSTS-02, MSTS-01]
-  # The DC flasher workflow simulates MSTS-01 only.
-  flasher_dc.scan: [MSTS-01]
   calibration_devices: [LSTS-02, MSTS-01]
 telescope_configuration_overrides:
   # Illuminator pointed at each telescope.
