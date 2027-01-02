@@ -1,6 +1,6 @@
 ---
-# Pedestal events per telescope (sim_telarray only; simtools-simulate-pedestals has no obdeect
-# chain) and their per-pixel mean and RMS. Needs CORSIKA interaction tables.
+# Pedestal events per telescope and their per-pixel mean and RMS. The obdeect flavour sets
+# simulation_software: [obdeect_camera]. Needs CORSIKA interaction tables (sim_telarray chain).
 applications:
 - application: simtools-simulate-pedestals
   configuration:
