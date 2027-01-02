@@ -28,33 +28,75 @@ tests:
   - __SCIENCE_REPORT_PATH__/comparison_inventory.json
   - __SCIENCE_REPORT_PATH__/comparison_statistics.json
   - __SCIENCE_REPORT_PATH__/comparison_metrics.csv
+  derive.image_parameters:
+  - __SCIENCE_CANDIDATE_SITE_PATH__/derived/image_parameters/*/image_parameters.hdf5
+  compare.image_parameters:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
   compare.compute_resources:
   - __SCIENCE_REPORT_PATH__/resource_requirements.md
   - __SCIENCE_REPORT_PATH__/resource_requirements.json
-  compare.obdeect.trigger_histograms:
-  - __SCIENCE_REPORT_PATH__/comparison_inventory.json
-  - __SCIENCE_REPORT_PATH__/comparison_statistics.json
-  - __SCIENCE_REPORT_PATH__/comparison_metrics.csv
-  compare.obdeect.bias_curves:
+  compare.equivalence:
   - __SCIENCE_REPORT_PATH__/science-comparison.json
   - __SCIENCE_REPORT_PATH__/report.pdf
-  compare.obdeect.equivalence:
+  compare.nsb_equivalence:
   - __SCIENCE_REPORT_PATH__/science-comparison.json
   - __SCIENCE_REPORT_PATH__/report.pdf
   compare.atmospheres:
   - __SCIENCE_REPORT_PATH__/atmosphere_profiles.pdf
   - __SCIENCE_REPORT_PATH__/atmosphere_transmission.pdf
   - __SCIENCE_REPORT_PATH__/atmosphere_summary.json
+  - __SCIENCE_REPORT_PATH__/atmosphere_variants.ecsv
+  site.checks:
+  - __SCIENCE_REPORT_PATH__/site_checks.json
   telescope_throughput:
   - __SCIENCE_CANDIDATE_SITE_PATH__/telescope_throughput/*/*_summary_*.yml
   compare.telescope_throughput:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
+  calibration_devices:
+  - __SCIENCE_CANDIDATE_SITE_PATH__/calibration_devices/*/calibration_device.yml
+  - __SCIENCE_CANDIDATE_SITE_PATH__/calibration_devices/*/flasher_illumination.ecsv
+  - __SCIENCE_CANDIDATE_SITE_PATH__/calibration_devices/*/flasher_pulse_shape.ecsv
+  mirror_structure:
+  - __SCIENCE_CANDIDATE_SITE_PATH__/mirror_structure/*/mirror_structure_summary_*.yml
+  - __SCIENCE_CANDIDATE_SITE_PATH__/mirror_structure/*/mirror_reflectivity_*.ecsv
+  compare.mirror_structure:
   - __SCIENCE_REPORT_PATH__/science-comparison.json
   - __SCIENCE_REPORT_PATH__/report.pdf
   flasher_response.scan:
   - __SCIENCE_REPORT_PATH__/*/flasher_response.ecsv
   - __SCIENCE_REPORT_PATH__/*/flasher_response_summary.ecsv
   - __SCIENCE_REPORT_PATH__/*/flasher_response.pdf
+  - __SCIENCE_REPORT_PATH__/*/flasher_camera_summary.ecsv
+  flasher_response.single_pe:
+  - __SCIENCE_REPORT_PATH__/*/flasher_camera_summary.ecsv
+  - __SCIENCE_REPORT_PATH__/*/flasher_spe_spectrum.ecsv
   compare.flasher_response:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
+  optics:
+  - __SCIENCE_CANDIDATE_SITE_PATH__/optics/*/results/ray_tracing_*.ecsv
+  compare.optics:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
+  transmission:
+  - __SCIENCE_CANDIDATE_SITE_PATH__/transmission/*/atmospheric_transmission.ecsv
+  - __SCIENCE_CANDIDATE_SITE_PATH__/transmission/*/telescope_transmission.ecsv
+  compare.transmission:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
+  psf.cumulative:
+  - __SCIENCE_CANDIDATE_SITE_PATH__/psf_cumulative/*/*_cumulative_PSF.png
+  illuminator:
+  - __SCIENCE_CANDIDATE_SITE_PATH__/illuminator/*/illuminator_summary.ecsv
+  - __SCIENCE_CANDIDATE_SITE_PATH__/illuminator/*/illuminator_pixels.ecsv
+  compare.illuminator:
+  - __SCIENCE_REPORT_PATH__/science-comparison.json
+  - __SCIENCE_REPORT_PATH__/report.pdf
+  pedestals:
+  - __SCIENCE_CANDIDATE_SITE_PATH__/pedestals/*/pedestal_summary.ecsv
+  compare.pedestals:
   - __SCIENCE_REPORT_PATH__/science-comparison.json
   - __SCIENCE_REPORT_PATH__/report.pdf
   flasher_dc.scan:

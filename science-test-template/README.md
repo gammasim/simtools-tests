@@ -5,23 +5,39 @@ Shared definitions for `simtools-run-science-tests` (guide:
 `workflows/` (application steps), `acceptance/` (expected products and numerical rules),
 `sites/` (site templates).
 
-## obdeect chain (v0.41.0)
+`derive.image_parameters` and `compare.image_parameters` read the camera events of the gamma
+production of both flavours (true photo-electrons, tail cuts 8/4) and compare size, width,
+length and time gradient per telescope and zenith angle with advisory margins of 1 %.
 
-`simtools-tests/v0.41.0/science_tests/` runs the obdeect chain, including the native camera model,
-as the candidate and compares it with the sim_telarray products of v0.40.0 (model 8.0.0, released
-simulation models). The release sets the air-shower chain in `release.yml`. Each site sets the
-flasher chain in `telescope_configuration_overrides` for the simulation step.
+## Release flavours (v0.41.0)
+
+`simtools-tests/v0.41.0/science_tests/release.yml` declares two `flavours`, run in order with one
+image, simulation models, interaction models, grids and base seed; only the simulation chain
+differs. Products go to `$SIMTOOLS_SCIENCE_TESTS_ROOT/v0.41.0/<flavour>/<site>/<test>/`, runner
+outputs to `$SIMTOOLS_SCIENCE_TESTS_ROOT/v0.41.0/<flavour>/runner/<site>/<test>/`, and the entity
+reports (written by `simtools-report-science-tests`) to `reports/<entity>/README.md` of the release.
+A missing reference gives `no_reference`, not a failure.
+
+| Flavour | Comparisons | Reference |
+| --- | --- | --- |
+| `sim_telarray` | regression | v0.40.0 (unflavoured layout; runner outputs in `v0.40.0/runner/`) |
+| `obdeect` | cross-chain | `sim_telarray` flavour of the same release |
+
+`exclude_tests` keeps chain-independent tests (throughput, atmospheres, site checks) and tests
+without an obdeect chain (pedestals, flasher DC) in the `sim_telarray` flavour only. Run one
+flavour with `--flavour`. Both chains use the same seeds for each run; the equivalence test treats the runs as
+independent, which overestimates the uncertainty if their results are positively correlated.
 
 - air showers: `corsika, corsika_to_stream, obdeect_atmosphere, obdeect_optics, obdeect_camera`
-- flasher: `obdeect_flasher, obdeect_camera`
+- flasher: `obdeect_flasher, obdeect_optics, obdeect_camera`
+- illuminator: `obdeect_illuminator, obdeect_atmosphere, obdeect_optics,
+  sim_telarray:bypass_optics=camera_entrance` (the obdeect camera output holds no
+  photoelectrons)
 
-Tests: `production.gamma.*`, `derive.trigger_histograms`, `compare.obdeect.trigger_histograms`,
-`production.bias_curves.*`, `derive.bias_curves`, `compare.obdeect.bias_curves`,
-`flasher_response.scan`, and `compare.obdeect.equivalence`.
-
-Before running the equivalence comparison, provide `equivalence/samples.yml` under each site's
-baseline and candidate directories. The comparison uses provisional acceptance limits.
-Any nonzero `summary.non_pass_count` fails the gate.
+The equivalence comparisons read gamma runs from each site's `gamma` production and NSB rates
+from `derived/bias_curves`. Limits are provisional. Failed or missing comparisons fail the test.
+If the only other verdicts are `UNDERPOWERED`, the test is `underpowered`, which also blocks
+qualification. The advisory NSB comparison reports both cases as `advisory` and blocks nothing.
 
 Dry run (set `SIMTOOLS_SCIENCE_TESTS_ROOT`; production is submitted only after grid review):
 

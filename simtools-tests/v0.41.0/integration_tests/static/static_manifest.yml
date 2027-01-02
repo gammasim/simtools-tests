@@ -10,14 +10,11 @@ files:
     sha256: 3f6c60e7f9715043c67932c38dcac5341e871dc7f5d5f1e51dd011d7f98ce798
     description: Configuration for testing camera-efficiency changes.
   - file_name: info_test_model_parameter_changes.yml
-    sha256: 741e0fef37c73caa128b3f63b97eda0ccd44540f646ce221aaa6ee91720e32b6
+    sha256: 45bc7d7c1efa329856db4911396d634dcf1fcde9e0a44ce448c2aeff2953cb06
     description: Configuration for testing model-parameter changes.
   - file_name: model_parameters/schema-0.2.0/num_gains-1.0.0.json
     sha256: 5eaa7ef5955a12e31abb829874dc07f97ea06c3c679b948881e458885d9bb9e7
     description: Model parameter file with deprecated schema version.
-  - file_name: plot_single_pe_config_data_from_legacy_csv.yml
-    sha256: 7d26916413ae437cbfdb49f1c244ed04b6596a0127d0edabc5832428cd8a4360
-    description: Plotting configuration for legacy CSV input.
   - file_name: plot_single_pe_config_from_ecsv_file.yml
     sha256: 3a5c11fa076e560733b0f52461537bf1a96ff27bd890b5c865a5a53130c3614f
     description: Plotting configuration for ECSV input.

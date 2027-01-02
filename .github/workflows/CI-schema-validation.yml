@@ -24,8 +24,7 @@ jobs:
       run:
         shell: bash -leo pipefail {0}
     env:
-      # Use the production_path schema from gammasim/simtools#2874 until it reaches main.
-      SIMTOOLS_DEFAULT_REF: e16e3896b6875d7bdc580da2de0f6caac99ebe01
+      SIMTOOLS_DEFAULT_REF: main
       COMPANION_SIMTOOLS_REF: ${{ inputs.simtools_ref }}
       COMPANION_OBDEECT_REF: ${{ inputs.obdeect_ref }}
 
@@ -72,6 +71,7 @@ jobs:
               'science-test-template/**/*.yml' \
               'simtools-tests/*/science_tests/catalogue.yml' \
               'simtools-tests/*/science_tests/release.yml' \
+              'simtools-tests/*/science_tests/review.yml' \
               'simtools-tests/*/science_tests/context.yml' \
               'simtools-tests/*/science_tests/sites/*.yml'
           } | sort -u | while IFS= read -r file; do
@@ -86,6 +86,9 @@ jobs:
                 ;;
               science-test-template/catalogue.yml|simtools-tests/*/science_tests/catalogue.yml)
                 schema_file=science_tests/catalogue.schema.yml
+                ;;
+              simtools-tests/*/science_tests/review.yml)
+                schema_file=science_tests/review.schema.yml
                 ;;
               science-test-template/context.example.yml|simtools-tests/*/science_tests/context.yml)
                 schema_file=science_tests/context.schema.yml

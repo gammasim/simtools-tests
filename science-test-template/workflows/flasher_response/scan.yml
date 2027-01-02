@@ -9,15 +9,24 @@ applications:
     model_version: __SCIENCE_MODEL_VERSION__
     site: __SCIENCE_SITE__
     run_number: 100
-    number_of_events: 50
+    # One count per intensity. obdeect sources refuse more than 1e8 photon rows
+    # (photons x events per intensity).
+    number_of_events: [100, 100, 100, 100, 100, 100, 100, 100, 100, 60, 30]
     simulation_software:
     - light_emission
     - sim_telarray
     max_photoelectrons: 40000000
     flasher_photons:
+    # Trigger turn-on of LSTs from 3e3, of MSTs from 2e5 photons; saturation at 3e6.
+    - 3000
+    - 10000
+    - 20000
     - 30000
+    - 60000
     - 100000
+    - 200000
     - 300000
+    - 500000
     - 1000000
     - 3000000
     label: flasher_response
@@ -31,13 +40,16 @@ applications:
     simtel_files:
     - __SCIENCE_CANDIDATE_SITE_PATH__/flasher_response/__SCIENCE_CAMERA_TELESCOPE__/scan/simulation/run__FLASHER_RUN__/sim_telarray/full_simulation_run__FLASHER_RUN_____SCIENCE_SITE_____SCIENCE_MODEL_VERSION___flasher_response___SCIENCE_CAMERA_TELESCOPE__.simtel.zst
     telescope: __SCIENCE_CAMERA_TELESCOPE__
+    # Pixel 0: flasher_response_summary.ecsv. All pixels: flasher_camera_summary.ecsv.
     pixels:
     - 0
+    model_version: __SCIENCE_MODEL_VERSION__
+    site: __SCIENCE_SITE__
     output_path: __SCIENCE_REPORT_PATH__/__SCIENCE_CAMERA_TELESCOPE__
 - application: simtools-plot-simtel-events
   configuration:
     telescope: __SCIENCE_CAMERA_TELESCOPE__
-    max_events: 50
+    max_events: 30
     average_events: true
     output_path: __SCIENCE_REPORT_PATH__/__SCIENCE_CAMERA_TELESCOPE__/events/__FLASHER_PHOTONS__/high
 schema_name: application_workflow.metaschema

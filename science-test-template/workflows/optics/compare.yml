@@ -1,0 +1,19 @@
+---
+# PROVISIONAL. Candidate vs baseline optics scans (D80, effective mirror area, effective focal length).
+# Advisory limits of the additional quantities (tolerance names time_rms 3 %, time_delay 0.05 ns,
+# incidence_mean 0.05 deg) are the defaults of simtools.
+applications:
+- application: simtools-compare-science-results
+  configuration:
+    comparison_type: optics
+    baseline_path: __SCIENCE_BASELINE_SITE_PATH__/optics
+    candidate_path: __SCIENCE_CANDIDATE_SITE_PATH__/optics
+    baseline_label: __SCIENCE_BASELINE_LABEL__
+    candidate_label: __SCIENCE_RELEASE_LABEL__
+    output_path: __SCIENCE_REPORT_PATH__
+    tolerance:
+    - d80=0.02
+    - eff_area=0.005
+    - eff_flen=0.0005
+schema_name: application_workflow.metaschema
+schema_version: 0.7.0
