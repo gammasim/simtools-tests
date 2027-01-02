@@ -60,11 +60,10 @@ flavours:
       # Record-only; reported as recorded.
       site.checks: {mode: reference_only, acceptance: advisory}
   obdeect:
-    # No obdeect chain in simtools-simulate-pedestals or the flasher DC workflow; obdeect writes
-    # triggered events only (no single-pe scan); throughput, mirrors and structure, atmospheres,
-    # site checks and calibration devices do not depend on the chain (run once, in the
-    # sim_telarray flavour).
-    exclude_tests: [pedestals, compare.pedestals, flasher_dc.scan, telescope_throughput,
+    # No obdeect chain in the flasher DC workflow; obdeect writes triggered events only (no
+    # single-pe scan); throughput, mirrors and structure, atmospheres, site checks and
+    # calibration devices do not depend on the chain (run once, in the sim_telarray flavour).
+    exclude_tests: [flasher_dc.scan, telescope_throughput,
                     compare.telescope_throughput, mirror_structure, compare.mirror_structure,
                     compare.atmospheres, site.checks, calibration_devices,
                     flasher_response.single_pe]
@@ -89,6 +88,9 @@ flavours:
         - sim_telarray:bypass_optics=camera_entrance
       psf.cumulative: {ray_tracing_backend: obdeect}
       transmission: {transmission_backend: obdeect}
+      pedestals:
+        # obdeect >= 0.21: pedestal events in EventIO, pedestal-only runs.
+        simulation_software: [obdeect_camera]
     references:
       sim_telarray: {flavour: sim_telarray, declared_axis: simulation_software}
     comparisons:
@@ -103,3 +105,4 @@ flavours:
       compare.transmission: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
       compare.image_parameters: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
       compare.illuminator: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
+      compare.pedestals: {mode: cross_chain, reference: sim_telarray, acceptance: advisory}
