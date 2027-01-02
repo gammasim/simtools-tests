@@ -215,7 +215,8 @@ Apptainer. Production uses HTCondor; all other tests run on the submit host, eac
 image. A release with flavours (for example `sim_telarray` and `obdeect`) runs every step per
 flavour, `sim_telarray` first, because the `obdeect` cross-chain comparisons read its products.
 A comparison whose reference (previous release or other flavour) lacks the products reports
-`no_reference`.
+`no_reference` when it is advisory; required comparisons currently report `incomplete` until the
+pending simtools change for comparisons without reference products is available.
 
 1. **Prepare the host.** Install `simtools` with the HTCondor extra (for example
    `pip install -e "../simtools[htcondor]"` in a virtual environment) and put its `bin` directory
