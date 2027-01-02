@@ -56,8 +56,8 @@ tests:
     tier: release-light
     depends_on: [derive.trigger_histograms]
     requires:
-    - __SCIENCE_CANDIDATE_SITE_PATH__/derived/trigger_histograms/**/*.hdf5
-    - __SCIENCE_BASELINE_SITE_PATH__/derived/trigger_histograms/**/*.hdf5
+    - __SCIENCE_CANDIDATE_SITE_PATH__/derived/trigger_histograms/**/*.fits.zst
+    - __SCIENCE_BASELINE_SITE_PATH__/derived/trigger_histograms/**/*.fits.zst
     acceptance_rule: obdeect-gamma-events
     reviewed_grid: __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
   compare.obdeect.bias_curves:
@@ -120,8 +120,8 @@ tests:
     tier: release-light
     depends_on: [derive.trigger_histograms]
     requires:
-    - __SCIENCE_CANDIDATE_SITE_PATH__/derived/trigger_histograms/**/*.hdf5
-    - __SCIENCE_BASELINE_SITE_PATH__/derived/trigger_histograms/**/*.hdf5
+    - __SCIENCE_CANDIDATE_SITE_PATH__/derived/trigger_histograms/**/*.fits.zst
+    - __SCIENCE_BASELINE_SITE_PATH__/derived/trigger_histograms/**/*.fits.zst
     acceptance_rule: gamma-events
     reviewed_grid: __SCIENCE_CANDIDATE_PATH__/__SCIENCE_SITE_KEY___job_grid.ecsv
   compare.compute_resources:
