@@ -23,7 +23,7 @@ tests:
   production.gamma.collect:
   - __SCIENCE_CANDIDATE_SITE_PATH__/gamma/**/simulate_prod_job_metadata.yml
   derive.trigger_histograms:
-  - __SCIENCE_CANDIDATE_SITE_PATH__/derived/trigger_histograms/**/*.hdf5
+  - __SCIENCE_CANDIDATE_SITE_PATH__/derived/trigger_histograms/**/*.fits.zst
   compare.trigger_histograms:
   - __SCIENCE_REPORT_PATH__/comparison_inventory.json
   - __SCIENCE_REPORT_PATH__/comparison_statistics.json
