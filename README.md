@@ -208,32 +208,104 @@ All resolved paths must be readable at the same location on the submit host and 
 inside Apptainer. Run the recommended `--preflight` before production submission; it validates these
 paths on the worker before submitting the production job set.
 
-### Examples for science tests
+### Run a release step by step
 
-Create a release configuration from the shared templates, then edit `context.yml` with the
-candidate, baseline (for comparison tests), production-configuration, simulation-model, and CORSIKA
-paths required by your environment:
+Run all commands from the root of this repository on a host that can submit HTCondor jobs and run
+Apptainer. Production uses HTCondor; all other tests run on the submit host, each in the release
+image. A release with flavours (for example `sim_telarray` and `obdeect`) runs every step per
+flavour, `sim_telarray` first, because the `obdeect` cross-chain comparisons read its products.
+A comparison whose reference (previous release or other flavour) lacks the products reports
+`no_reference`.
 
-```bash
-release_dir="simtools-tests/vX.Y.Z/science_tests"
-simtools-run-science-tests --release_dir "${release_dir}" --setup \
-    --baseline_version vA.B.C --simulation_models_git_revision v0.19.0
-```
+1. **Prepare the host.** Install `simtools` with the HTCondor extra (for example
+   `pip install -e "../simtools[htcondor]"` in a virtual environment) and put its `bin` directory
+   on `PATH`; production submission calls `simtools-simulate-prod` on the host. Get a valid
+   Kerberos ticket or HTCondor token. Set the shared storage root:
 
-The optional version arguments set the baseline and model Git ref in `release.yml`, and the
-baseline directory in `context.yml`. Review the generated release and context settings before running.
+   ```bash
+   export SIMTOOLS_SCIENCE_TESTS_ROOT=/path/to/shared/science_tests
+   release_dir="simtools-tests/vX.Y.Z/science_tests"
+   run() { simtools-run-science-tests --release_dir "${release_dir}" \
+       --context_file "${release_dir}/context.yml" "$@"; }
+   ```
 
-Validate the configuration without running workflows, then select a test. For example, compare
-compute resources for the North site:
+2. **Configure the release.** Create it from the templates (skip for an existing release):
 
-```bash
-simtools-run-science-tests --release_dir "${release_dir}" --dry_run
-simtools-run-science-tests \
-    --release_dir "${release_dir}" \
-    --test compare.compute_resources \
-    --site North
-```
+   ```bash
+   simtools-run-science-tests --release_dir "${release_dir}" --setup \
+       --baseline_version vA.B.C --simulation_models_git_revision v0.19.0
+   ```
 
-For production tests, review the generated grid and run `--preflight` before submission; production
-also requires `--allow_production`. See the [science-test guide in simtools](https://github.com/gammasim/simtools/blob/main/docs/source/developer-guide/testing_science.md)
-for the full workflow and result interpretation.
+   Edit `context.yml` (candidate and baseline directories, Apptainer image, model, CORSIKA and
+   production-configuration paths; see [Science-test dependencies](#science-test-dependencies))
+   and review `release.yml` (flavours, comparisons, seeds), `sites/*.yml` (telescopes) and the
+   shared definitions in `science-test-template/`. Copy the image into the candidate directory.
+
+3. **Validate without running anything.** This lists the planned tests, runtimes and outputs:
+
+   ```bash
+   run --dry_run
+   ```
+
+4. **Generate and review the production grids.** Both flavours use the same grid points and seeds.
+
+   ```bash
+   run --test production.gamma.grid production.bias_curves.grid
+   ```
+
+   Review `$SIMTOOLS_SCIENCE_TESTS_ROOT/vX.Y.Z/<flavour>/{north,south}_job_grid.ecsv` (zenith,
+   energy bins, runs, model version, interaction models, `extrapolated_limits`) and the bias-curve
+   grids in `<flavour>/<site>/bias_curves/<telescope>/scan_grids/`. A reviewed grid is not changed
+   by later steps; regenerate it only on purpose.
+
+5. **Submit the production.** `--preflight` runs one worker canary per site before submission.
+   Submission returns at once; the jobs run on HTCondor.
+
+   ```bash
+   for flavour in sim_telarray obdeect; do
+       run --flavour "${flavour}" --allow_production --preflight \
+           --test production.gamma production.bias_curves.submit
+   done
+   ```
+
+   Monitor with `condor_q`. Keep the directory the jobs were submitted from until they end (it
+   is their working directory). Do not remove and resubmit running productions.
+
+6. **Run the direct tests** while the production runs (optics, PSF, throughput, flasher,
+   pedestals, transmission, illuminator, mirrors, atmospheres, site checks). Use `--dry_run`
+   without `--test` to list the tests of a flavour; select them per flavour and site, for example:
+
+   ```bash
+   run --flavour sim_telarray --site north --max_workers 8 \
+       --test optics compare.optics pedestals compare.pedestals
+   ```
+
+7. **Collect, derive and compare** after the jobs have ended, per flavour and `sim_telarray`
+   first. Rerun while collection reports `pending`; add `--recover_production` to retry failed
+   jobs (successful jobs are kept).
+
+   ```bash
+   for flavour in sim_telarray obdeect; do
+       run --flavour "${flavour}" --allow_production \
+           --test production.bias_curves.collect derive.bias_curves compare.bias_curves \
+           compare.nsb_equivalence production.gamma.collect derive.trigger_histograms \
+           compare.trigger_histograms compare.equivalence derive.image_parameters \
+           compare.image_parameters compare.compute_resources
+   done
+   ```
+
+   Alternatively, `run --flavour <flavour> --resume_release --allow_production` resolves all
+   dependencies, reuses reviewed grids and existing products, and submits only what is missing.
+
+8. **Write and publish the reports.**
+
+   ```bash
+   simtools-report-science-tests --release_dir "${release_dir}"
+   ```
+
+   Review `reports/README.md` and the entity reports, then commit `reports/` in a pull request.
+   Runner outputs (per-test comparisons, `release-summary.md`, `acceptance.md`) stay in
+   `$SIMTOOLS_SCIENCE_TESTS_ROOT/vX.Y.Z/<flavour>/runner/`.
+
+See the [science-test guide in simtools](https://github.com/gammasim/simtools/blob/main/docs/source/developer-guide/testing_science.md)
+for options (`--overwrite`, `--run_label`, `--site`), comparison modes and result interpretation.
