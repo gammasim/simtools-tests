@@ -1,6 +1,5 @@
 ---
-# PROVISIONAL. Candidate vs baseline gamma image parameters. Margins from the obdeect-validation
-# Hillas cases (lst/hillas*, mst/hillas, sst/hillas, lst/offaxis-lstn01-diffuse).
+# PROVISIONAL. Candidate vs baseline gamma image parameters; relative margins of the means 1 %.
 applications:
 - application: simtools-compare-science-results
   configuration:

@@ -1,8 +1,7 @@
 ---
-# PROVISIONAL, advisory. Candidate vs baseline illuminator images. Limits from the
-# obdeect-validation cases sources/simtools-illuminator-chain(-north) and
-# cal/illuminator-image-illn-01: photoelectrons 1 % (at least 5 standard errors), centroid
-# 0.1 pixel pitch (and 5 standard errors), length and width 1 %.
+# PROVISIONAL, advisory. Candidate vs baseline illuminator images. Limits: photoelectrons 1 %
+# (at least 5 standard errors), centroid 0.1 pixel pitch (and 5 standard errors), length and
+# width 1 %.
 applications:
 - application: simtools-compare-science-results
   configuration:

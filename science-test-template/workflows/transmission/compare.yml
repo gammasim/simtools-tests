@@ -1,8 +1,7 @@
 ---
-# PROVISIONAL. Absolute differences of the atmospheric and telescope transmission. Tolerances
-# are the margins of the obdeect-validation cases propagation/extinction-simtel-table,
-# site/atm-platform-heights, {lst,mst,sst}/optics-analytic-transmission (1e-6) and
-# propagation/curvature-corsika-extinction (1e-3, CURVED atmosphere against its reference).
+# PROVISIONAL. Absolute differences of the atmospheric and telescope transmission. Tolerances:
+# 1e-6 for the flat atmosphere and the telescope transmission, 1e-3 for the curved atmosphere
+# against its reference.
 applications:
 - application: simtools-compare-science-results
   configuration:

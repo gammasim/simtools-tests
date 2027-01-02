@@ -92,8 +92,8 @@ rules:
       warning_maximum: 0.03
       maximum: 0.05
   # Cross-chain limits (same release, seeds and models; only the simulation chain differs).
-  # Margins from the obdeect validation plan (section 2, agreed 2026-12-06). Selected per
-  # comparison with `acceptance_rule` in release.yml; regressions use gamma-events.
+  # Selected per comparison with `acceptance_rule` in release.yml; regressions use
+  # gamma-events.
   # PROVISIONAL: the G-EQ equivalence test (90 % CI inside +-delta, SE <= delta/4) is not
   # expressible here; these are one-sided limits on the release-to-release metrics.
   # Independent trigger probabilities and counts are gated by equivalence.
